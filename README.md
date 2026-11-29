@@ -1,0 +1,73 @@
+# Lian Zhu / Personal Creative Portfolio
+
+完整的四页静态作品集，采用 HTML、CSS 和原生 JavaScript。无需 npm、构建步骤、数据库或后端服务。
+
+## 本地启动
+
+在本项目目录打开终端：
+
+```powershell
+python -m http.server 4173 --bind 127.0.0.1 --directory site
+```
+
+浏览器打开 <http://127.0.0.1:4173/>。停止服务按 `Ctrl+C`。
+
+也可以右键运行 `Start-Preview.ps1`，或在 PowerShell 中执行 `./Start-Preview.ps1`。使用 HTTP 服务预览，以保证音频读取和偏好保存行为一致。
+
+## 页面与目录
+
+```text
+site/                         唯一公开部署目录
+  index.html                  首页、作品、个人介绍、经历与联系
+  projects/shadow-factory/    暗影工厂，默认深色
+  projects/magic-academy/     魔法学院，默认浅色
+  projects/music/             音乐与声音，默认浅色
+  assets/                     WebP、MP3、真实波形、本地 Inter 及授权
+  css/                        global / projects / animations
+  js/                         main / gallery / animations / audio-player
+tools/                        非公开的生成工具、素材映射与测试记录
+CONTENT_TODO.md                非公开的内容与来源核实清单
+DESIGN_SYSTEM.md               设计与交互规范
+TEST_REPORT.md                 已执行的验证及边界
+```
+
+原始三个 HTML、Castle、Fortress、Music 和履历文档保留在原位置。未移动、覆盖或删除。为避免重复保存大型素材，没有额外复制完整原始目录。
+
+## 使用与维护
+
+- 默认英文。语言切换会保存到 `portfolio-language`；主动选择的主题保存到 `portfolio-theme`。未选择时使用各页面默认主题。
+- 清除这两个 localStorage 项即可恢复默认设置。
+- 图片支持点击、Enter、关闭按钮、背景点击、Escape；关闭后焦点返回原图片入口。
+- 渲染与灯光按钮可用 Tab 和 Enter 操作。
+- 音乐页尝试自动播放一次，默认音量 18%，不循环。浏览器阻止时保留手动播放按钮。离开页面时停止并重置。
+- 波形来自原始 WAV 的 PCM 数据，支持点击定位及左/右方向键、Home、End。为兼容不支持 HTTP Range 的基础静态服务，短 MP3 在浏览器中转换为 Blob 音源。
+- 关闭 JavaScript 后，正文、项目导航、原图链接、全部通道图和浏览器原生音频控件仍可使用。交互筛选和偏好切换需要 JavaScript。
+- 动画遵循 `prefers-reduced-motion`；不接管滚动。View Transition 与 CSS 视差仅作为渐进增强。
+
+可以直接修改正式 HTML。若希望统一维护导航、页脚和双语模板，修改 `tools/build_site.py` 后运行：
+
+```powershell
+python tools/build_site.py
+```
+
+此脚本仅使用 Python 标准库和现有素材映射，不是部署所需步骤。重新生成会覆盖 `site/` 下四个 HTML，直接修改 HTML 后不要无意运行它。
+
+`tools/asset-prepare.py` 是可选的原始素材提取工具，需要 Pillow 与 FFmpeg；字体来源及授权写在素材清单中。正常运行网站无需这些工具。新增项目时更新生成器的 `PROJECTS` 和首页入口，并沿用共享 CSS、双语字段与相对路径。
+
+`tools/optimize_site.py --images` 使用 Pillow 生成 640 / 1280px 响应式图片，并把未使用的生成素材归档到 `tools/asset-unused/`；`--font` 使用 fontTools / Brotli 生成保留可变轴的拉丁字符与符号字体子集。之后运行 `tools/build_site.py` 更新 srcset。字体完整版本保留在非公开素材归档中。所有优化均针对副本。
+
+`portfolio-site.zip` 包含 `site/` 中的公开文件，解压后即可用静态服务器运行或上传。内部文档与原始素材不包含在此部署包中。
+
+## 部署
+
+只部署 `site/` 的内容，不要发布项目根目录、履历、原型或 `tools/`。所有页面、字体、脚本和图片使用相对路径，支持站点子目录。
+
+- GitHub Pages：将 `site/` 内容作为 Pages 发布内容，或在部署工作流中上传 `site/` 为 Pages artifact。无需打包命令。
+- Cloudflare Pages：使用静态文件部署，将输出目录设为 `site`，不需要构建命令。也可以直接上传该目录内容。
+- 其他静态托管：将 `site/index.html` 放在发布目录根部，并保持子目录关系。
+
+当前交付为本地网站，未创建托管项目或执行线上发布。正式托管后，可添加真实站点 URL 的 canonical、分享图绝对地址、sitemap 及站点统计。
+
+## 内容与归属
+
+公开邮箱使用履历提供的 `liamred@qq.com`。私人手机号、微信和简历原文件不在网站中。学院参考板保留在非公开资料目录；暗影工厂参考板按布局修复要求恢复为可展开的第三方视觉研究。作品封面与第三方资产归属在相应 Credits 中说明，进一步的记录整理见 `CONTENT_TODO.md`。

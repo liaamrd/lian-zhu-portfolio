@@ -1,0 +1,25 @@
+玩法设定：
+忍者并非在地面上战斗，而是利用运输梯穿梭在要塞的各个角落。穿梭于高速的运输梯之间，不仅可以潜行于要塞的各个角落，还能躲避守卫的视线。
+the shinobi does not fight on the ground—instead, she weaves through every corner using the freight 
+hoists. Moving between high-speed lifts, she can not only slip the fortress undetected, but also stay clear of the guards' watchful eyes.
+
+运输梯设定： 
+机械邪教利用它运输武器与货物。而对忍者而言，运输梯是辗转于暗影要塞的利器，
+只要你能在升降的间隙中把握住那零点几秒的落脚时机。
+The mechanized cult uses it to transport weapons and cargo. 
+But for the shinobi, the freight hoist is the key to navigating Shadowfast—
+if you can seize that split-second window between its rise and fall.
+
+故事设定： 
+
+这座要塞工厂被机械邪教占据，改造成了一座垂直运转的战争机器。
+整座要塞依赖复杂的电梯系统维持内部流通，机械邪教认为，
+只要控制所有升降梯的运行，战争机器雇佣兵，就可以一直生产下去，
+就没有人能攻入核心。直到那名忍者到来。
+
+This fortress factory has been seized by a mechanical cult and transformed 
+into a vertically operating war machine.  The entire fortress relies on a complex
+ elevator system to maintain internal circulation. The cult believes that as long
+ as they control all the elevators, the war machine's hired soldiers can keep
+ producing endlessly—no one will ever be able to breach the core. 
+Until that ninja arrived.

@@ -1,0 +1,143 @@
+#recognition .recognition-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 52px;
+}
+
+#recognition .recognition-heading .eyebrow {
+  color: var(--muted);
+  padding-top: 10px;
+}
+
+#recognition .recognition-heading h2 {
+  font-size: clamp(52px, 5.5vw, 86px);
+}
+
+#recognition .recognition-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  margin-bottom: 76px;
+}
+
+#recognition .recognition-stat {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+
+#recognition .recognition-stat strong {
+  display: block;
+  color: var(--accent-text);
+  font-size: clamp(64px, 7vw, 112px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.065em;
+  line-height: 1;
+}
+
+#recognition .recognition-stat p {
+  max-width: 34ch;
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#recognition .recognition-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+#recognition .recognition-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(22px, 2.3vw, 34px);
+  background: var(--panel);
+}
+
+#recognition .recognition-kicker {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+#recognition .recognition-card h3 {
+  margin: 14px 0 16px;
+  font-size: clamp(30px, 2.8vw, 42px);
+}
+
+#recognition .recognition-card > p {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+#recognition .recognition-figure {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+#recognition .recognition-figure .figure-link {
+  aspect-ratio: 16 / 9;
+  background: #202020;
+}
+
+#recognition .recognition-figure .figure-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#recognition .recognition-card .text-link {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+  #recognition .recognition-heading {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  #recognition .recognition-heading .eyebrow {
+    padding-top: 0;
+  }
+
+  #recognition .recognition-heading h2 {
+    font-size: clamp(44px, 13vw, 62px);
+  }
+
+  #recognition .recognition-stats {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 52px;
+  }
+
+  #recognition .recognition-stat strong {
+    font-size: clamp(64px, 22vw, 92px);
+  }
+
+  #recognition .recognition-cards {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  #recognition .recognition-card {
+    padding: 22px;
+  }
+
+  #recognition .recognition-figure {
+    padding-top: 26px;
+  }
+}

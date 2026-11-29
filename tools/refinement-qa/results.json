@@ -1,0 +1,82 @@
+{
+  "layouts": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "hoist": [
+        536.65625,
+        751.34375
+      ],
+      "stages": 3,
+      "lights": 3,
+      "clay": 1328,
+      "section": 1328,
+      "lightHeights": [
+        203.234375,
+        203.25,
+        203.234375
+      ]
+    },
+    {
+      "width": 1920,
+      "overflow": false,
+      "hoist": [
+        716.65625,
+        1003.328125
+      ],
+      "stages": 3,
+      "lights": 3,
+      "clay": 1760,
+      "section": 1760,
+      "lightHeights": [
+        271.828125,
+        271.84375,
+        271.84375
+      ]
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "hoist": [
+        283.328125,
+        396.671875
+      ],
+      "stages": 2,
+      "lights": 2,
+      "clay": 704,
+      "section": 704,
+      "lightHeights": [
+        161.953125,
+        161.953125,
+        161.953125
+      ]
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "hoist": [
+        354,
+        354
+      ],
+      "stages": 1,
+      "lights": 1,
+      "clay": 354,
+      "section": 354,
+      "lightHeights": [
+        168.625,
+        168.625,
+        168.625
+      ]
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "officialLinkCount": 3,
+  "personalBeatportLinks": 2,
+  "externalStatus": {
+    "url": "https://futurisingmusic.com/",
+    "title": "Futurising Music"
+  },
+  "prototypeCompared": true,
+  "lightboxAndReveal": true
+}

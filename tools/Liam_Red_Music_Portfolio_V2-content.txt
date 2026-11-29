@@ -1,0 +1,350 @@
+TEXT: Liam Red — Sound / Lian Zhu Portfolio
+LINK: #top
+TEXT: LIAN ZHU
+TEXT: .
+LINK: #releases
+COPY: Releases | 发行
+TEXT: Releases
+LINK: #recognition
+COPY: Recognition | 成绩
+TEXT: Recognition
+LINK: #production
+COPY: Production | 制作
+TEXT: Production
+LINK: #trailblazers
+COPY: Label work | 厂牌运营
+TEXT: Label work
+LINK: #experience
+COPY: Experience | 履历
+TEXT: Experience
+TEXT: 中文
+COPY: Dark | 深色
+TEXT: Dark
+TEXT: 03 /
+COPY: Sound — Selected Works | 声音 — 精选作品
+TEXT: Sound — Selected Works
+TEXT: LIAM
+TEXT: RED.
+TEXT: MAINSTAGE / TECHNO / TRANCE
+COPY: Electronic music producer & DJ. | 电子音乐制作人 / DJ。
+TEXT: Electronic music producer & DJ.
+COPY: Since 2021, I have explored the energy of festival-oriented electronic music through melodic writing, rhythmic contrast and synthesizer design. My work spans independent production, international releases and label A&R. | 自 2021 年起，我持续探索音乐节导向的电子音乐，通过旋律、节奏对比及合成器音色设计塑造能量。我的经历横跨独立制作、国际发行与厂牌 A&R。
+TEXT: Since 2021, I have explored the energy of festival-oriented electronic music through melodic writing, rhythmic contrast and synthesizer design. My work spans independent production, international releases and label A&R.
+LINK: https://www.beatport.com/artist/liam-red/1323080
+TEXT: Beatport ↗
+LINK: https://music.apple.com/us/artist/liam-red/1825743396
+TEXT: Apple Music ↗
+LINK: #experience
+COPY: Experience | 个人履历
+TEXT: Experience
+TEXT: ↓
+TEXT: SOUND STUDY / 001
+TEXT: Aspiring Souls.
+COPY: Signature lead fill · isolated audio excerpt | 标志性 Lead Fill · 独立音色片段
+TEXT: Signature lead fill · isolated audio excerpt
+TEXT: ▶
+TEXT: 0.00
+TEXT: 5.15 SEC / WAV
+COPY: Volume | 音量
+TEXT: Volume
+TEXT: 18%
+COPY: Plays once on entry when allowed. | 进入页面时自动试听一次（浏览器允许时）。
+TEXT: Plays once on entry when allowed.
+TEXT: 01 /
+COPY: Discography | 发行档案
+TEXT: Discography
+COPY: Selected releases. | 精选发行。
+TEXT: Selected releases.
+COPY: A selection of released singles, organized by date. Full tracks are available on official platforms. | 按发行日期整理的精选单曲。完整歌曲可通过官方平台收听。
+TEXT: A selection of released singles, organized by date. Full tracks are available on official platforms.
+COPY: All | 全部
+TEXT: All
+TEXT: DRAGON X
+TEXT: Dragon Records
+TEXT: Futurising Music
+TEXT: 01
+IMAGE:  Diving In official artwork
+TEXT: Diving In
+TEXT: Liam Red
+TEXT: DRAGON X
+TEXT: 2026.10.23
+LINK: https://music.apple.com/us/album/diving-in-single/6803731165
+COPY: Listen | 收听
+TEXT: Listen
+TEXT: ↗
+TEXT: 02
+IMAGE:  Here Comes The Acid official artwork
+TEXT: Here Comes The Acid
+TEXT: Liam Red
+TEXT: Dragon Records
+TEXT: 2026.08.07
+LINK: https://music.apple.com/us/album/here-comes-the-acid-single/6790461582
+COPY: Listen | 收听
+TEXT: Listen
+TEXT: ↗
+TEXT: 03
+IMAGE:  Solar System official artwork
+TEXT: Solar System
+TEXT: Liam Red
+TEXT: Futurising Music
+TEXT: 2026.07.03
+LINK: https://music.apple.com/us/album/solar-system-single/6780568031
+COPY: Listen | 收听
+TEXT: Listen
+TEXT: ↗
+TEXT: 04
+IMAGE:  Alien Kingdom official artwork
+TEXT: Alien Kingdom
+TEXT: Liam Red
+TEXT: Dragon Records
+TEXT: 2026.06.12
+LINK: https://music.apple.com/us/album/alien-kingdom-single/1894779478
+COPY: Listen | 收听
+TEXT: Listen
+TEXT: ↗
+TEXT: 05
+IMAGE:  Dischno official artwork
+TEXT: Dischno
+TEXT: Liam Red
+TEXT: Dragon Records
+TEXT: 2026.05.22
+LINK: https://music.apple.com/us/album/dischno-single/1894780442
+COPY: Listen | 收听
+TEXT: Listen
+TEXT: ↗
+TEXT: 06
+IMAGE:  Aspiring Souls official artwork
+TEXT: Aspiring Souls
+TEXT: Liam Red
+TEXT: DRAGON X
+TEXT: 2025.11.07
+LINK: https://music.apple.com/us/album/aspiring-souls-single/1842405468
+COPY: Listen | 收听
+TEXT: Listen
+TEXT: ↗
+IMAGE:  Hypnotized artwork
+COPY: Upcoming / Unreleased | 即将发行 / 尚未上线
+TEXT: Upcoming / Unreleased
+TEXT: Hypnotized.
+TEXT: LIAM RED & LINK US / MADOX RECORDS / MXR117
+COPY: A collaborative release in preparation. Official artwork supplied by the label; release date to be announced. | 合作发行项目，厂牌已提供正式封面，发行日期待公布。
+TEXT: A collaborative release in preparation. Official artwork supplied by the label; release date to be announced.
+COPY: Selected catalogue only, not a total release count. Cover artwork belongs to its respective rights holders. | 此处为精选发行，并非全部作品数量。封面版权归相应权利人所有。
+TEXT: Selected catalogue only, not a total release count. Cover artwork belongs to its respective rights holders.
+TEXT: 02 /
+COPY: Recognition | 发行成果
+TEXT: Recognition
+COPY: Beyond the studio. | 从工作室走向市场。
+TEXT: Beyond the studio.
+TEXT: 2021
+COPY: Active as Liam Red since | 艺人项目起始年份
+TEXT: Active as Liam Red since
+TEXT: 2×
+COPY: Beatport Mainstage Hype Top 100 entries · per artist records | Beatport Mainstage Hype Top 100 两次入榜 · 个人记录
+TEXT: Beatport Mainstage Hype Top 100 entries · per artist records
+TEXT: #91
+COPY: Alien Kingdom · documented chart position, not peak | Alien Kingdom · 截图记录的榜单位置，非最高排名
+TEXT: Alien Kingdom · documented chart position, not peak
+TEXT: 01 / CHART RECORD
+TEXT: Alien Kingdom.
+COPY: Recorded at No. 91 on the Beatport Hype Mainstage chart. The archived screenshot documents a historical position rather than a live ranking. | 曾记录于 Beatport Hype Mainstage 榜单第 91 位，截图为历史位置而非实时榜单。
+TEXT: Recorded at No. 91 on the Beatport Hype Mainstage chart. The archived screenshot documents a historical position rather than a live ranking.
+IMAGE:  Beatport chart position 91
+COPY: Archived chart screenshot | 历史榜单截图
+TEXT: Archived chart screenshot
+TEXT: ↗
+LINK: https://www.beatstats.com/artist/liam-red/1323080
+TEXT: BeatStats ↗
+TEXT: 02 / STORE VISIBILITY
+TEXT: Here Comes The Acid.
+COPY: Appeared in the Hard Dance / Hardcore / Neo Rave new-release listing. Public DJ tracklists also document radio plays. | 出现在 Hard Dance / Hardcore / Neo Rave 最新发行列表中，并有公开 DJ 节目曲目单记录。
+TEXT: Appeared in the Hard Dance / Hardcore / Neo Rave new-release listing. Public DJ tracklists also document radio plays.
+IMAGE:  New release grid showing Here Comes The Acid
+COPY: Archived store listing · not a chart rank | 发行列表截图 · 非排名
+TEXT: Archived store listing · not a chart rank
+TEXT: ↗
+LINK: https://playednext.com/mixes/92823-julius-beat-dragon-records-radio-187-2026-08-20
+TEXT: Julius Beat / Radio 187 ↗
+TEXT: LABEL NETWORK
+COPY: Release partners. | 合作厂牌。
+TEXT: Release partners.
+TEXT: 01 /
+COPY: Partner | 合作
+TEXT: Partner
+TEXT: DRAGON X
+COPY: Founded by VINAI. Released Aspiring Souls and Diving In. | VINAI 创立的厂牌，发行 Aspiring Souls 与 Diving In。
+TEXT: Founded by VINAI. Released Aspiring Souls and Diving In.
+LINK: https://dragonxmusic.com/
+COPY: Catalogue | 厂牌目录
+TEXT: Catalogue
+TEXT: ↗
+TEXT: 02 /
+COPY: Partner | 合作
+TEXT: Partner
+TEXT: Dragon Records
+COPY: Led by Aryue and Julius Beat. Multiple releases including Alien Kingdom. | 由 Aryue 与 Julius Beat 主导，发行 Alien Kingdom 等作品。
+TEXT: Led by Aryue and Julius Beat. Multiple releases including Alien Kingdom.
+LINK: https://www.beatport.com/label/dragon-records/75924
+COPY: Catalogue | 厂牌目录
+TEXT: Catalogue
+TEXT: ↗
+TEXT: 03 /
+COPY: Partner | 合作
+TEXT: Partner
+TEXT: Futurising Music
+COPY: Ahmed Helmy’s co-owned label. Solar System released in July 2026. | Ahmed Helmy 共同拥有的厂牌，2026 年 7 月发行 Solar System。
+TEXT: Ahmed Helmy’s co-owned label. Solar System released in July 2026.
+LINK: https://www.beatport.com/artist/liam-red/1323080
+COPY: Catalogue | 厂牌目录
+TEXT: Catalogue
+TEXT: ↗
+TEXT: 04 /
+COPY: Partner | 合作
+TEXT: Partner
+TEXT: Madox Records
+COPY: Mainstage-oriented label; Hypnotized is forthcoming. | Mainstage 导向的厂牌；Hypnotized 待发行。
+TEXT: Mainstage-oriented label; Hypnotized is forthcoming.
+LINK: https://www.beatport.com/label/madox-records/79097/tracks?page=1&per_page=150
+COPY: Catalogue | 厂牌目录
+TEXT: Catalogue
+TEXT: ↗
+TEXT: ARTIST SUPPORT
+TEXT: VINAI.
+TEXT: Aryue.
+TEXT: Ahmed Helmy.
+COPY: Artist support reported by the producer, alongside independently documented DJ radio plays for Here Comes The Acid. | 据制作人个人记录，获得 VINAI、Aryue 及 Ahmed Helmy 支持；另有 Here Comes The Acid 的公开 DJ 节目播放记录。
+TEXT: Artist support reported by the producer, alongside independently documented DJ radio plays for Here Comes The Acid.
+COPY: Additional reported DJ plays: DJ Panda and VOXKASH. Supporting links can be added as the archive is finalized. | 另据简历记录，DJ Panda 与 VOXKASH 曾播放作品；后续补充对应节目链接。
+TEXT: Additional reported DJ plays: DJ Panda and VOXKASH. Supporting links can be added as the archive is finalized.
+COPY: Support format and date to be confirmed before public publication; a label release is not itself proof of a DJ play. | 正式公开前补充支持形式与日期；厂牌发行本身不等于 DJ 播放证明。
+TEXT: Support format and date to be confirmed before public publication; a label release is not itself proof of a DJ play.
+TEXT: 03 /
+COPY: Production | 制作过程
+TEXT: Production
+COPY: Designing energy. | 设计声音的能量。
+TEXT: Designing energy.
+COPY: A closer look at arrangement, synthesis and melodic development in FL Studio. The selected screenshots show working sessions rather than reconstructed promotional images. | 通过 FL Studio 的实际工程展示编曲、合成器音色与旋律发展。所选截图来自真实工作过程，而非重新制作的宣传图。
+TEXT: A closer look at arrangement, synthesis and melodic development in FL Studio. The selected screenshots show working sessions rather than reconstructed promotional images.
+TEXT: CASE 01 / ARRANGEMENT
+TEXT: Aspiring Souls.
+COPY: 140 BPM · DRAGON X · 2025 | 140 BPM · DRAGON X · 2025
+TEXT: 140 BPM · DRAGON X · 2025
+COPY: The project combines melodic and rhythmic layers, with contrasting drop sections, bass groups and automation. The arrangement organizes tension and release across a festival-oriented structure. | 工程以旋律与节奏层为基础，通过不同 Drop、低频分组与自动化形成对比，并在音乐节导向的结构中组织张力与释放。
+TEXT: The project combines melodic and rhythmic layers, with contrasting drop sections, bass groups and automation. The arrangement organizes tension and release across a festival-oriented structure.
+LINK: #top
+COPY: Listen to lead fill above | 返回试听标志音色
+TEXT: Listen to lead fill above
+TEXT: ↑
+IMAGE:  Aspiring Souls FL Studio project
+COPY: Arrangement and mixer / 140 BPM | 编曲与混音器 / 140 BPM
+TEXT: Arrangement and mixer / 140 BPM
+TEXT: ↗
+TEXT: CASE 02 / PROJECT WORKFLOW
+TEXT: Diving In.
+COPY: 142 BPM · FL Studio · DRAGON X · 2026 | 142 BPM · FL Studio · DRAGON X · 2026
+TEXT: 142 BPM · FL Studio · DRAGON X · 2026
+COPY: Color-coded groups separate rhythmic elements, lead and bass layers, pads, vocals and transitions. Metering tools provide a visual reference for spectral balance and dynamics. | 通过颜色分组区分节奏、主音色、低频、Pad、人声与过渡素材；结合频谱及动态监测辅助混音判断。
+TEXT: Color-coded groups separate rhythmic elements, lead and bass layers, pads, vocals and transitions. Metering tools provide a visual reference for spectral balance and dynamics.
+IMAGE:  Diving In extended mix — FL Studio arrangement, mixer and spectrum tools
+COPY: Diving In / extended mix, mixer and spectrum | Diving In / Extended Mix、混音器与频谱
+TEXT: Diving In / extended mix, mixer and spectrum
+TEXT: ↗
+TEXT: SOUND LAB / 01
+COPY: Building the low end. | 塑造低频。
+TEXT: Building the low end.
+COPY: A Serum 2 patch named LMRD BS-Rocket demonstrates oscillator layering and tempo-synced envelope shaping for mainstage bass. LFOTool and SPAN are shown in the associated production session. | 自有命名的 Serum 2 音色 LMRD BS-Rocket 展示双振荡器叠加与节拍同步包络塑形，用于 Mainstage 低频。相关工程展示 LFOTool 与 SPAN 的辅助工作流。
+TEXT: A Serum 2 patch named LMRD BS-Rocket demonstrates oscillator layering and tempo-synced envelope shaping for mainstage bass. LFOTool and SPAN are shown in the associated production session.
+IMAGE:  Serum 2 LMRD BS Rocket patch
+COPY: Serum 2 / oscillator and LFO detail | Serum 2 / 振荡器与 LFO 细节
+TEXT: Serum 2 / oscillator and LFO detail
+TEXT: ↗
+IMAGE:  Bass synthesis and analysis session
+COPY: Bass waveform / LFOTool / SPAN | 低频波形 / LFOTool / SPAN
+TEXT: Bass waveform / LFOTool / SPAN
+TEXT: ↗
+TEXT: SOUND LAB / 02
+COPY: Melodic motion. | 旋律的运动。
+TEXT: Melodic motion.
+COPY: The KS Trance piano roll illustrates a repeating short-note pattern with changing upper notes and supporting tones. This is one way to maintain rhythmic momentum while introducing melodic variation. | KS Trance 的钢琴卷帘展示重复短音型、变化的高音及支撑音，在保持节奏推进的同时形成旋律变化。
+TEXT: The KS Trance piano roll illustrates a repeating short-note pattern with changing upper notes and supporting tones. This is one way to maintain rhythmic momentum while introducing melodic variation.
+IMAGE:  KS Trance piano roll
+COPY: Piano roll / eight-bar melodic study | 钢琴卷帘 / 八小节旋律研究
+TEXT: Piano roll / eight-bar melodic study
+TEXT: ↗
+TEXT: 04 /
+COPY: Label operations | 厂牌运营
+TEXT: Label operations
+TEXT: Trailblazers Radar.
+TEXT: 2021 — 2024 / A&R / RELEASE OPERATIONS
+COPY: Beyond the studio. | 制作之外。
+TEXT: Beyond the studio.
+COPY: Trailblazers Radar is an independent electronic music label initiative. From 2021 to 2024, I contributed to its development, musical direction and release workflow, working with domestic and international producers. | 开拓者雷达（Trailblazers Radar）是独立电子音乐厂牌项目。2021 至 2024 年间，我参与厂牌筹建、音乐风格定位与发行流程，并与国内外制作人开展协作。
+TEXT: Trailblazers Radar is an independent electronic music label initiative. From 2021 to 2024, I contributed to its development, musical direction and release workflow, working with domestic and international producers.
+COPY: My role connected creative review with practical release coordination: evaluating submissions, communicating feedback, preparing masters, artwork and metadata, and supporting release scheduling and basic rights checks. | 我的工作连接音乐创意审核与发行执行：参与投稿筛选、作品反馈、母带及封面物料准备、发行资料与排期协调，以及基础版权风险核查。
+TEXT: My role connected creative review with practical release coordination: evaluating submissions, communicating feedback, preparing masters, artwork and metadata, and supporting release scheduling and basic rights checks.
+LINK: https://www.beatarray.cn/label/TrailblazersRadar
+COPY: Label profile on BeatArray | 节奏阵列 · 厂牌主页
+TEXT: Label profile on BeatArray
+TEXT: ↗
+IMAGE:  Trailblazers Radar label artwork
+COPY: Label visual / Trailblazers Radar | 厂牌视觉 / Trailblazers Radar
+TEXT: Label visual / Trailblazers Radar
+TEXT: ↗
+TEXT: SELECTED RELEASES / LABEL CATALOGUE
+COPY: A shared creative direction. | 共同的创作方向。
+TEXT: A shared creative direction.
+COPY: Selected cover artwork from the label catalogue illustrates the visual diversity of its releases. The gallery represents the label’s collective output, not a claim of personal authorship of each cover or track. | 精选发行封面呈现厂牌作品的多样化视觉风格。此处展示厂牌团队的共同成果，并非声称每张封面或每首歌曲均由本人创作。
+TEXT: Selected cover artwork from the label catalogue illustrates the visual diversity of its releases. The gallery represents the label’s collective output, not a claim of personal authorship of each cover or track.
+IMAGE:  Selected Trailblazers Radar release covers
+COPY: Selected catalogue artwork / collective label output | 精选发行封面 / 厂牌团队成果
+TEXT: Selected catalogue artwork / collective label output
+TEXT: ↗
+TEXT: 05 /
+COPY: Experience | 个人履历
+TEXT: Experience
+COPY: Artist. Producer. A&R. | 艺人、制作人、A&R。
+TEXT: Artist. Producer. A&R.
+TEXT: 2021 — PRESENT
+TEXT: Liam Red /
+COPY: Electronic Music Producer & DJ | 电子音乐制作人 / DJ
+TEXT: Electronic Music Producer & DJ
+COPY: Independent composition, arrangement, multitrack mixing and mastering in FL Studio and Ableton Live. Ongoing research into Mainstage, House, Techno and Trance, with an emphasis on energy curves and transitions. International label releases and public DJ radio support. | 使用 FL Studio 与 Ableton Live 独立完成作曲、编曲、多轨混音及母带；持续研究 Mainstage、House、Techno、Trance 的能量曲线与过渡设计。拥有国际厂牌发行和公开 DJ 节目播放经历。
+TEXT: Independent composition, arrangement, multitrack mixing and mastering in FL Studio and Ableton Live. Ongoing research into Mainstage, House, Techno and Trance, with an emphasis on energy curves and transitions. International label releases and public DJ radio support.
+TEXT: 2021 — 2024
+TEXT: Trailblazers Radar.
+COPY: Label operations / A&R / Distribution | 厂牌运营 / A&R / 发行
+TEXT: Label operations / A&R / Distribution
+COPY: Contributed to label development and style positioning, communicating with domestic and international artists, reviewing submissions and coordinating feedback. Supported release scheduling, masters, cover assets and metadata preparation. Participated in basic checks on vocal authorization and sample-source risks. | 参与厂牌筹建与风格定位，对接国内外音乐人，参与投稿审核、反馈与发行协调；协助准备母带、封面、发行资料及排期，并参与 Vocal 授权与素材来源风险的基础核查。
+TEXT: Contributed to label development and style positioning, communicating with domestic and international artists, reviewing submissions and coordinating feedback. Supported release scheduling, masters, cover assets and metadata preparation. Participated in basic checks on vocal authorization and sample-source risks.
+LINK: #trailblazers
+COPY: Explore label work | 查看厂牌运营案例
+TEXT: Explore label work
+TEXT: ↑
+COPY: INTERACTIVE AUDIO / EXPLORATION | 互动音频 / 实践探索
+TEXT: INTERACTIVE AUDIO / EXPLORATION
+COPY: Interactive music / Wwise | 互动音乐 / Wwise
+TEXT: Interactive music / Wwise
+COPY: I use Wwise to explore bringing energetic electronic music into a personal experimental game demo, focusing on how musical transitions and changes in intensity can respond to gameplay states. | 借助 Wwise 将富有动感的电子音乐融入个人实验性小游戏 Demo 的音频设计，探索音乐过渡、能量变化与游戏状态之间的动态联动。
+TEXT: I use Wwise to explore bringing energetic electronic music into a personal experimental game demo, focusing on how musical transitions and changes in intensity can respond to gameplay states.
+COPY: EDUCATION / 2028 | 教育背景 / 2028
+TEXT: EDUCATION / 2028
+COPY: Animation & Interactive Media | 动画与互动媒体
+TEXT: Animation & Interactive Media
+COPY: Beijing Normal-Hong Kong Baptist University · Undergraduate studies in digital media art, expected graduation 2028. | 北师香港浸会大学 · 动画与互动媒体（数字媒体艺术）本科在读，预计 2028 届毕业。
+TEXT: Beijing Normal-Hong Kong Baptist University · Undergraduate studies in digital media art, expected graduation 2028.
+COPY: Composition | 作曲编曲
+TEXT: Composition
+TEXT: FL Studio / Ableton Live / MIDI / Arrangement
+COPY: Sound design | 音色设计
+TEXT: Sound design
+TEXT: Serum 2 / Synthesis / Layering / Modulation
+COPY: Mix & release | 混音与发行
+TEXT: Mix & release
+TEXT: Mixing / Mastering / A&R / Release coordination
+TEXT: LIAN ZHU / LIAM RED — SOUND
+LINK: #top
+COPY: Back to top | 返回顶部
+TEXT: Back to top
+TEXT: ↑
+TEXT: ×
+IMAGE:  

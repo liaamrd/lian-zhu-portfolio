@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow Factory — Lian Zhu / Portfolio</title>
+<style>
+:root{--bg:#171717;--panel:#242424;--ink:#F6F6F3;--muted:#b0b0aa;--red:#E30613;--line:#50504d;--display:"Inter Display",Inter,Arial,Helvetica,sans-serif;--body:Inter,Arial,Helvetica,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}body[data-theme=light]{--bg:#F6F6F3;--panel:#EAEAE6;--ink:#171717;--muted:#61615e;--line:#bdbdb7}body[data-font=classic]{--display:Helvetica,Arial,sans-serif}body[data-font=space]{--display:"Space Grotesk",Inter,Arial,sans-serif}body[data-font=plex]{--display:"IBM Plex Sans Condensed","Arial Narrow",Bahnschrift,Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);cursor:pointer;border-radius:0}button:focus-visible,a:focus-visible,select:focus-visible,.zoom:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}.wrap{width:min(1420px,calc(100% - 112px));margin:auto}.nav{min-height:76px;display:flex;gap:22px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:23px;font-weight:800;letter-spacing:-.065em;white-space:nowrap}.brand i{color:var(--red);font-style:normal}nav,.controls{display:flex;align-items:center;gap:20px;font-size:11px;font-weight:700;letter-spacing:.04em}nav a:hover{border-bottom:2px solid var(--red)}.controls{gap:8px}.controls button,.controls select{padding:7px 8px;font-size:11px;font-weight:700}.font-label{display:flex;gap:6px;align-items:center}.font-label>span{font-size:10px;color:var(--muted)}.section-label,.micro{font-size:11px;letter-spacing:.1em;font-weight:700;text-transform:uppercase}.section-label b,.red{color:var(--red);font-weight:800}.section-label b{display:inline-block;border-bottom:2px solid var(--red);margin-right:6px}.hero{padding:32px 0 30px;border-bottom:1px solid var(--line)}.hero-head{display:grid;grid-template-columns:8fr 4fr;gap:28px;align-items:end;margin:22px 0 26px}h1,h2,h3{font-family:var(--display),"Microsoft YaHei",sans-serif;margin:0;line-height:1.02;font-weight:800;letter-spacing:-.062em}h1{font-size:clamp(56px,8.5vw,132px)}h2{font-size:clamp(38px,5vw,72px);margin-bottom:17px}h3{font-size:clamp(24px,2.7vw,39px);letter-spacing:-.045em;margin-bottom:12px}.hero-dek p{font-size:18px;line-height:1.4;margin:0 0 12px}.micro{color:var(--muted)}p{margin:0 0 16px;max-width:66ch}figure{margin:0;min-width:0}.media{background:var(--panel);overflow:hidden}.media img{display:block;width:100%;height:auto}.zoom{cursor:zoom-in;max-width:100%}figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;line-height:1.4;margin:9px 0 0}figcaption b{font:600 11px/1.4 ui-monospace,monospace;white-space:nowrap;color:var(--ink)}.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-size:13px}.meta b{display:block;font-size:10px;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.section{padding:65px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}.section-head{display:grid;grid-template-columns:1fr 2.1fr;gap:30px;margin-bottom:30px;align-items:start}.section-head p{font-size:17px;margin:0}.split{display:grid;grid-template-columns:5fr 7fr;gap:34px;align-items:start}.pull{font-family:var(--display);font-weight:800;font-size:clamp(27px,3.2vw,45px);line-height:1.08;letter-spacing:-.045em;border-left:4px solid var(--red);padding-left:18px;margin:0 0 22px}.three,.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.textblocks{margin:28px 0}.textblocks article{border-top:1px solid var(--line);padding-top:14px}.textblocks article h3{margin:7px 0 11px;font-size:27px}.textblocks p,.process p{font-size:15px}.asset-grid{display:grid;grid-template-columns:5fr 7fr;gap:38px;align-items:start}.asset-hero{background:var(--panel);min-height:480px;position:relative;padding:30px 25px 45px;display:grid;place-items:center}.asset-hero img{max-height:620px;width:100%;object-fit:contain}.asset-label{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;font:600 11px ui-monospace,monospace}.asset-grid figure{margin:24px 0 16px}.route{margin-top:38px;border:1px solid var(--line);padding:22px}.route .three{margin:20px 0 8px}.route article{border-top:1px solid var(--line);padding:12px 0 0}.route-num{font-size:38px;font-weight:800;color:var(--red);line-height:1}.route h3{font-size:26px;margin:8px 0}.route p{font-size:14px}.note{font-size:12px!important;color:var(--muted);border-left:2px solid var(--red);padding-left:12px}.refs{margin:24px 0 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}.refs summary{cursor:pointer;font-size:13px;font-weight:700}.refs figure{margin:16px 0}.process{margin:25px 0}.process p{margin-top:12px}.process .media{aspect-ratio:1.82}.process img{height:100%;object-fit:contain}.pass-grid{display:grid;grid-template-columns:8fr 4fr;gap:32px;align-items:start}.pass-image{aspect-ratio:2048/975}.pass-image img{height:100%;object-fit:contain}.pass-controls button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:13px 4px;border:0;border-top:1px solid var(--line);font-weight:700}.pass-controls button:last-of-type{border-bottom:1px solid var(--line)}.pass-controls button[aria-pressed=true]{border-left:3px solid var(--red);padding-left:9px}.pass-controls button b{color:var(--red);font-size:11px}.arrow{margin-left:auto}.pass-controls p{font-size:14px;margin-top:16px}.credits h3{font-size:24px}footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:25px 0 40px;font-size:12px;font-weight:700}.lightbox{position:fixed;inset:0;background:#171717f5;z-index:10;display:none;place-items:center;padding:28px}.lightbox.open{display:grid}.lightbox img{max-width:94vw;max-height:88vh;object-fit:contain;background:#242424}.lightbox button{position:absolute;top:12px;right:16px;font-size:28px;color:white;background:#171717;border:1px solid #777;padding:4px 12px}.lightbox p{position:absolute;bottom:3px;color:white;font-size:12px;margin:0}body[data-lang=zh] h1,body[data-lang=zh] h2,body[data-lang=zh] h3{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:-.055em}body[data-lang=zh] h1{font-size:clamp(52px,8vw,112px)}@media(max-width:950px){.wrap{width:calc(100% - 56px)}.nav{flex-wrap:wrap;padding:12px 0;gap:10px}nav{order:3;width:100%;gap:16px}.hero-head{grid-template-columns:1fr;gap:14px}.hero-dek p{max-width:520px}.section-head{grid-template-columns:1fr;gap:12px}.split,.asset-grid,.pass-grid{grid-template-columns:1fr}.asset-hero{min-height:0}.asset-hero img{max-height:480px}.section{padding:46px 0}}@media(max-width:560px){.wrap{width:calc(100% - 32px)}.controls{flex-wrap:wrap}.font-label>span{display:none}.controls select{max-width:130px}.brand{font-size:20px}nav{gap:14px;flex-wrap:wrap}.hero{padding-top:24px}h1{font-size:clamp(43px,12vw,68px)}.meta,.two,.three{grid-template-columns:1fr 1fr}.three.textblocks,.route .three,.process,.section#lighting .three{grid-template-columns:1fr}.section{padding:36px 0}.hero-dek p{font-size:16px}.asset-grid{gap:20px}figcaption{font-size:10px}.lightbox{padding:12px}footer{flex-wrap:wrap}.pass-grid{gap:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-theme="dark" data-lang="en" data-font="inter">
+<main class="wrap">
+<header class="nav" id="top">
+<a class="brand" href="#top">LIAN ZHU<i>.</i>
+</a>
+<nav>
+<a href="#world">
+<span class="i18n" data-en="WORLD" data-zh="世界观">WORLD</span>
+</a>
+<a href="#gameplay">
+<span class="i18n" data-en="GAMEPLAY" data-zh="玩法">GAMEPLAY</span>
+</a>
+<a href="#process">
+<span class="i18n" data-en="PROCESS" data-zh="过程">PROCESS</span>
+</a>
+<a href="#credits">
+<span class="i18n" data-en="CREDITS" data-zh="署名">CREDITS</span>
+</a>
+</nav>
+<div class="controls">
+<label class="font-label">
+<span>
+<span class="i18n" data-en="TYPE" data-zh="字体">TYPE</span>
+</span>
+<select id="type" aria-label="Title font">
+<option value="inter">Inter Display</option>
+<option value="classic">Helvetica / Arial</option>
+<option value="space">Space Grotesk</option>
+<option value="plex">IBM Plex Condensed</option>
+</select>
+</label>
+<button id="theme" aria-label="Toggle theme">LIGHT ↗</button>
+<button id="lang">中文 / EN</button>
+</div>
+</header>
+<section class="hero">
+<div class="section-label">
+<b>02</b> / <span class="i18n" data-en="SELECTED WORK / ENVIRONMENT &amp; LEVEL CONCEPT" data-zh="精选作品 / 场景与关卡概念">SELECTED WORK / ENVIRONMENT &amp; LEVEL CONCEPT</span>
+</div>
+<div class="hero-head">
+<h1>
+<span class="i18n" data-en="Shadow Factory." data-zh="暗影工厂。">Shadow Factory.</span>
+</h1>
+<div class="hero-dek">
+<p>
+<span class="i18n" data-en="A vertical war machine. An industrial environment conceived around movement, timing and infiltration." data-zh="一座垂直运转的战争机器。围绕移动、时机与潜行构思的工业科幻场景。">A vertical war machine. An industrial environment conceived around movement, timing and infiltration.</span>
+</p>
+<div class="micro">
+<span class="i18n" data-en="3D ENVIRONMENT / LEVEL CONCEPT" data-zh="3D 场景 / 关卡概念">3D ENVIRONMENT / LEVEL CONCEPT</span>
+</div>
+</div>
+</div>
+<figure class="hero-image">
+<div class="media">
+<img class="zoom " data-key="main" alt="Final environment render / main view" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 01</b>
+<span>
+<span class="i18n" data-en="Final environment render / main view" data-zh="最终场景渲染 / 主视角">Final environment render / main view</span>
+</span>
+</figcaption>
+</figure>
+<div class="meta">
+<div>
+<b>
+<span class="i18n" data-en="DISCIPLINE" data-zh="方向">DISCIPLINE</span>
+</b>
+<span class="i18n" data-en="Environment art / Level concept" data-zh="场景美术 / 关卡概念">Environment art / Level concept</span>
+</div>
+<div>
+<b>
+<span class="i18n" data-en="TOOLS" data-zh="工具">TOOLS</span>
+</b>
+<span class="i18n" data-en="Blender / compositing" data-zh="Blender / 后期合成">Blender / compositing</span>
+</div>
+<div>
+<b>
+<span class="i18n" data-en="FORMAT" data-zh="形式">FORMAT</span>
+</b>
+<span class="i18n" data-en="Personal training project" data-zh="个人学习项目">Personal training project</span>
+</div>
+<div>
+<b>
+<span class="i18n" data-en="STATUS" data-zh="状态">STATUS</span>
+</b>
+<span class="i18n" data-en="Visual concept / not playable" data-zh="视觉概念 / 非可玩关卡">Visual concept / not playable</span>
+</div>
+</div>
+</section>
+<section class="section" id="world">
+<header class="section-head">
+<div class="section-label">
+<b>01</b> / <span class="i18n" data-en="WORLD &amp; ATMOSPHERE" data-zh="世界观与氛围">WORLD &amp; ATMOSPHERE</span>
+</div>
+<div>
+<h2>
+<span class="i18n" data-en="A fortress built to move." data-zh="一座运转中的要塞。">A fortress built to move.</span>
+</h2>
+<p>
+<span class="i18n" data-en="The factory is imagined as infrastructure that has become a weapon in its own right." data-zh="将工厂本身设想为一座武器化的基础设施。">The factory is imagined as infrastructure that has become a weapon in its own right.</span>
+</p>
+</div>
+</header>
+<div class="split">
+<div>
+<div class="pull">
+<span class="i18n" data-en="Control the lifts. Control the fortress." data-zh="控制运输梯，就能控制整座要塞。">Control the lifts. Control the fortress.</span>
+</div>
+<p>
+<span class="i18n" data-en="Seized by a mechanical cult, the fortress factory has been transformed into a vertical war machine. Its network of elevators sustains the movement of weapons and cargo, and the cult believes that controlling this system will keep its core beyond reach. Until a shinobi arrives." data-zh="这座要塞工厂被机械邪教占据，改造成一座垂直运转的战争机器。复杂的升降梯网络维持武器与货物的流通，邪教相信，只要掌控这套系统，核心便无人能及。直到那名忍者到来。">Seized by a mechanical cult, the fortress factory has been transformed into a vertical war machine. Its network of elevators sustains the movement of weapons and cargo, and the cult believes that controlling this system will keep its core beyond reach. Until a shinobi arrives.</span>
+</p>
+<p>
+<span class="i18n" data-en="Repeating steel structures, weathered yellow paint and the illuminated central machinery suggest an industrial facility that is still in operation. Cool atmospheric lighting separates the foreground platforms from the deeper machinery." data-zh="重复的钢架、磨损的黄色涂装和发光的中央设备暗示工厂仍在运作。冷色环境光将前景平台与深处的机械设施分离。">Repeating steel structures, weathered yellow paint and the illuminated central machinery suggest an industrial facility that is still in operation. Cool atmospheric lighting separates the foreground platforms from the deeper machinery.</span>
+</p>
+</div>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="wide" alt="Ground-level environment / scale and materials" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 02</b>
+<span>
+<span class="i18n" data-en="Ground-level environment / scale and materials" data-zh="地面视角 / 空间尺度与材质">Ground-level environment / scale and materials</span>
+</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="section" id="gameplay">
+<header class="section-head">
+<div class="section-label">
+<b>02</b> / <span class="i18n" data-en="SPATIAL DESIGN &amp; GAMEPLAY" data-zh="空间与玩法构想">SPATIAL DESIGN &amp; GAMEPLAY</span>
+</div>
+<div>
+<h2>
+<span class="i18n" data-en="Traversal as a system." data-zh="将移动设计成一套系统。">Traversal as a system.</span>
+</h2>
+<p>
+<span class="i18n" data-en="Instead of treating the factory as a static backdrop, the layout explores how its industrial circulation could become a player mechanic." data-zh="不把工厂仅仅当作静态背景，而是探索如何将工业运输系统转化为玩家的移动机制。">Instead of treating the factory as a static backdrop, the layout explores how its industrial circulation could become a player mechanic.</span>
+</p>
+</div>
+</header>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="action" alt="Traversal concept visualization / not in-game footage" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 03</b>
+<span>
+<span class="i18n" data-en="Traversal concept visualization / not in-game footage" data-zh="移动玩法概念合成 / 非实机截图">Traversal concept visualization / not in-game footage</span>
+</span>
+</figcaption>
+</figure>
+<div class="three textblocks">
+<article>
+<div class="micro red">01</div>
+<h3>
+<span class="i18n" data-en="Read the space" data-zh="观察空间">Read the space</span>
+</h3>
+<p>
+<span class="i18n" data-en="Staggered platforms and gaps establish potential routes and height changes." data-zh="错层平台和间隙构成潜在路线及高度变化。">Staggered platforms and gaps establish potential routes and height changes.</span>
+</p>
+</article>
+<article>
+<div class="micro red">02</div>
+<h3>
+<span class="i18n" data-en="Time the transfer" data-zh="把握时机">Time the transfer</span>
+</h3>
+<p>
+<span class="i18n" data-en="The shinobi would wait for the moving freight hoists, then transfer between them during brief windows of alignment." data-zh="忍者需要观察运行中的运输梯，在短暂的对位时机完成转移。">The shinobi would wait for the moving freight hoists, then transfer between them during brief windows of alignment.</span>
+</p>
+</article>
+<article>
+<div class="micro red">03</div>
+<h3>
+<span class="i18n" data-en="Avoid detection" data-zh="规避视线">Avoid detection</span>
+</h3>
+<p>
+<span class="i18n" data-en="Elevated routes could let the player bypass guards and approach different parts of the fortress." data-zh="利用高处路线绕开守卫，并接近要塞的不同区域。">Elevated routes could let the player bypass guards and approach different parts of the fortress.</span>
+</p>
+</article>
+</div>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="combat" alt="Combat concept visualization / separate encounter study" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 04</b>
+<span>
+<span class="i18n" data-en="Combat concept visualization / separate encounter study" data-zh="战斗概念合成 / 独立遭遇场景构想">Combat concept visualization / separate encounter study</span>
+</span>
+</figcaption>
+</figure>
+<p>
+<span class="i18n" data-en="The combat image explores a contrasting ground-level encounter; it is a visual proposal, not evidence of a completed combat system. The primary traversal idea remains the moving hoist network." data-zh="战斗画面探索另一种地面遭遇情境，属于视觉构想，并不代表战斗系统已经实现。核心移动构想仍是运输梯网络。">The combat image explores a contrasting ground-level encounter; it is a visual proposal, not evidence of a completed combat system. The primary traversal idea remains the moving hoist network.</span>
+</p>
+</section>
+<section class="section" id="asset">
+<header class="section-head">
+<div class="section-label">
+<b>03</b> / <span class="i18n" data-en="KEY ASSET" data-zh="核心交互资产">KEY ASSET</span>
+</div>
+<div>
+<h2>
+<span class="i18n" data-en="The freight hoist." data-zh="运输梯。">The freight hoist.</span>
+</h2>
+<p>
+<span class="i18n" data-en="An industrial transport unit with two purposes: carrying cargo for the cult and creating a possible moving foothold for the shinobi." data-zh="同一件工业道具拥有两种用途：为机械邪教运输货物，也为忍者提供可能的移动落脚点。">An industrial transport unit with two purposes: carrying cargo for the cult and creating a possible moving foothold for the shinobi.</span>
+</p>
+</div>
+</header>
+<div class="asset-grid">
+<div class="asset-hero">
+<img class="zoom " data-key="lift" alt="Freight hoist three-quarter render" tabindex="0" decoding="async">
+<div class="asset-label">
+<span>ASSET / 01</span>
+<span>45° VIEW</span>
+</div>
+</div>
+<div>
+<h3>
+<span class="i18n" data-en="Designed for two roles." data-zh="围绕双重功能设计。">Designed for two roles.</span>
+</h3>
+<p>
+<span class="i18n" data-en="The reinforced door, visible mechanical components and worn safety-yellow finish convey a heavy-duty transport function. Its distinct silhouette is repeated throughout the scene so the hoist can be recognized from a distance." data-zh="加固舱门、外露机械组件和磨损的安全黄色涂装强调重型运输功能。鲜明的轮廓在场景中重复出现，便于玩家从远处识别。">The reinforced door, visible mechanical components and worn safety-yellow finish convey a heavy-duty transport function. Its distinct silhouette is repeated throughout the scene so the hoist can be recognized from a distance.</span>
+</p>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="liftconcept" alt="Early A / B / C design studies" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 05</b>
+<span>
+<span class="i18n" data-en="Early A / B / C design studies" data-zh="早期 A / B / C 造型探索">Early A / B / C design studies</span>
+</span>
+</figcaption>
+</figure>
+<p>
+<span class="i18n" data-en="The final model develops the enclosed cabin and paired side mechanisms into a recognizable hard-surface prop." data-zh="最终模型将封闭舱体与成对侧面机构发展为具备辨识度的硬表面道具。">The final model develops the enclosed cabin and paired side mechanisms into a recognizable hard-surface prop.</span>
+</p>
+</div>
+</div>
+<div class="route">
+<div class="section-label">
+<b>01—03</b> / <span class="i18n" data-en="PROPOSED INTERACTION LOOP" data-zh="拟议交互循环">PROPOSED INTERACTION LOOP</span>
+</div>
+<div class="three">
+<article>
+<span class="route-num">01</span>
+<h3>
+<span class="i18n" data-en="Observe" data-zh="观察">Observe</span>
+</h3>
+<p>
+<span class="i18n" data-en="Read hoist movement." data-zh="观察运输梯的运行。">Read hoist movement.</span>
+</p>
+</article>
+<article>
+<span class="route-num">02</span>
+<h3>
+<span class="i18n" data-en="Transfer" data-zh="转移">Transfer</span>
+</h3>
+<p>
+<span class="i18n" data-en="Catch the timing window." data-zh="抓住短暂的转移时机。">Catch the timing window.</span>
+</p>
+</article>
+<article>
+<span class="route-num">03</span>
+<h3>
+<span class="i18n" data-en="Reposition" data-zh="抵达">Reposition</span>
+</h3>
+<p>
+<span class="i18n" data-en="Reach a new platform." data-zh="抵达新的平台。">Reach a new platform.</span>
+</p>
+</article>
+</div>
+<p class="note">
+<span class="i18n" data-en="Design diagram only. Movement timing and feasibility require prototyping and playtesting." data-zh="仅为机制设计示意，移动时机与可行性仍需原型及测试验证。">Design diagram only. Movement timing and feasibility require prototyping and playtesting.</span>
+</p>
+</div>
+</section>
+<section class="section" id="process">
+<header class="section-head">
+<div class="section-label">
+<b>04</b> / <span class="i18n" data-en="CONCEPT &amp; PRODUCTION" data-zh="概念与制作">CONCEPT &amp; PRODUCTION</span>
+</div>
+<div>
+<h2>
+<span class="i18n" data-en="From structure to detail." data-zh="从空间结构到细节。">From structure to detail.</span>
+</h2>
+<p>
+<span class="i18n" data-en="The scene evolved from a broad industrial volume into a layered environment organized around machinery, catwalks and transport units." data-zh="场景从粗略的工业空间体块，逐步发展为由机械、走道及运输单元组织起来的多层环境。">The scene evolved from a broad industrial volume into a layered environment organized around machinery, catwalks and transport units.</span>
+</p>
+</div>
+</header>
+<div class="two">
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="sketch" alt="Early spatial sketch" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 06</b>
+<span>
+<span class="i18n" data-en="Early spatial sketch" data-zh="早期空间草图">Early spatial sketch</span>
+</span>
+</figcaption>
+</figure>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="line" alt="Refined composition / transport layout" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 07</b>
+<span>
+<span class="i18n" data-en="Refined composition / transport layout" data-zh="深化构图 / 运输系统布局">Refined composition / transport layout</span>
+</span>
+</figcaption>
+</figure>
+</div>
+<details class="refs">
+<summary>
+<span class="i18n" data-en="View visual research / third-party reference board" data-zh="查看视觉研究 / 第三方参考板">View visual research / third-party reference board</span>
+</summary>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="ref" alt="Research references — not original assets" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 08</b>
+<span>
+<span class="i18n" data-en="Research references — not original assets" data-zh="研究参考 — 非原创作品">Research references — not original assets</span>
+</span>
+</figcaption>
+</figure>
+<p class="note">
+<span class="i18n" data-en="Private review only. Verify image sources and publication permission before public release." data-zh="仅供内部审阅；公开前需核实图片来源与展示许可。">Private review only. Verify image sources and publication permission before public release.</span>
+</p>
+</details>
+<div class="three process">
+<article>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="step0" alt="01 / Blockout" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 09</b>
+<span>
+<span class="i18n" data-en="01 / Blockout" data-zh="01 / 初始体块">01 / Blockout</span>
+</span>
+</figcaption>
+</figure>
+<p>
+<span class="i18n" data-en="Establish the room volume and platform levels." data-zh="建立空间体量及平台高差。">Establish the room volume and platform levels.</span>
+</p>
+</article>
+<article>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="step1" alt="02 / Structural detail" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 10</b>
+<span>
+<span class="i18n" data-en="02 / Structural detail" data-zh="02 / 结构深化">02 / Structural detail</span>
+</span>
+</figcaption>
+</figure>
+<p>
+<span class="i18n" data-en="Develop pipes, beams and industrial surfaces." data-zh="深化管线、梁架及工业结构。">Develop pipes, beams and industrial surfaces.</span>
+</p>
+</article>
+<article>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="step2" alt="03 / Transport integration" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 11</b>
+<span>
+<span class="i18n" data-en="03 / Transport integration" data-zh="03 / 运输系统">03 / Transport integration</span>
+</span>
+</figcaption>
+</figure>
+<p>
+<span class="i18n" data-en="Introduce repeated hoists and refine circulation." data-zh="加入重复的运输梯并细化空间流通。">Introduce repeated hoists and refine circulation.</span>
+</p>
+</article>
+</div>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="clay" alt="Developed scene / lit clay render" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 12</b>
+<span>
+<span class="i18n" data-en="Developed scene / lit clay render" data-zh="深化场景 / 带灯光白模">Developed scene / lit clay render</span>
+</span>
+</figcaption>
+</figure>
+</section>
+<section class="section" id="lighting">
+<header class="section-head">
+<div class="section-label">
+<b>05</b> / <span class="i18n" data-en="LIGHTING &amp; ATMOSPHERE" data-zh="灯光与氛围">LIGHTING &amp; ATMOSPHERE</span>
+</div>
+<div>
+<h2>
+<span class="i18n" data-en="Finding the right tension." data-zh="寻找合适的氛围张力。">Finding the right tension.</span>
+</h2>
+<p>
+<span class="i18n" data-en="The lighting studies explore different readings of the same industrial space, from furnace heat to an uneasy green glow and a cooler final atmosphere." data-zh="灯光迭代探索同一工业空间的不同解读：熔炉热感、不安的绿色光源，以及最终较冷的环境氛围。">The lighting studies explore different readings of the same industrial space, from furnace heat to an uneasy green glow and a cooler final atmosphere.</span>
+</p>
+</div>
+</header>
+<div class="three">
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="orange" alt="Warm furnace study" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 13</b>
+<span>
+<span class="i18n" data-en="Warm furnace study" data-zh="暖色熔炉方案">Warm furnace study</span>
+</span>
+</figcaption>
+</figure>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="green" alt="Green industrial study" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 14</b>
+<span>
+<span class="i18n" data-en="Green industrial study" data-zh="绿色工业方案">Green industrial study</span>
+</span>
+</figcaption>
+</figure>
+<figure class="">
+<div class="media">
+<img class="zoom " data-key="main" alt="Final cool atmosphere" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 15</b>
+<span>
+<span class="i18n" data-en="Final cool atmosphere" data-zh="最终冷色氛围">Final cool atmosphere</span>
+</span>
+</figcaption>
+</figure>
+</div>
+<div class="split textblocks">
+<h3>
+<span class="i18n" data-en="Readability through contrast." data-zh="通过对比建立可读性。">Readability through contrast.</span>
+</h3>
+<p>
+<span class="i18n" data-en="In the final composition, the cooler background recedes while the yellow transport equipment and railings retain their visual identity. Haze helps distinguish overlapping spatial layers without removing the sense of industrial density." data-zh="最终构图中，冷色背景向后退让，黄色运输设备与栏杆保留视觉识别性。雾气帮助分离重叠的空间层次，同时维持工业结构的密集感。">In the final composition, the cooler background recedes while the yellow transport equipment and railings retain their visual identity. Haze helps distinguish overlapping spatial layers without removing the sense of industrial density.</span>
+</p>
+</div>
+</section>
+<section class="section" id="render">
+<header class="section-head">
+<div class="section-label">
+<b>06</b> / <span class="i18n" data-en="RENDERING &amp; COMPOSITING" data-zh="渲染与合成">RENDERING &amp; COMPOSITING</span>
+</div>
+<div>
+<h2>
+<span class="i18n" data-en="Behind the image." data-zh="图像背后。">Behind the image.</span>
+</h2>
+<p>
+<span class="i18n" data-en="Explore the different passes and the structural information behind the final render." data-zh="查看不同渲染通道及最终画面背后的结构信息。">Explore the different passes and the structural information behind the final render.</span>
+</p>
+</div>
+</header>
+<div class="pass-grid">
+<div>
+<div class="media pass-image">
+<img class="zoom " data-key="main" alt="Final environment render" tabindex="0" decoding="async">
+</div>
+<figcaption>
+<b>FIG. 16</b>
+<span id="passcaption">
+<span class="i18n" data-en="Final render" data-zh="最终渲染">Final render</span>
+</span>
+</figcaption>
+</div>
+<div class="pass-controls">
+<button class="pass" data-pass="main" aria-pressed="true">
+<b>01</b>
+<span class="i18n" data-en="Final render" data-zh="最终渲染">Final render</span>
+<span class="arrow">↗</span>
+</button>
+<button class="pass" data-pass="ao" aria-pressed="false">
+<b>02</b>
+<span class="i18n" data-en="Ambient occlusion" data-zh="AO 环境遮蔽">Ambient occlusion</span>
+<span class="arrow">↗</span>
+</button>
+<button class="pass" data-pass="id" aria-pressed="false">
+<b>03</b>
+<span class="i18n" data-en="ID pass" data-zh="ID 识别通道">ID pass</span>
+<span class="arrow">↗</span>
+</button>
+<button class="pass" data-pass="mist" aria-pressed="false">
+<b>04</b>
+<span class="i18n" data-en="Mist pass" data-zh="雾场通道">Mist pass</span>
+<span class="arrow">↗</span>
+</button>
+<button class="pass" data-pass="clay" aria-pressed="false">
+<b>05</b>
+<span class="i18n" data-en="Lit clay" data-zh="带灯光白模">Lit clay</span>
+<span class="arrow">↗</span>
+</button>
+<p id="passdesc">
+<span class="i18n" data-en="Lighting, materials and atmospheric composition." data-zh="灯光、材质与氛围合成。">Lighting, materials and atmospheric composition.</span>
+</p>
+</div>
+</div>
+</section>
+<section class="section" id="credits">
+<header class="section-head">
+<div class="section-label">
+<b>07</b> / <span class="i18n" data-en="ROLE &amp; ATTRIBUTION" data-zh="贡献与署名">ROLE &amp; ATTRIBUTION</span>
+</div>
+<div>
+<h2>
+<span class="i18n" data-en="Project credits." data-zh="项目贡献。">Project credits.</span>
+</h2>
+<p>
+<span class="i18n" data-en="A personal environment-art and level-concept study, developed with instructional guidance." data-zh="在教学指导下完成的个人场景美术与关卡概念学习项目。">A personal environment-art and level-concept study, developed with instructional guidance.</span>
+</p>
+</div>
+</header>
+<div class="split credits">
+<div>
+<h3>
+<span class="i18n" data-en="My contribution" data-zh="个人贡献">My contribution</span>
+</h3>
+<p>
+<span class="i18n" data-en="Environment concept development, major scene geometry, hard-surface prop modeling, scene assembly, lighting exploration and visual presentation." data-zh="环境概念深化、主要场景几何、硬表面道具建模、场景搭建、灯光探索及视觉呈现。">Environment concept development, major scene geometry, hard-surface prop modeling, scene assembly, lighting exploration and visual presentation.</span>
+</p>
+</div>
+<div>
+<h3>
+<span class="i18n" data-en="Asset attribution" data-zh="外部素材说明">Asset attribution</span>
+</h3>
+<p>
+<span class="i18n" data-en="Most major scene geometry was modeled by me. A background pipe cluster and a trash bin are external assets; third-party Blender materials were used. Character models and compositing elements are not claimed as original modeling work." data-zh="主要场景几何由本人建模；背景一处管道集群及垃圾箱为外部资产，材质使用第三方 Blender 材质。角色模型及合成元素不作为本人原创建模成果申报。">Most major scene geometry was modeled by me. A background pipe cluster and a trash bin are external assets; third-party Blender materials were used. Character models and compositing elements are not claimed as original modeling work.</span>
+</p>
+<p>
+<span class="i18n" data-en="Instructor, external asset creators and exact licenses to be confirmed before publication. The gameplay scenes are concept visualizations, not playable builds." data-zh="指导教师、外部素材作者及具体授权待正式发布前核实。玩法画面为概念展示，并非可玩版本。">Instructor, external asset creators and exact licenses to be confirmed before publication. The gameplay scenes are concept visualizations, not playable builds.</span>
+</p>
+</div>
+</div>
+</section>
+<footer>
+<a class="brand" href="#top">LIAN ZHU<i>.</i>
+</a>
+<span class="micro">
+<span class="i18n" data-en="SELECTED WORK / 02 · PRIVATE PREVIEW" data-zh="精选作品 / 02 · 内部审阅原型">SELECTED WORK / 02 · PRIVATE PREVIEW</span>
+</span>
+<a href="#top">
+<span class="i18n" data-en="BACK TO TOP ↑" data-zh="返回顶部 ↑">BACK TO TOP ↑</span>
+</a>
+</footer>
+</main>
+<div class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image preview">
+<img alt="">
+<button aria-label="Close image">×</button>
+<p>
+</p>
+</div>
+<script>const assets={"main": "../../site/assets/images/shadow-embedded-main.webp", "action": "../../site/assets/images/shadow-embedded-action.webp", "ao": "../../site/assets/images/shadow-embedded-ao.webp", "id": "../../site/assets/images/shadow-embedded-id.webp", "ref": "../../site/../tools/asset-private/shadow-embedded-ref.webp", "sketch": "../../site/assets/images/shadow-embedded-sketch.webp", "clay": "../../site/assets/images/shadow-embedded-clay.webp", "orange": "../../site/assets/images/shadow-embedded-orange.webp", "green": "../../site/assets/images/shadow-embedded-green.webp", "wide": "../../site/assets/images/shadow-embedded-wide.webp", "mist": "../../site/assets/images/shadow-embedded-mist.webp", "line": "../../site/assets/images/shadow-embedded-line.webp", "lift": "../../site/assets/images/shadow-embedded-lift.webp", "liftconcept": "../../site/assets/images/shadow-embedded-liftconcept.webp", "liftfront": "../../site/assets/images/shadow-embedded-liftfront.webp", "combat": "../../site/assets/images/shadow-embedded-combat.webp", "step0": "../../site/assets/images/shadow-embedded-step0.webp", "step1": "../../site/assets/images/shadow-embedded-step1.webp", "step2": "../../site/assets/images/shadow-embedded-step2.webp", "early": "../../site/assets/images/shadow-embedded-early.webp"};const passInfo={"main": ["Final render", "最终渲染", "Lighting, materials and atmospheric composition.", "灯光、材质与氛围合成。"], "ao": ["Ambient occlusion", "AO 环境遮蔽", "Geometry and contact shadows reveal the structural relationships.", "通过结构与接触阴影观察几何关系。"], "id": ["ID pass", "ID 识别通道", "Color-coded regions support targeted compositing selections.", "利用颜色区分区域，辅助后期选区。"], "mist": ["Mist pass", "雾场通道", "Depth information separates foreground and background.", "深度信息用于区分前景与背景。"], "clay": ["Lit clay", "带灯光白模", "Inspect the lighting and forms without the final surface treatment.", "不依赖最终材质观察灯光与形体。"]};const $=s=>document.querySelector(s);const body=document.body;document.querySelectorAll('img[data-key]').forEach(im=>im.src=assets[im.dataset.key]);function setLang(){const l=body.dataset.lang;document.documentElement.lang=l==='zh'?'zh-CN':'en';document.querySelectorAll('.i18n').forEach(el=>el.textContent=el.dataset[l]);$('#theme').textContent=body.dataset.theme==='dark'?(l==='zh'?'浅色 ↗':'LIGHT ↗'):(l==='zh'?'深色 ↗':'DARK ↗');}$('#lang').onclick=()=>{body.dataset.lang=body.dataset.lang==='en'?'zh':'en';setLang()};$('#theme').onclick=()=>{body.dataset.theme=body.dataset.theme==='dark'?'light':'dark';setLang()};$('#type').onchange=e=>{body.dataset.font=e.target.value;if(e.target.value==='space'||e.target.value==='plex'){const id='font-'+e.target.value;if(!document.getElementById(id)){const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href=e.target.value==='space'?'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap':'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@700&display=swap';document.head.append(l)}}};function setText(el,en,zh){const span=el.querySelector('.i18n');span.dataset.en=en;span.dataset.zh=zh;span.textContent=span.dataset[body.dataset.lang]};document.querySelectorAll('.pass').forEach(b=>b.onclick=()=>{const k=b.dataset.pass;const v=passInfo[k];const im=$('.pass-image img');im.dataset.key=k;im.src=assets[k];im.alt=v[0];setText($('#passcaption'),v[0],v[1]);setText($('#passdesc'),v[2],v[3]);document.querySelectorAll('.pass').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});const lb=$('.lightbox');let previous;function open(im){previous=im;lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('p').textContent=im.alt;lb.classList.add('open');lb.setAttribute('aria-hidden','false');lb.querySelector('button').focus()}function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');if(previous)previous.focus()}document.querySelectorAll('.zoom').forEach(im=>{im.onclick=()=>open(im);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im)}}});lb.querySelector('button').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});setLang();</script>
+</body>
+</html>

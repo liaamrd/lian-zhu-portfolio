@@ -1,0 +1,11 @@
+{
+  "normalMotionReveal": true,
+  "bothThemesAllPages": true,
+  "desktopAndMobile": true,
+  "fontLoaded": true,
+  "blockedAutoplayFallback": true,
+  "playsOnce": true,
+  "pagehideStopsAndResets": true,
+  "missingAudioErrorAndRetry": true,
+  "errors": []
+}

@@ -1,0 +1,80 @@
+/* Section 04: existing type, surface and motion tokens, scoped editorial layout. */
+#trailblazers .label-editorial-heading {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  margin-bottom: clamp(48px, 5vw, 76px);
+}
+#trailblazers .label-editorial-heading .eyebrow {
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--muted);
+}
+#trailblazers .label-editorial-heading h2 {
+  grid-area: 1 / 1;
+  justify-self: center;
+  max-width: 100%;
+  margin-top: 36px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(48px, 5.5vw, 84px);
+}
+#trailblazers .label-editorial-row {
+  display: grid;
+  align-items: start;
+  gap: clamp(28px, 3vw, 48px);
+}
+#trailblazers .label-editorial-intro {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+#trailblazers .label-editorial-copy { min-width: 0; }
+#trailblazers .label-editorial-kicker {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+#trailblazers .label-editorial-copy h3 { margin: 14px 0 22px; }
+#trailblazers .label-editorial-copy p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 58ch;
+}
+#trailblazers .label-editorial-copy p:last-child { margin-bottom: 0; }
+#trailblazers .label-editorial-copy .text-link { margin-top: 4px; }
+#trailblazers .label-editorial-catalogue {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  margin-top: clamp(40px, 4vw, 64px);
+  padding-top: clamp(32px, 3vw, 48px);
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+#trailblazers .label-editorial-artwork {
+  width: 100%;
+  justify-self: end;
+}
+#trailblazers .figure-link { background: transparent; }
+#trailblazers .figure-link img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+#trailblazers figcaption { margin-top: 12px; }
+@media (max-width: 1000px) {
+  #trailblazers .label-editorial-heading h2 { margin-top: 42px; }
+  #trailblazers .label-editorial-copy h3 { font-size: 30px; }
+  #trailblazers .label-editorial-copy p { font-size: 15px; }
+  #trailblazers .label-editorial-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  #trailblazers .label-editorial-heading h2 {
+    font-size: clamp(38px, 9vw, 58px);
+    margin-top: 48px;
+  }
+  #trailblazers .label-editorial-row { grid-template-columns: 1fr; gap: 30px; }
+  #trailblazers .label-editorial-artwork { justify-self: stretch; }
+}

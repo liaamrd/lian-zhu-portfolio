@@ -1,0 +1,247 @@
+{
+  "layouts": [
+    {
+      "route": "home",
+      "width": 1920,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 1920,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 1440,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 1440,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 1280,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 1280,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 768,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 768,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 390,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "home",
+      "width": 390,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 1920,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 1920,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 1440,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 1440,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 1280,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 1280,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 768,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 768,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 390,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/shadow-factory/",
+      "width": 390,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 1920,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 1920,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 1440,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 1440,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 1280,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 1280,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 768,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 768,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 390,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/magic-academy/",
+      "width": 390,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 1920,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 1920,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 1440,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 1440,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 1280,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 1280,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 768,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 768,
+      "language": "zh",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 390,
+      "language": "en",
+      "overflow": false
+    },
+    {
+      "route": "projects/music/",
+      "width": 390,
+      "language": "zh",
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "functional": "gallery, focus, escape, render and lighting switches, filters, playback, volume, seek, defaults, cross-page preferences, mobile navigation, no-JS content passed"
+}

@@ -1,0 +1,279 @@
+TEXT: Shadow Factory — Lian Zhu / Portfolio
+LINK: #top
+TEXT: LIAN ZHU
+TEXT: .
+LINK: #world
+COPY: WORLD | 世界观
+TEXT: WORLD
+LINK: #gameplay
+COPY: GAMEPLAY | 玩法
+TEXT: GAMEPLAY
+LINK: #process
+COPY: PROCESS | 过程
+TEXT: PROCESS
+LINK: #credits
+COPY: CREDITS | 署名
+TEXT: CREDITS
+COPY: TYPE | 字体
+TEXT: TYPE
+TEXT: Inter Display
+TEXT: Helvetica / Arial
+TEXT: Space Grotesk
+TEXT: IBM Plex Condensed
+TEXT: LIGHT ↗
+TEXT: 中文 / EN
+TEXT: 02
+TEXT: /
+COPY: SELECTED WORK / ENVIRONMENT & LEVEL CONCEPT | 精选作品 / 场景与关卡概念
+TEXT: SELECTED WORK / ENVIRONMENT & LEVEL CONCEPT
+COPY: Shadow Factory. | 暗影工厂。
+TEXT: Shadow Factory.
+COPY: A vertical war machine. An industrial environment conceived around movement, timing and infiltration. | 一座垂直运转的战争机器。围绕移动、时机与潜行构思的工业科幻场景。
+TEXT: A vertical war machine. An industrial environment conceived around movement, timing and infiltration.
+COPY: 3D ENVIRONMENT / LEVEL CONCEPT | 3D 场景 / 关卡概念
+TEXT: 3D ENVIRONMENT / LEVEL CONCEPT
+IMAGE: main Final environment render / main view
+TEXT: FIG. 01
+COPY: Final environment render / main view | 最终场景渲染 / 主视角
+TEXT: Final environment render / main view
+COPY: DISCIPLINE | 方向
+TEXT: DISCIPLINE
+COPY: Environment art / Level concept | 场景美术 / 关卡概念
+TEXT: Environment art / Level concept
+COPY: TOOLS | 工具
+TEXT: TOOLS
+COPY: Blender / compositing | Blender / 后期合成
+TEXT: Blender / compositing
+COPY: FORMAT | 形式
+TEXT: FORMAT
+COPY: Personal training project | 个人学习项目
+TEXT: Personal training project
+COPY: STATUS | 状态
+TEXT: STATUS
+COPY: Visual concept / not playable | 视觉概念 / 非可玩关卡
+TEXT: Visual concept / not playable
+TEXT: 01
+TEXT: /
+COPY: WORLD & ATMOSPHERE | 世界观与氛围
+TEXT: WORLD & ATMOSPHERE
+COPY: A fortress built to move. | 一座运转中的要塞。
+TEXT: A fortress built to move.
+COPY: The factory is imagined as infrastructure that has become a weapon in its own right. | 将工厂本身设想为一座武器化的基础设施。
+TEXT: The factory is imagined as infrastructure that has become a weapon in its own right.
+COPY: Control the lifts. Control the fortress. | 控制运输梯，就能控制整座要塞。
+TEXT: Control the lifts. Control the fortress.
+COPY: Seized by a mechanical cult, the fortress factory has been transformed into a vertical war machine. Its network of elevators sustains the movement of weapons and cargo, and the cult believes that controlling this system will keep its core beyond reach. Until a shinobi arrives. | 这座要塞工厂被机械邪教占据，改造成一座垂直运转的战争机器。复杂的升降梯网络维持武器与货物的流通，邪教相信，只要掌控这套系统，核心便无人能及。直到那名忍者到来。
+TEXT: Seized by a mechanical cult, the fortress factory has been transformed into a vertical war machine. Its network of elevators sustains the movement of weapons and cargo, and the cult believes that controlling this system will keep its core beyond reach. Until a shinobi arrives.
+COPY: Repeating steel structures, weathered yellow paint and the illuminated central machinery suggest an industrial facility that is still in operation. Cool atmospheric lighting separates the foreground platforms from the deeper machinery. | 重复的钢架、磨损的黄色涂装和发光的中央设备暗示工厂仍在运作。冷色环境光将前景平台与深处的机械设施分离。
+TEXT: Repeating steel structures, weathered yellow paint and the illuminated central machinery suggest an industrial facility that is still in operation. Cool atmospheric lighting separates the foreground platforms from the deeper machinery.
+IMAGE: wide Ground-level environment / scale and materials
+TEXT: FIG. 02
+COPY: Ground-level environment / scale and materials | 地面视角 / 空间尺度与材质
+TEXT: Ground-level environment / scale and materials
+TEXT: 02
+TEXT: /
+COPY: SPATIAL DESIGN & GAMEPLAY | 空间与玩法构想
+TEXT: SPATIAL DESIGN & GAMEPLAY
+COPY: Traversal as a system. | 将移动设计成一套系统。
+TEXT: Traversal as a system.
+COPY: Instead of treating the factory as a static backdrop, the layout explores how its industrial circulation could become a player mechanic. | 不把工厂仅仅当作静态背景，而是探索如何将工业运输系统转化为玩家的移动机制。
+TEXT: Instead of treating the factory as a static backdrop, the layout explores how its industrial circulation could become a player mechanic.
+IMAGE: action Traversal concept visualization / not in-game footage
+TEXT: FIG. 03
+COPY: Traversal concept visualization / not in-game footage | 移动玩法概念合成 / 非实机截图
+TEXT: Traversal concept visualization / not in-game footage
+TEXT: 01
+COPY: Read the space | 观察空间
+TEXT: Read the space
+COPY: Staggered platforms and gaps establish potential routes and height changes. | 错层平台和间隙构成潜在路线及高度变化。
+TEXT: Staggered platforms and gaps establish potential routes and height changes.
+TEXT: 02
+COPY: Time the transfer | 把握时机
+TEXT: Time the transfer
+COPY: The shinobi would wait for the moving freight hoists, then transfer between them during brief windows of alignment. | 忍者需要观察运行中的运输梯，在短暂的对位时机完成转移。
+TEXT: The shinobi would wait for the moving freight hoists, then transfer between them during brief windows of alignment.
+TEXT: 03
+COPY: Avoid detection | 规避视线
+TEXT: Avoid detection
+COPY: Elevated routes could let the player bypass guards and approach different parts of the fortress. | 利用高处路线绕开守卫，并接近要塞的不同区域。
+TEXT: Elevated routes could let the player bypass guards and approach different parts of the fortress.
+IMAGE: combat Combat concept visualization / separate encounter study
+TEXT: FIG. 04
+COPY: Combat concept visualization / separate encounter study | 战斗概念合成 / 独立遭遇场景构想
+TEXT: Combat concept visualization / separate encounter study
+COPY: The combat image explores a contrasting ground-level encounter; it is a visual proposal, not evidence of a completed combat system. The primary traversal idea remains the moving hoist network. | 战斗画面探索另一种地面遭遇情境，属于视觉构想，并不代表战斗系统已经实现。核心移动构想仍是运输梯网络。
+TEXT: The combat image explores a contrasting ground-level encounter; it is a visual proposal, not evidence of a completed combat system. The primary traversal idea remains the moving hoist network.
+TEXT: 03
+TEXT: /
+COPY: KEY ASSET | 核心交互资产
+TEXT: KEY ASSET
+COPY: The freight hoist. | 运输梯。
+TEXT: The freight hoist.
+COPY: An industrial transport unit with two purposes: carrying cargo for the cult and creating a possible moving foothold for the shinobi. | 同一件工业道具拥有两种用途：为机械邪教运输货物，也为忍者提供可能的移动落脚点。
+TEXT: An industrial transport unit with two purposes: carrying cargo for the cult and creating a possible moving foothold for the shinobi.
+IMAGE: lift Freight hoist three-quarter render
+TEXT: ASSET / 01
+TEXT: 45° VIEW
+COPY: Designed for two roles. | 围绕双重功能设计。
+TEXT: Designed for two roles.
+COPY: The reinforced door, visible mechanical components and worn safety-yellow finish convey a heavy-duty transport function. Its distinct silhouette is repeated throughout the scene so the hoist can be recognized from a distance. | 加固舱门、外露机械组件和磨损的安全黄色涂装强调重型运输功能。鲜明的轮廓在场景中重复出现，便于玩家从远处识别。
+TEXT: The reinforced door, visible mechanical components and worn safety-yellow finish convey a heavy-duty transport function. Its distinct silhouette is repeated throughout the scene so the hoist can be recognized from a distance.
+IMAGE: liftconcept Early A / B / C design studies
+TEXT: FIG. 05
+COPY: Early A / B / C design studies | 早期 A / B / C 造型探索
+TEXT: Early A / B / C design studies
+COPY: The final model develops the enclosed cabin and paired side mechanisms into a recognizable hard-surface prop. | 最终模型将封闭舱体与成对侧面机构发展为具备辨识度的硬表面道具。
+TEXT: The final model develops the enclosed cabin and paired side mechanisms into a recognizable hard-surface prop.
+TEXT: 01—03
+TEXT: /
+COPY: PROPOSED INTERACTION LOOP | 拟议交互循环
+TEXT: PROPOSED INTERACTION LOOP
+TEXT: 01
+COPY: Observe | 观察
+TEXT: Observe
+COPY: Read hoist movement. | 观察运输梯的运行。
+TEXT: Read hoist movement.
+TEXT: 02
+COPY: Transfer | 转移
+TEXT: Transfer
+COPY: Catch the timing window. | 抓住短暂的转移时机。
+TEXT: Catch the timing window.
+TEXT: 03
+COPY: Reposition | 抵达
+TEXT: Reposition
+COPY: Reach a new platform. | 抵达新的平台。
+TEXT: Reach a new platform.
+COPY: Design diagram only. Movement timing and feasibility require prototyping and playtesting. | 仅为机制设计示意，移动时机与可行性仍需原型及测试验证。
+TEXT: Design diagram only. Movement timing and feasibility require prototyping and playtesting.
+TEXT: 04
+TEXT: /
+COPY: CONCEPT & PRODUCTION | 概念与制作
+TEXT: CONCEPT & PRODUCTION
+COPY: From structure to detail. | 从空间结构到细节。
+TEXT: From structure to detail.
+COPY: The scene evolved from a broad industrial volume into a layered environment organized around machinery, catwalks and transport units. | 场景从粗略的工业空间体块，逐步发展为由机械、走道及运输单元组织起来的多层环境。
+TEXT: The scene evolved from a broad industrial volume into a layered environment organized around machinery, catwalks and transport units.
+IMAGE: sketch Early spatial sketch
+TEXT: FIG. 06
+COPY: Early spatial sketch | 早期空间草图
+TEXT: Early spatial sketch
+IMAGE: line Refined composition / transport layout
+TEXT: FIG. 07
+COPY: Refined composition / transport layout | 深化构图 / 运输系统布局
+TEXT: Refined composition / transport layout
+COPY: View visual research / third-party reference board | 查看视觉研究 / 第三方参考板
+TEXT: View visual research / third-party reference board
+IMAGE: ref Research references — not original assets
+TEXT: FIG. 08
+COPY: Research references — not original assets | 研究参考 — 非原创作品
+TEXT: Research references — not original assets
+COPY: Private review only. Verify image sources and publication permission before public release. | 仅供内部审阅；公开前需核实图片来源与展示许可。
+TEXT: Private review only. Verify image sources and publication permission before public release.
+IMAGE: step0 01 / Blockout
+TEXT: FIG. 09
+COPY: 01 / Blockout | 01 / 初始体块
+TEXT: 01 / Blockout
+COPY: Establish the room volume and platform levels. | 建立空间体量及平台高差。
+TEXT: Establish the room volume and platform levels.
+IMAGE: step1 02 / Structural detail
+TEXT: FIG. 10
+COPY: 02 / Structural detail | 02 / 结构深化
+TEXT: 02 / Structural detail
+COPY: Develop pipes, beams and industrial surfaces. | 深化管线、梁架及工业结构。
+TEXT: Develop pipes, beams and industrial surfaces.
+IMAGE: step2 03 / Transport integration
+TEXT: FIG. 11
+COPY: 03 / Transport integration | 03 / 运输系统
+TEXT: 03 / Transport integration
+COPY: Introduce repeated hoists and refine circulation. | 加入重复的运输梯并细化空间流通。
+TEXT: Introduce repeated hoists and refine circulation.
+IMAGE: clay Developed scene / lit clay render
+TEXT: FIG. 12
+COPY: Developed scene / lit clay render | 深化场景 / 带灯光白模
+TEXT: Developed scene / lit clay render
+TEXT: 05
+TEXT: /
+COPY: LIGHTING & ATMOSPHERE | 灯光与氛围
+TEXT: LIGHTING & ATMOSPHERE
+COPY: Finding the right tension. | 寻找合适的氛围张力。
+TEXT: Finding the right tension.
+COPY: The lighting studies explore different readings of the same industrial space, from furnace heat to an uneasy green glow and a cooler final atmosphere. | 灯光迭代探索同一工业空间的不同解读：熔炉热感、不安的绿色光源，以及最终较冷的环境氛围。
+TEXT: The lighting studies explore different readings of the same industrial space, from furnace heat to an uneasy green glow and a cooler final atmosphere.
+IMAGE: orange Warm furnace study
+TEXT: FIG. 13
+COPY: Warm furnace study | 暖色熔炉方案
+TEXT: Warm furnace study
+IMAGE: green Green industrial study
+TEXT: FIG. 14
+COPY: Green industrial study | 绿色工业方案
+TEXT: Green industrial study
+IMAGE: main Final cool atmosphere
+TEXT: FIG. 15
+COPY: Final cool atmosphere | 最终冷色氛围
+TEXT: Final cool atmosphere
+COPY: Readability through contrast. | 通过对比建立可读性。
+TEXT: Readability through contrast.
+COPY: In the final composition, the cooler background recedes while the yellow transport equipment and railings retain their visual identity. Haze helps distinguish overlapping spatial layers without removing the sense of industrial density. | 最终构图中，冷色背景向后退让，黄色运输设备与栏杆保留视觉识别性。雾气帮助分离重叠的空间层次，同时维持工业结构的密集感。
+TEXT: In the final composition, the cooler background recedes while the yellow transport equipment and railings retain their visual identity. Haze helps distinguish overlapping spatial layers without removing the sense of industrial density.
+TEXT: 06
+TEXT: /
+COPY: RENDERING & COMPOSITING | 渲染与合成
+TEXT: RENDERING & COMPOSITING
+COPY: Behind the image. | 图像背后。
+TEXT: Behind the image.
+COPY: Explore the different passes and the structural information behind the final render. | 查看不同渲染通道及最终画面背后的结构信息。
+TEXT: Explore the different passes and the structural information behind the final render.
+IMAGE: main Final environment render
+TEXT: FIG. 16
+COPY: Final render | 最终渲染
+TEXT: Final render
+TEXT: 01
+COPY: Final render | 最终渲染
+TEXT: Final render
+TEXT: ↗
+TEXT: 02
+COPY: Ambient occlusion | AO 环境遮蔽
+TEXT: Ambient occlusion
+TEXT: ↗
+TEXT: 03
+COPY: ID pass | ID 识别通道
+TEXT: ID pass
+TEXT: ↗
+TEXT: 04
+COPY: Mist pass | 雾场通道
+TEXT: Mist pass
+TEXT: ↗
+TEXT: 05
+COPY: Lit clay | 带灯光白模
+TEXT: Lit clay
+TEXT: ↗
+COPY: Lighting, materials and atmospheric composition. | 灯光、材质与氛围合成。
+TEXT: Lighting, materials and atmospheric composition.
+TEXT: 07
+TEXT: /
+COPY: ROLE & ATTRIBUTION | 贡献与署名
+TEXT: ROLE & ATTRIBUTION
+COPY: Project credits. | 项目贡献。
+TEXT: Project credits.
+COPY: A personal environment-art and level-concept study, developed with instructional guidance. | 在教学指导下完成的个人场景美术与关卡概念学习项目。
+TEXT: A personal environment-art and level-concept study, developed with instructional guidance.
+COPY: My contribution | 个人贡献
+TEXT: My contribution
+COPY: Environment concept development, major scene geometry, hard-surface prop modeling, scene assembly, lighting exploration and visual presentation. | 环境概念深化、主要场景几何、硬表面道具建模、场景搭建、灯光探索及视觉呈现。
+TEXT: Environment concept development, major scene geometry, hard-surface prop modeling, scene assembly, lighting exploration and visual presentation.
+COPY: Asset attribution | 外部素材说明
+TEXT: Asset attribution
+COPY: Most major scene geometry was modeled by me. A background pipe cluster and a trash bin are external assets; third-party Blender materials were used. Character models and compositing elements are not claimed as original modeling work. | 主要场景几何由本人建模；背景一处管道集群及垃圾箱为外部资产，材质使用第三方 Blender 材质。角色模型及合成元素不作为本人原创建模成果申报。
+TEXT: Most major scene geometry was modeled by me. A background pipe cluster and a trash bin are external assets; third-party Blender materials were used. Character models and compositing elements are not claimed as original modeling work.
+COPY: Instructor, external asset creators and exact licenses to be confirmed before publication. The gameplay scenes are concept visualizations, not playable builds. | 指导教师、外部素材作者及具体授权待正式发布前核实。玩法画面为概念展示，并非可玩版本。
+TEXT: Instructor, external asset creators and exact licenses to be confirmed before publication. The gameplay scenes are concept visualizations, not playable builds.
+LINK: #top
+TEXT: LIAN ZHU
+TEXT: .
+COPY: SELECTED WORK / 02 · PRIVATE PREVIEW | 精选作品 / 02 · 内部审阅原型
+TEXT: SELECTED WORK / 02 · PRIVATE PREVIEW
+LINK: #top
+COPY: BACK TO TOP ↑ | 返回顶部 ↑
+TEXT: BACK TO TOP ↑
+IMAGE:  
+TEXT: ×
