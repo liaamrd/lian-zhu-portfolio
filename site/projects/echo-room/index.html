@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ECHO ROOM | Lian Zhu</title>
+  <meta name="description" content="ECHO ROOM is a sound-driven maze prototype built in Godot with Wwise.">
+  <meta property="og:title" content="ECHO ROOM | Lian Zhu">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{const t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch{}</script>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  <script defer src="../../js/main.js"></script>
+  <link rel="stylesheet" href="echo-room.css">
+  <script defer src="echo-room.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip"><span class="" data-en="Skip to content" data-zh="跳至正文" >Skip to content</span></a>
+  <div class="wrap">
+    <header class="site-header" id="top">
+      <a class="brand" href="../../index.html">LIAN ZHU<span>.</span></a>
+      <nav class="navlinks" id="navigation" aria-label="Main navigation" data-label-en="Main navigation" data-label-zh="主导航"><a href="../../index.html#work" aria-current=page><span class="" data-en="Work" data-zh="作品" >Work</span></a><a href="../../index.html#about"><span class="" data-en="About" data-zh="关于" >About</span></a><a href="../../index.html#experience"><span class="" data-en="Experience" data-zh="经历" >Experience</span></a><a href="../../index.html#contact"><span class="" data-en="Contact" data-zh="联系" >Contact</span></a></nav>
+      <div class="preferences"><button type="button" data-language-toggle aria-label="Switch language / 切换语言">中文</button><button type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon" aria-hidden="true"></span></button></div>
+      <button class="menu-toggle" data-menu aria-expanded="false" aria-controls="navigation"><span class="" data-en="Menu" data-zh="菜单" >Menu</span></button>
+    </header>
+  </div>
+  <main class="echo-room" id="main" lang="en">
+    <nav class="echo-section-nav" aria-label="Project navigation">
+      <a href="#ideation">Ideation</a>
+      <a href="#journey">Journey</a>
+      <a href="#audio">Audio</a>
+      <a href="#project">Gameplay</a>
+      <a href="#about">Reflection</a>
+    </nav>
+    <div class="project-index">04 / INTERACTIVE GAME PROJECT / 2026</div>
+    <section class="hero">
+      <div class="hero-copy">
+        <div>
+          <div class="echo-eyebrow">A sound-driven maze experience</div>
+          <h1>ECHO<br>ROOM<span>.</span></h1>
+          <div class="tagline">See by sound.<br>Survive by silence.</div>
+          <p class="hero-desc">A 2D maze game inspired by Pac-Man, where sound reveals the environment, guides exploration and creates danger.</p>
+        </div>
+        <div class="hero-meta">
+          <span>Godot 4.7</span><span>Wwise 2025</span><span>2D Prototype</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="sonar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="echo-media"><img src="assets/echo-room-full-light-a.webp" width="1280" height="960" fetchpriority="high" decoding="async" alt="Fully lit maze showing the player, ghosts, collectibles, exit and HUD"></div>
+        <div class="hero-label">Gameplay / Full-light view</div>
+      </div>
+    </section>
+
+    <div class="intro-strip">
+      <div class="micro">The central question</div>
+      <p>What if players had to listen instead of look? ECHO ROOM turns sound from background decoration into a way to understand and interact with the game world.</p>
+      <div class="stat">ROLE / GAME DESIGN · GODOT · AUDIO IMPLEMENTATION</div>
+    </div>
+
+    <section id="ideation">
+      <div class="section-head" data-echo-reveal>
+        <div class="section-no">01 / IDEATION</div>
+        <div>
+          <h2>Listen to<br>understand the world.</h2>
+          <p class="section-lead">Most games communicate through continuous visual information. I wanted to reverse that relationship and make listening the player's primary way to navigate a familiar maze.</p>
+        </div>
+      </div>
+      <div class="ideation-grid">
+        <article class="idea-card" data-echo-reveal>
+          <div class="number">01 — THE REFERENCE</div>
+          <h3>A familiar maze</h3>
+          <p>Inspired by Pac-Man, the prototype keeps the maze, collectibles, enemies and exit, while changing how players perceive the environment.</p>
+        </article>
+        <article class="idea-card" data-echo-reveal>
+          <div class="number">02 — THE TWIST</div>
+          <h3>Darkness as a mechanic</h3>
+          <p>The maze is mostly hidden. Players emit sound pulses to reveal nearby paths, objects and threats for a short time.</p>
+        </article>
+        <article class="idea-card" data-echo-reveal>
+          <div class="number">03 — THE CONFLICT</div>
+          <h3>Sound is a risk</h3>
+          <p>A sound pulse helps the player explore, but making noise can also expose their position and increase the pressure from enemies.</p>
+        </article>
+        <article class="idea-card" data-echo-reveal>
+          <div class="number">04 — THE GOAL</div>
+          <h3>Explore, collect, escape</h3>
+          <p>Players must read the environment, collect the required items, manage abilities and find the exit while avoiding ghosts.</p>
+        </article>
+      </div>
+      <div class="statement">
+        <strong>The more you reveal,<br>the more you risk being discovered.</strong>
+        <span>CORE DESIGN PRINCIPLE ↗</span>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="section-head" data-echo-reveal>
+        <div class="section-no">02 / VISUAL JOURNEY</div>
+        <div>
+          <h2>From a classic maze<br>to a hidden world.</h2>
+          <p class="section-lead">The visual language uses a limited field of view, cool blue exploration cues and red enemy signals. The interface remains visible while the maze itself is revealed in fragments.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure data-echo-reveal class="wide">
+          <div class="echo-media"><img src="assets/gameplay-level-01.webp" width="1582" height="1194" fetchpriority="low" alt="ECHO ROOM level one gameplay with the player, notes and ghost"></div>
+          <figcaption><b>FIG. 01 / First encounter</b><span>Learning to move, listen and read the maze.</span></figcaption>
+        </figure>
+        <figure data-echo-reveal class="tall">
+          <div class="echo-media"><img src="assets/caught-screen.webp" width="1522" height="1134" fetchpriority="low" alt="ECHO ROOM caught screen"></div>
+          <figcaption><b>FIG. 02 / Failure state</b><span>A clear visual consequence when the player is caught.</span></figcaption>
+        </figure>
+      </div>
+      <div class="process-grid">
+        <article class="process-card early-prototype" data-echo-reveal>
+          <div class="echo-media"><img src="assets/echo-room-early-prototype.webp" width="640" height="480" fetchpriority="low" alt="Early maze prototype with blue grid walls and a single glowing player marker"></div>
+          <div class="cap"><small>DEVELOPMENT / 01</small><h3>Early prototype</h3><p>A simpler version of the maze with basic movement and a sound pulse.</p></div>
+        </article>
+        <article class="process-card" data-echo-reveal>
+          <div class="echo-media"><img src="assets/gameplay-level-03.webp" width="1567" height="1179" fetchpriority="low" alt="Level three gameplay"></div>
+          <div class="cap"><small>GAMEPLAY / 01</small><h3>Sonar exploration</h3><p>Light and visibility are tied to the player's actions.</p></div>
+        </article>
+        <article class="process-card" data-echo-reveal>
+          <div class="echo-media"><img src="assets/godot-audio-code.webp" width="1717" height="1407" fetchpriority="low" alt="GDScript code for Wwise audio test"></div>
+          <div class="cap"><small>IMPLEMENTATION / 03</small><h3>Runtime verification</h3><p>Testing initialization, bank loading and event playback through GDScript.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dark-section" id="audio">
+      <div class="audio-inner">
+        <div class="section-head" data-echo-reveal>
+          <div class="section-no">03 / AUDIO SYSTEM</div>
+          <div>
+            <h2>Audio is not<br>just atmosphere.</h2>
+            <p class="section-lead">I used FL Studio to prepare the musical material, then explored Wwise's music hierarchy and RTPC system to connect audio behavior with gameplay state.</p>
+          </div>
+        </div>
+        <div class="audio-layout">
+          <figure data-echo-reveal>
+            <div class="echo-media"><img src="assets/fl-studio-mix.webp" width="2048" height="1113" fetchpriority="low" alt="FL Studio production and mix session"></div>
+            <figcaption><b>FIG. 03 / Music production</b><span>Preparing and balancing the musical material in FL Studio.</span></figcaption>
+          </figure>
+          <figure data-echo-reveal>
+            <div class="echo-media"><img src="assets/wwise-music-segment.webp" width="2047" height="1112" fetchpriority="low" alt="Wwise music segment with instrumental and kick tracks"></div>
+            <figcaption><b>FIG. 04 / Music segment</b><span>Instrumental and Kick arranged as synchronized layers.</span></figcaption>
+          </figure>
+          <figure data-echo-reveal>
+            <div class="echo-media"><img src="assets/wwise-rtpc.webp" width="2047" height="1112" fetchpriority="low" alt="Wwise RTPC curve mapping Monster Danger to voice volume"></div>
+            <figcaption><b>FIG. 05 / Adaptive music RTPC</b><span>Monster_Danger controls the Kick layer's voice volume.</span></figcaption>
+          </figure>
+          <figure data-echo-reveal>
+            <div class="echo-media"><img src="assets/godot-wwise-browser.webp" width="862" height="783" fetchpriority="low" alt="Wwise Browser in Godot showing events, soundbanks and game parameters"></div>
+            <figcaption><b>FIG. 06 / Godot integration</b><span>Wwise project data exposed inside the Godot editor.</span></figcaption>
+          </figure>
+          <figure class="editor-figure" data-echo-reveal>
+            <div class="echo-media"><img src="assets/echo-room-godot-editor.webp" width="3838" height="2085" fetchpriority="low" alt="Godot editor showing the project tree, generated SoundBanks and isolated Wwise audio test"></div>
+            <figcaption><b>FIG. 06A / Audio test scene</b><span>The Godot workspace and Wwise workflow for testing event playback before gameplay integration.</span></figcaption>
+          </figure>
+        </div>
+        <div class="audio-note">
+          <div class="micro">HOW IT WORKS</div>
+          <p>Godot calculates the nearest ghost's distance and sends a normalized danger value to Wwise through the <strong>Monster_Danger</strong> game parameter. An RTPC curve then adjusts the Kick layer's volume, making the music respond to the player's proximity to danger. This separates gameplay detection from detailed audio control.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="section-head" data-echo-reveal>
+        <div class="section-no">04 / GAMEPLAY SYSTEMS</div>
+        <div>
+          <h2>One note.<br>Two meanings.</h2>
+          <p class="section-lead">Musical notes are both collectible identities and gameplay abilities. The controls connect pitch, sound and player action in one system.</p>
+        </div>
+      </div>
+      <div class="mechanics">
+        <article class="mechanic" data-echo-reveal><div class="key">E / ECHO</div><h3>Reveal</h3><p>Emit a sound pulse to reveal nearby areas and help navigate the maze.</p></article>
+        <article class="mechanic" data-echo-reveal><div class="key">C / CLEANSE</div><h3>Defend</h3><p>Use a defensive ability to affect nearby ghosts and create room to move.</p></article>
+        <article class="mechanic" data-echo-reveal><div class="key">G / BREAK</div><h3>Interact</h3><p>Break through designated obstacles and open another route through the maze.</p></article>
+      </div>
+      <div class="gallery">
+        <figure data-echo-reveal class="wide">
+          <div class="echo-media"><img src="assets/gameplay-level-03.webp" width="1567" height="1179" fetchpriority="low" alt="Dark maze with sonar reveal and red ghost danger zones"></div>
+          <figcaption><b>FIG. 07 / Threat and visibility</b><span>Blue indicates exploration; red signals danger.</span></figcaption>
+        </figure>
+        <figure data-echo-reveal class="tall">
+          <div class="echo-media"><img src="assets/gameplay-level-01.webp" width="1582" height="1194" fetchpriority="low" alt="Player navigating the maze"></div>
+          <figcaption><b>FIG. 08 / Player controls</b><span>Movement, sound pulse and abilities are shown in the HUD.</span></figcaption>
+        </figure>
+      </div>
+      <div class="gameplay-examples">
+        <figure data-echo-reveal>
+          <div class="echo-media"><img src="assets/echo-room-full-light-a.webp" width="1280" height="960" fetchpriority="low" alt="Fully lit maze with the player, ghosts, collectibles, exit and HUD"></div>
+          <figcaption><b>FIG. 09 / Full maze</b><span>The full-light view shows enemy positions, collectibles and the HUD.</span></figcaption>
+        </figure>
+        <figure data-echo-reveal>
+          <div class="echo-media"><img src="assets/echo-room-full-light-b.webp" width="1280" height="960" fetchpriority="low" alt="Maze with a barricaded exit and a HUD showing three red beans still needed"></div>
+          <figcaption><b>FIG. 10 / Blocked exit</b><span>Collect three red beans and break the wall to reach the exit.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-copy">
+        <div class="micro">A MOMENT OF CONSEQUENCE / GAME OVER</div>
+        <div>
+          <h2>Listen.<br>React.<br>Survive.</h2>
+          <p>The caught screen is a reminder that sound is not a guaranteed advantage. Every decision to reveal the maze comes with a risk.</p>
+        </div>
+        <div class="echo-eyebrow">ECHO ROOM / PROTOTYPE</div>
+      </div>
+      <div class="echo-media"><img src="assets/caught-screen.webp" width="1522" height="1134" fetchpriority="low" alt="You were caught game over screen"></div>
+    </section>
+
+    <section id="about">
+      <div class="section-head" data-echo-reveal>
+        <div class="section-no">05 / REFLECTION</div>
+        <div>
+          <h2>Rethinking the role<br>of game audio.</h2>
+          <p class="section-lead">ECHO ROOM helped me understand that audio can communicate information, guide decisions and shape the rules of a game — not only decorate its atmosphere.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="micro">WHAT I LEARNED</div>
+        <p>Connecting Godot with Wwise taught me to think across gameplay logic, Events, SoundBanks and RTPCs. I learned that importing audio is only the beginning: the runtime behavior must also be structured, connected and tested.</p>
+        <p>My next step is to polish the 2D prototype and strengthen its audio feedback. Later, I want to explore a 3D version with spatial audio, where sound positioning can become an even richer part of navigation and immersion.</p>
+      </div>
+    </section>
+    <div class="echo-credit"><span>ECHO ROOM / INTERACTIVE GAME PROJECT</span><span>DESIGN · GODOT · WWISE</span></div>
+  </main>
+  <div class="wrap">
+    <footer class="site-footer"><span>© 2026 LIAN ZHU</span><span class="" data-en="Space, interaction &amp; sound." data-zh="空间、交互与声音。" >Space, interaction &amp; sound.</span><a href="#top"><span class="" data-en="Back to top" data-zh="返回顶部" >Back to top</span> ↑</a></footer>
+  </div>
+</body>
+</html>

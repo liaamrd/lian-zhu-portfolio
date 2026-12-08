@@ -59,3 +59,47 @@
   .shadow-clay-summary,.shadow-lighting-copy{margin-top:32px}
   .shadow-lighting-copy h3{max-width:none}
 }
+
+#work .selected-work > .work:not(:first-child) {
+  margin-top: 0;
+}
+
+#work .selected-work > .work:not(:first-child) .work-image {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+#work .selected-work > .work:not(:first-child) .work-image img {
+  height: 100%;
+  object-fit: contain;
+}
+
+#work .castle-card .work-image {
+  padding: clamp(12px, 2vw, 24px);
+  background: #eaeae6;
+}
+
+#work .music-card { container-type: inline-size; }
+#work .music-card .work-image {
+  background: #000;
+  padding: 6cqi;
+}
+#work .music-card strong { font-size: 20cqi; }
+#work .music-card .sound-bars { height: 12cqi; }
+#work .echo-room-card .work-image { background: #171717; }
+#work .echo-room-card img { transform-origin: center; }
+#work .echo-room-card:hover img { transform: scale(1.01); }
+#work .echo-room-card h3 { color: var(--accent-text); }
+#work .echo-room-card:hover h3 { text-decoration: underline; text-underline-offset: .12em; }
+
+@media (min-width: 768px) {
+  #work .selected-work > .work:not(:first-child) { grid-column: span 6; }
+  #work .selected-work > .work:not(:first-child) .work-info { gap: 12px; }
+  #work .selected-work > .work:not(:first-child) h3 {
+    font-size: clamp(23px, 1.85vw, 34px);
+  }
+}
+
+@media (min-width: 1100px) {
+  #work .selected-work > .work:not(:first-child) { grid-column: span 4; }
+}
