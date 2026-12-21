@@ -11,15 +11,6 @@
   markSection();
 
   film.addEventListener('play', () => document.querySelectorAll('audio').forEach(audio => audio.pause()));
-  document.querySelectorAll('.shots button').forEach(button => {
-    button.addEventListener('click', () => {
-      film.focus({preventScroll:true});
-      film.scrollIntoView({block:'center'});
-      film.currentTime = Number(button.dataset.time);
-      film.play().catch(() => film.focus());
-    });
-  });
-
   const dialog = document.querySelector('.lightbox');
   if (!dialog.showModal) return;
   dialog.classList.add('lantern-view');

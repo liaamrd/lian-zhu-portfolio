@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../css/animations.css">
   <script defer src="../../js/main.js"></script>
   <link rel="stylesheet" href="echo-room.css">
+  <link rel="stylesheet" href="../../css/video-player.css"><script defer src="../../js/video-player.js"></script>
   <script defer src="echo-room.js"></script>
 </head>
 <body>
@@ -67,16 +68,17 @@
           <h2 id="gameplay-title">Gameplay</h2>
           <time class="mono" datetime="PT2M18S">02:18</time>
         </div>
-        <div class="gameplay-player">
-          <video controls playsinline preload="none" width="1440" height="1080"
+        <div class="gameplay-player video-player">
+          <video playsinline preload="none" width="1440" height="1080"
                  aria-label="ECHO ROOM gameplay" aria-describedby="gameplay-note"
-                 poster="assets/echo-room-gameplay-poster.webp" src="assets/echo-room-gameplay.mp4">
+                 poster="assets/echo-room-gameplay-poster.webp" data-src="assets/echo-room-gameplay.mp4">
             <a href="assets/echo-room-gameplay.mp4">Open gameplay video</a>
           </video>
-          <button class="gameplay-play" type="button" aria-label="Play ECHO ROOM gameplay" hidden></button>
+          <button class="video-play" type="button" aria-label="Play ECHO ROOM gameplay" hidden></button>
         </div>
-        <p class="gameplay-error" role="alert" hidden>
-          The video couldn’t play. <a href="assets/echo-room-gameplay.mp4">Open the MP4 directly</a> or reload to try again.
+        <noscript><a href="assets/echo-room-gameplay.mp4">Open gameplay video</a></noscript>
+        <p class="gameplay-error video-error" role="alert" hidden>
+          The video couldn’t play. <a href="assets/echo-room-gameplay.mp4">Open the MP4 directly</a> or press play to retry.
         </p>
         <p id="gameplay-note"><strong>Headphones recommended.</strong> Listen for changes in the music as enemies approach.</p>
       </div>

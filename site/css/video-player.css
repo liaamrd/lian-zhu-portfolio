@@ -1,0 +1,44 @@
+.video-player { position: relative; }
+.video-player .video-play {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: clamp(56px, 7vw, 76px);
+  aspect-ratio: 1;
+  margin: auto;
+  padding: 0;
+  color: white;
+}
+.video-player .video-play::before {
+  content: "";
+  display: block;
+  margin-left: 29%;
+  width: 50%;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.video-player .video-play:is(:hover, :focus-visible) { color: var(--red); }
+
+.video-progress {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  padding: 10px 14px;
+  background: rgb(0 0 0 / 78%);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.video-progress::after {
+  content: "";
+  display: block;
+  margin-top: 7px;
+  height: 2px;
+  width: var(--progress, 100%);
+  background: #E30613;
+}
