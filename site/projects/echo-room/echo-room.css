@@ -225,6 +225,56 @@
 }
 .echo-room .stat { font-size: 12px; color: var(--muted); }
 .echo-room > section { padding: 92px 0; border-bottom: 1px solid var(--line); }
+.echo-room .gameplay-inner {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.echo-room .gameplay-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 22px;
+}
+.echo-room .gameplay-heading #gameplay-title {
+  font-size: clamp(34px, 4vw, 52px);
+  margin: 0;
+}
+.echo-room .gameplay-heading time { color: var(--accent-text); }
+.echo-room .gameplay-player { position: relative; }
+.echo-room .gameplay-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--night);
+}
+.echo-room .gameplay-play {
+  position: absolute;
+  inset: 0;
+  width: clamp(56px, 7vw, 76px);
+  aspect-ratio: 1;
+  margin: auto;
+  padding: 0;
+  color: white;
+}
+.echo-room .gameplay-play::before {
+  content: "";
+  display: block;
+  margin-left: 29%;
+  width: 50%;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.echo-room .gameplay-play:is(:hover, :focus-visible) { color: var(--red); }
+.echo-room #gameplay-note, .echo-room .gameplay-error {
+  margin: 16px 0 0;
+  max-width: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+.echo-room #gameplay-note strong { color: var(--ink); }
+.echo-room .gameplay-error a { color: var(--accent-text); text-decoration: underline; }
 .echo-room .section-head {
   display: grid;
   grid-template-columns: 170px 1fr;
