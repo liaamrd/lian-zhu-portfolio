@@ -100,6 +100,9 @@
   }
 }
 
-@media (min-width: 1100px) {
-  #work .selected-work > .work:not(:first-child) { grid-column: span 4; }
+#work .lantern-card h3 { color: var(--accent-text); }
+#work .lantern-card:hover h3 { text-decoration: underline; text-underline-offset: .12em; }
+#work .selected-work > .work.lantern-card .work-image img { object-fit: cover; }
+@media (max-width: 767px) {
+  #work .selected-work > .work.lantern-card .work-image { aspect-ratio: 16 / 9; }
 }

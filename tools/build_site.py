@@ -1,7 +1,7 @@
 """Optional authoring helper. Generates plain HTML; no runtime or build needed to serve site/."""
 from pathlib import Path
 from html import escape as esc
-import json
+import json, shutil
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 PREFIX = ''
@@ -34,7 +34,8 @@ def img(name,en,zh,lazy=True,cls=''):
 def fig(name,en,zh,lazy=True,cls=''):
     return f'<figure class="{cls} media-reveal" data-reveal><a class="figure-link" href="{asset(name)}" data-lightbox>{img(name,en,zh,lazy)}</a><figcaption>{tr(en,zh)}<span aria-hidden="true">↗</span></figcaption></figure>'
 def external(url,en,zh): return f'<a class="text-link" href="{esc(url,quote=True)}" target="_blank" rel="noopener noreferrer">{tr(en,zh)}<span class="arrow" aria-hidden="true">↗</span></a>'
-PROJECTS=[('shadow-factory','Shadow Factory.','暗影工厂。'),('magic-academy','The Magic Academy.','郊外的魔法学院。'),('music','Liam Red.','Liam Red。')]
+PROJECTS=[('shadow-factory','Shadow Factory.','暗影工厂。'),('magic-academy','The Magic Academy.','郊外的魔法学院。'),('music','Liam Red.','Liam Red。'),
+          ('echo-room','ECHO ROOM','ECHO ROOM'),('qinhuai-lanterns','Qinhuai Lanterns','秦淮灯彩')]
 def contact():
     return f'<section class="contact" id="contact"><div class="eyebrow">{tr("Have a project in mind?","让想法成为作品。")}</div>{tr("Let’s create something.","一起创造新的可能。","h2",attrs="data-reveal")}<div class="contact-bottom"><a class="contact-email" href="mailto:liamred@qq.com">liamred@qq.com</a><div class="socials"><a href="https://www.beatport.com/artist/liam-red/1323080" target="_blank" rel="noopener">Beatport ↗</a><a href="https://music.apple.com/us/artist/liam-red/1825743396" target="_blank" rel="noopener">Apple Music ↗</a><a href="https://beatarray.cn/label/TrailblazersRadar" target="_blank" rel="noopener">Trailblazers Radar ↗</a></div></div></section>'
 def page(slug,title,body,default='light'):
@@ -50,6 +51,8 @@ def page(slug,title,body,default='light'):
 <html lang="en" data-theme="{default}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>{title} | Lian Zhu</title><meta name="description" content="{esc(title)}. A portfolio of virtual worlds, interactive experiences and electronic sound by Lian Zhu."><meta property="og:title" content="{esc(title)} | Lian Zhu"><meta property="og:type" content="website"><link rel="icon" href="{PREFIX}assets/icons/favicon.svg" type="image/svg+xml"><link rel="preload" href="{PREFIX}assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><script>try{{const t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch{{}}</script><link rel="stylesheet" href="{PREFIX}css/global.css"><link rel="stylesheet" href="{PREFIX}css/projects.css">{f'<link rel="stylesheet" href="{PREFIX}css/recognition.css">' if slug=='music' else ''}<link rel="stylesheet" href="{PREFIX}css/animations.css"><script defer src="{PREFIX}js/main.js"></script><script defer src="{PREFIX}js/gallery.js"></script><script defer src="{PREFIX}js/animations.js"></script>{f'<script defer src="{PREFIX}js/audio-player.js"></script>' if slug=='music' else ''}</head><body><a href="#main" class="skip">{tr('Skip to content','跳至正文')}</a><div class="wrap">{nav}<main id="main">{body}{nexts}{contact()}</main><footer class="site-footer"><span>© 2026 LIAN ZHU</span>{tr('Space, interaction & sound.','空间、交互与声音。')}<a href="#top">{tr('Back to top','返回顶部')} ↑</a></footer></div><dialog class="lightbox" aria-label="Image viewer" data-label-en="Image viewer" data-label-zh="图片查看器"><button class="close" type="button">{tr('Close','关闭')} ×</button><img alt=""><p></p></dialog></body></html>'''
     if slug == 'music':
         doc=doc.replace(f'<link rel="stylesheet" href="{PREFIX}css/recognition.css">', f'<link rel="stylesheet" href="{PREFIX}css/recognition.css"><link rel="stylesheet" href="{PREFIX}css/trailblazers.css">')
+    if slug == 'qinhuai-lanterns':
+        doc=doc.replace('../../js/gallery.js','lanterns.js').replace('</head>', '<link rel="stylesheet" href="lanterns.css"></head>')
     dest=SITE/'projects'/slug/'index.html' if slug else SITE/'index.html'
     dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(doc,encoding='utf-8')
 def timeline():
@@ -57,11 +60,13 @@ def timeline():
     return '<div class="timeline" id="experience">'+''.join(f'<article class="line-reveal" data-reveal><div class="mono muted">{date}</div><div>{tr(en,zh,"h3")}{p(text,ztext)}</div></article>' for date,en,zh,text,ztext in items)+'</div>'
 def home():
     global PREFIX; PREFIX=''
-    body=f'''<section class="home-hero"><div class="hero-topline"><p>{tr('Game Design / 3D Environments / Electronic Music','游戏设计 / 3D 场景 / 电子音乐')}</p><span class="mono muted">LIAN ZHU / LIAM RED</span></div><h1><span class="hero-line">{tr('Designing worlds.','构建虚拟世界。')}</span><span class="hero-line red">{tr('Shaping sound.','塑造声音表达。')}</span></h1><div class="hero-foot">{p('I explore the intersection of virtual worlds, interactive experiences and electronic sound.','探索虚拟空间、交互体验与电子声音之间的联系。')}<a href="#work">{tr('Explore work','浏览作品')} <span class="scroll-arrow" aria-hidden="true">↓</span></a></div></section><section id="work"><div class="work-heading">{tr('Selected works','精选作品','h2')}<span class="mono">01–03</span></div><div class="selected-work">'''
+    body=f'''<section class="home-hero"><div class="hero-topline"><p>{tr('Game Design / 3D Environments / Electronic Music','游戏设计 / 3D 场景 / 电子音乐')}</p><span class="mono muted">LIAN ZHU / LIAM RED</span></div><h1><span class="hero-line">{tr('Designing worlds.','构建虚拟世界。')}</span><span class="hero-line red">{tr('Shaping sound.','塑造声音表达。')}</span></h1><div class="hero-foot">{p('I explore the intersection of virtual worlds, interactive experiences and electronic sound.','探索虚拟空间、交互体验与电子声音之间的联系。')}<a href="#work">{tr('Explore work','浏览作品')} <span class="scroll-arrow" aria-hidden="true">↓</span></a></div></section><section id="work"><div class="work-heading">{tr('Selected works','精选作品','h2')}<span class="mono">01–{len(PROJECTS):02d}</span></div><div class="selected-work">'''
     body+=f'<a class="work" href="projects/shadow-factory/index.html"><div class="work-image parallax media-reveal" data-reveal>{img("shadow-main","Shadow Factory / final environment","暗影工厂 / 最终场景",False)}</div><div class="work-info"><span class="mono red">01</span><div>{tr("Shadow Factory.","暗影工厂。","h3")}{p("Environment Art & Level Design Concept","场景美术与关卡设计概念")}</div><span class="arrow" aria-hidden="true">↗</span></div></a>'
     body+=f'<a class="work castle-card" href="projects/magic-academy/index.html"><div class="work-image media-reveal" data-reveal>{img("magic-transparent","The Magic Academy / isolated render","郊外的魔法学院 / 透明底渲染")}</div><div class="work-info"><span class="mono red">02</span><div>{tr("The Magic Academy.","郊外的魔法学院。","h3")}{p("Stylized Environment & Visual Storytelling","风格化场景与视觉叙事")}</div><span class="arrow" aria-hidden="true">↗</span></div></a>'
     bars=''.join(f'<i style="--height:{v}%;--i:{i}"></i>' for i,v in enumerate([12,23,40,28,68,85,45,25,52,100,72,44,29,20,46,74,91,56,32,60,86,49,23,41,65,35,19,9]))
-    body+=f'<a class="work music-card" href="projects/music/index.html"><div class="work-image media-reveal" data-reveal><span class="mono">{tr("Electronic music & sound","电子音乐与声音")}</span><strong>LIAM<span>RED.</span></strong><div class="sound-bars" aria-hidden="true">{bars}</div></div><div class="work-info"><span class="mono red">03</span><div><h3>Liam Red.</h3>{p("Electronic Music & Sound Design","电子音乐与音色设计")}</div><span class="arrow" aria-hidden="true">↗</span></div></a></div></section>'
+    body+=f'<a class="work music-card" href="projects/music/index.html"><div class="work-image media-reveal" data-reveal><span class="mono">{tr("Electronic music & sound","电子音乐与声音")}</span><strong>LIAM<span>RED.</span></strong><div class="sound-bars" aria-hidden="true">{bars}</div></div><div class="work-info"><span class="mono red">03</span><div><h3>Liam Red.</h3>{p("Electronic Music & Sound Design","电子音乐与音色设计")}</div><span class="arrow" aria-hidden="true">↗</span></div></a>'
+    body+=f'<a class="work echo-room-card" href="projects/echo-room/"><div class="work-image media-reveal" data-reveal><img src="projects/echo-room/assets/echo-room-full-light-a.webp" width="1280" height="960" alt="ECHO ROOM / fully lit maze with player, enemies and collectibles" data-alt-en="ECHO ROOM / fully lit maze with player, enemies and collectibles" data-alt-zh="ECHO ROOM / 全亮迷宫中的玩家、敌人与收集物" loading="lazy" decoding="async"></div><div class="work-info"><span class="mono red">04</span><div><h3>ECHO ROOM</h3>{p("Interactive Game & Sound Design","交互游戏 / 声音设计")}{p("See by sound. Survive by silence.","循声探路，静默求生。")}</div><span class="arrow" aria-hidden="true">↗</span></div></a>'
+    body+=f'<a class="work lantern-card" href="projects/qinhuai-lanterns/"><div class="work-image media-reveal" data-reveal><img src="projects/qinhuai-lanterns/cover.webp" width="800" height="450" loading="lazy" decoding="async" alt="Qinhuai Lanterns / 秦淮灯彩"></div><div class="work-info"><span class="mono red">05</span><div>{tr("QINHUAI LANTERNS","秦淮灯彩","h3")}{p("Animation & Sound Design","动画与声音设计")}</div><span class="arrow" aria-hidden="true">↗</span></div></a></div></section>'
     body+=section('about',f'<div class="about-layout"><div>{tr("Across disciplines.","跨越创作边界。","h2",attrs="data-reveal")}</div><div class="about-copy" data-reveal>{p("I’m Lian Zhu, a designer and electronic music producer working across space, interaction and sound.","我是朱里安，一名探索空间、交互与声音的设计者和电子音乐制作人。")}{p("I bring spatial design, visual storytelling and music production into a shared practice: creating digital experiences with a sense of place and energy.","通过空间设计、视觉叙事与音乐制作，构建具有场所感和能量的数字体验。","muted")}<div class="disciplines">{tr("Game Design","游戏设计")}{tr("3D Environment Art","3D 场景美术")}{tr("Electronic Music","电子音乐")}{tr("Sound Design","音色设计")}{tr("Label Operations & A&R","厂牌运营与 A&R")}</div>{timeline()}</div></div>')
     page('', 'Designing worlds. Shaping sound.',body)
 def meta(discipline,zdiscipline,tools,form,zform):
@@ -149,5 +154,22 @@ def music():
     body+=section('credits',f'<div class="credits"><span class="eyebrow">{tr("Credits & contributions","贡献与署名")}</span><div>{tr("Liam Red / music & sound","Liam Red / 音乐与声音","h3")}{p("Composition, arrangement, sound design, mixing and mastering: Liam Red. Hypnotized: Liam Red & Link Us. Release artwork: respective artists and labels. Trailblazers Radar catalogue: collective label output.","作曲、编曲、音色设计、混音与母带：Liam Red。Hypnotized：Liam Red 与 Link Us。发行封面：对应艺术家与厂牌。开拓者雷达目录：厂牌团队成果。")}</div></div>')
     page('music','Liam Red | Music & Sound',body)
 
+def lanterns():
+    global PREFIX
+    PREFIX='../../'
+    slug='qinhuai-lanterns'
+    source=ROOT/'QinhuaiLantern'/'Qinhuai_Web_v2'/slug
+    dest=SITE/'projects'/slug
+    (dest/'process').mkdir(parents=True,exist_ok=True)
+    files=['cover.webp','poster.webp','film.mp4','23.webp','32.webp','102.webp']
+    files += [f'process/{name}.webp' for name in ('fish','music','sfx','cues','edit','archive')]
+    for file in files:
+        if (source/file).is_file():
+            shutil.copyfile(source/file,dest/file)
+        elif not (dest/file).is_file():
+            raise FileNotFoundError(dest/file)
+    body=(ROOT/'tools'/'qinhuai-lanterns.html').read_text(encoding='utf-8')
+    page(slug,'Qinhuai Lanterns / 秦淮灯彩',body)
+
 if __name__=='__main__':
-    home();magic();shadow();music()
+    home();magic();shadow();music();lanterns()
