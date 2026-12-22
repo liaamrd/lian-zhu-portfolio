@@ -4,9 +4,13 @@
         <div class="eyebrow"><span class="section-index">UE5.8 /</span><span class="" data-en="In-Engine Traversal" data-zh="引擎内实机跑图" >In-Engine Traversal</span></div>
         <div><h3 class="" data-en="From the factory floor to the catwalk." data-zh="从厂房地面到上层栈桥。" id="traversal-heading">From the factory floor to the catwalk.</h3><p class="" data-en="I brought the Blender scene into UE5 to test clearances and changes in elevation at character scale. The route descends past the tanks, then uses stacked crates to reach the upper walkway and look back across the factory." data-zh="我把 Blender 场景导入 UE5，用第三人称角色检查通道宽度和平台高差。沿着储罐旁的坡道进入下层，再借堆箱跳上平台，可以从高处重新看到刚才经过的厂房。" >I brought the Blender scene into UE5 to test clearances and changes in elevation at character scale. The route descends past the tanks, then uses stacked crates to reach the upper walkway and look back across the factory.</p></div>
       </header>
+      <div class="traversal-player">
       <video id="traversal-video" width="1920" height="936" controls playsinline preload="metadata"
-        poster="../../assets/images/shadow-factory/poster.webp" src="../../assets/video/shadow-factory-traversal.mp4"
-        aria-label="Shadow Factory · Third-person traversal" data-label-en="Shadow Factory · Third-person traversal" data-label-zh="暗影工厂 · 第三人称实机跑图"></video>
+        poster="../../assets/images/shadow-factory/poster.webp"
+        aria-label="Shadow Factory · Third-person traversal" data-label-en="Shadow Factory · Third-person traversal" data-label-zh="暗影工厂 · 第三人称实机跑图">
+        <source src="../../assets/video/shadow-factory-traversal.mp4" type="video/mp4" media="(scripting: none)">
+      </video>
+      </div>
       <div class="traversal-cues" role="group" aria-label="Jump to scene" data-label-en="Jump to scene" data-label-zh="跳转至视频片段"><button type="button" data-time="0" aria-controls="traversal-video"><b class="mono red">00:00</b> <span class="" data-en="Floor" data-zh="地面通道" >Floor</span></button><button type="button" data-time="7.8" aria-controls="traversal-video"><b class="mono red">00:08</b> <span class="" data-en="Ramp" data-zh="储罐坡道" >Ramp</span></button><button type="button" data-time="11.8" aria-controls="traversal-video"><b class="mono red">00:12</b> <span class="" data-en="Crate Jumps" data-zh="堆箱跳跃" >Crate Jumps</span></button><button type="button" data-time="16" aria-controls="traversal-video"><b class="mono red">00:16</b> <span class="" data-en="Catwalk" data-zh="上层栈桥" >Catwalk</span></button></div>
       <details class="shadow-research">
         <summary><span class="" data-en="Collision &amp; Traversal Validation" data-zh="碰撞修正与实机复测" >Collision &amp; Traversal Validation</span></summary>

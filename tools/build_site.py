@@ -131,9 +131,13 @@ def shadow_traversal():
         <div class="eyebrow"><span class="section-index">UE5.8 /</span>{tr("In-Engine Traversal","引擎内实机跑图")}</div>
         <div>{tr("From the factory floor to the catwalk.","从厂房地面到上层栈桥。","h3",attrs='id="traversal-heading"')}{intro}</div>
       </header>
+      <div class="traversal-player">
       <video id="traversal-video" width="1920" height="936" controls playsinline preload="metadata"
-        poster="{asset('shadow-factory/poster')}" src="{PREFIX}assets/video/{movie}"
-        aria-label="Shadow Factory · Third-person traversal" data-label-en="Shadow Factory · Third-person traversal" data-label-zh="暗影工厂 · 第三人称实机跑图"></video>
+        poster="{asset('shadow-factory/poster')}"
+        aria-label="Shadow Factory · Third-person traversal" data-label-en="Shadow Factory · Third-person traversal" data-label-zh="暗影工厂 · 第三人称实机跑图">
+        <source src="{PREFIX}assets/video/{movie}" type="video/mp4" media="(scripting: none)">
+      </video>
+      </div>
       <div class="traversal-cues" role="group" aria-label="Jump to scene" data-label-en="Jump to scene" data-label-zh="跳转至视频片段">{buttons}</div>
       <details class="shadow-research">
         <summary>{tr("Collision & Traversal Validation","碰撞修正与实机复测")}</summary>
