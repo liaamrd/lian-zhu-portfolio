@@ -10,6 +10,20 @@
 .shadow-section-heading .section-index{margin-right:10px}
 .shadow-section-heading h2{margin:0 0 22px;line-height:1.08}
 .shadow-section-heading p{font-size:18px;margin:0;max-width:62ch}
+.traversal-link{display:inline-flex;align-items:baseline;gap:8px;margin-top:14px;font-size:14px;font-weight:600}
+.traversal-link:hover span:first-child,.traversal-cues button:hover span{text-decoration:underline;text-underline-offset:4px}
+/* Offset the site's 100px scroll padding to keep playback controls in view. */
+#traversal-test{scroll-margin-top:-80px;border-top:1px solid var(--line);padding-top:28px;margin-bottom:clamp(40px,5vw,80px)}
+#traversal-heading{margin-bottom:18px;line-height:1.12}
+#traversal-video{display:block;width:100%;height:auto;object-fit:contain;background:var(--panel)}
+.traversal-cues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:8px 0}
+.traversal-cues button{display:flex;gap:12px;align-items:baseline;text-align:left;padding:12px 0;font-size:14px;font-weight:500}
+.traversal-cues b{font-weight:600}
+body:not(.js) .traversal-cues{display:none}
+#traversal-test details{margin:0 0 16px}
+#traversal-test .grid-2{margin:10px 0 24px}
+#traversal-test figure{margin:0}
+.traversal-note{font-size:13px;max-width:none;margin:0}
 .shadow-hoist-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
 .shadow-hoist-render .figure-link{height:clamp(540px,45vw,690px);padding:30px;background:var(--dark-panel)}
 .shadow-hoist-render img{height:100%;width:100%;object-fit:contain}
@@ -47,6 +61,10 @@
   .shadow-stage-grid,.shadow-lighting-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:767px){
+  .traversal-cues{gap:0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .traversal-cues button{gap:8px;font-size:13px}
+  .traversal-link{padding-block:10px;margin-top:4px}
+  #traversal-test .grid-2{grid-template-columns:1fr}
   .shadow-section-heading,.shadow-hoist-grid,.shadow-sketch-grid,.shadow-stage-grid,.shadow-lighting-grid,.shadow-lighting-copy{grid-template-columns:1fr;gap:28px}
   .shadow-section-heading{gap:18px;margin-bottom:30px}
   .shadow-section-heading>.eyebrow{padding-top:0}

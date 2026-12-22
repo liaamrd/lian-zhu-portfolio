@@ -79,7 +79,10 @@ def switcher(items,portrait=False):
 def credits(magic=False):
     contribution=('Environment concept development, architectural and terrain modeling, scene assembly, lighting and final presentation. Developed with instructor guidance.','场景概念深化、建筑与地形建模、场景搭建、灯光及最终呈现。项目在教学指导下完成。') if magic else ('Environment concept development, major scene geometry, hard-surface prop modeling, scene assembly, lighting studies and visual presentation. Developed with instructor guidance.','环境概念深化、主要场景几何、硬表面道具建模、场景搭建、灯光研究与视觉呈现。项目在教学指导下完成。')
     attribution=('Additional assets: character assets and third-party materials.','其他素材：角色资产与第三方材质。') if magic else ('Additional assets: background pipe cluster, trash bin, Blender materials, character models and compositing elements by third-party creators.','其他素材：背景管道集群、垃圾箱、Blender 材质、角色模型及合成元素来自第三方创作者。')
-    return section('credits',f'<div class="credits"><span class="eyebrow">{tr("Credits & contributions","贡献与署名")}</span><div>{tr("Lian Zhu","朱里安","h3")}{p(*contribution)}{p(*attribution)}</div></div>')
+    engine = '' if magic else p(
+        'I handled Unreal Engine integration, greybox presentation, traversal playtesting and spatial validation. Codex assisted with material setup, collision diagnosis and mesh repairs.',
+        '我负责 Unreal Engine 场景整合、白盒呈现、第三人称跑图测试与空间验证。Codex 协助完成材质配置、碰撞诊断和模型修复。')
+    return section('credits',f'<div class="credits"><span class="eyebrow">{tr("Credits & contributions","贡献与署名")}</span><div>{tr("Lian Zhu","朱里安","h3")}{p(*contribution)}{engine}{p(*attribution)}</div></div>')
 def magic():
     global PREFIX;PREFIX='../../'
     body=f'<section class="project-hero"><div class="magic-hero"><div><div class="eyebrow"><span class="red">02 / </span>{tr("Stylized environment","风格化场景")}</div>{tr("The Magic Academy in the Suburbs.","郊外的魔法学院。","h1")}{p("Whimsical architecture. A forgotten siege. A small world with a story to tell.","奇趣的建筑，一场旧日攻防战，一座承载故事的微缩世界。")}</div>{fig("magic-transparent","The Magic Academy / isolated color render","郊外的魔法学院 / 透明底彩色渲染",False)}</div>{meta("Environment art / 3D modeling","场景美术 / 三维建模","Blender / Photoshop","Personal training project","个人学习项目")}</section>'
@@ -97,11 +100,59 @@ def shadow_figure(name,en,zh,number='',cls=''):
     number=f'<b class="mono">FIG. {number}</b>' if number else ''
     return f'<figure class="shadow-figure media-reveal {cls}" data-reveal><a class="figure-link" href="{asset(name)}" data-lightbox>{img(name,en,zh)}</a><figcaption>{number}{tr(en,zh)}<span aria-hidden="true">↗</span></figcaption></figure>'
 
+def shadow_traversal():
+    source = ROOT/'Fortress'/'shadow-factory-web'
+    movie = 'shadow-factory-traversal.mp4'
+    images = SITE/'assets/images/shadow-factory'
+    for target in (images/'poster.webp', images/'editor.webp', images/'playtest.webp', SITE/'assets/video'/movie):
+        original = source/target.name
+        if original.is_file():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original, target)
+        elif not target.is_file():
+            raise FileNotFoundError(target)
+
+    cues = [(0, 'Floor', '地面通道'), (7.8, 'Ramp', '储罐坡道'),
+            (11.8, 'Crate Jumps', '堆箱跳跃'), (16, 'Catwalk', '上层栈桥')]
+    buttons = ''.join(
+        f'<button type="button" data-time="{time}" aria-controls="traversal-video"><b class="mono red">00:{round(time):02}</b> {tr(en, zh)}</button>'
+        for time, en, zh in cues)
+    intro = p(
+        'I brought the Blender scene into UE5 to test clearances and changes in elevation at character scale. The route descends past the tanks, then uses stacked crates to reach the upper walkway and look back across the factory.',
+        '我把 Blender 场景导入 UE5，用第三人称角色检查通道宽度和平台高差。沿着储罐旁的坡道进入下层，再借堆箱跳上平台，可以从高处重新看到刚才经过的厂房。')
+    validation = p(
+        'The character initially stalled on the ramp. With Codex assisting the diagnosis and implementation, I corrected the mesh orientation and a roughly 73 cm collision step at the top on a separate mesh copy. All three routes passed in both directions with the original movement settings.',
+        '第一次测试时，角色无法正常上坡。借助 Codex 排查后，我在独立模型副本上修正了网格朝向和坡顶约 73 厘米的碰撞错台。保留角色原有移动参数，沿三条路线分别往返测试，六次均通过。')
+    scope = p(
+        'Edited UE5 greybox capture · I tested third-person movement and collision. Lift interactions, stealth and combat remain design concepts.',
+        'UE5 白盒实录节选 · 已实测第三人称移动与碰撞。升降机互动、潜行及战斗系统仍为概念设计。', 'traversal-note muted')
+    return f'''<section id="traversal-test" aria-labelledby="traversal-heading">
+      <header class="shadow-section-heading" data-reveal>
+        <div class="eyebrow"><span class="section-index">UE5.8 /</span>{tr("In-Engine Traversal","引擎内实机跑图")}</div>
+        <div>{tr("From the factory floor to the catwalk.","从厂房地面到上层栈桥。","h3",attrs='id="traversal-heading"')}{intro}</div>
+      </header>
+      <video id="traversal-video" width="1920" height="936" controls playsinline preload="metadata"
+        poster="{asset('shadow-factory/poster')}" src="{PREFIX}assets/video/{movie}"
+        aria-label="Shadow Factory · Third-person traversal" data-label-en="Shadow Factory · Third-person traversal" data-label-zh="暗影工厂 · 第三人称实机跑图"></video>
+      <div class="traversal-cues" role="group" aria-label="Jump to scene" data-label-en="Jump to scene" data-label-zh="跳转至视频片段">{buttons}</div>
+      <details class="shadow-research">
+        <summary>{tr("Collision & Traversal Validation","碰撞修正与实机复测")}</summary>
+        <div class="grid-2">
+          {fig("shadow-factory/editor","Tank layout and platform elevations in the UE5 editor","UE5 编辑器中储罐、坡道与上下层平台的位置关系")}
+          {fig("shadow-factory/playtest","Checking the ramp approach at player height","从角色视角检查坡道入口和净宽")}
+        </div>
+        {validation}
+      </details>
+      {scope}
+      <script defer src="traversal.js"></script>
+    </section>'''
+
 def shadow():
     global PREFIX;PREFIX='../../'
-    body=f'<section class="project-hero"><div class="eyebrow"><span class="red">01 / </span>{tr("Environment art & level concept","场景美术与关卡概念")}</div><div class="project-head">{tr("Shadow Factory.","暗影工厂。","h1")}{p("A vertical war machine. An industrial environment built around movement, timing and infiltration.","一座垂直运转的战争机器。围绕移动、时机与潜行构思的工业场景。")}</div>{fig("shadow-main","Final environment / main view","最终场景 / 主视角",False)}{meta("Environment art / Level concept","场景美术 / 关卡概念","Blender / Compositing","Personal concept study","个人概念研究")}</section>'
+    watch=f'<a class="traversal-link red" href="#traversal-test">{tr("Watch UE5 Traversal","查看 UE5 实机跑图")} <span class="arrow" aria-hidden="true">↗</span> <span class="mono">00:24</span></a>'
+    body=f'<section class="project-hero"><div class="eyebrow"><span class="red">01 / </span>{tr("Environment art & level concept","场景美术与关卡概念")}</div><div class="project-head">{tr("Shadow Factory.","暗影工厂。","h1")}<div>{p("A vertical war machine. An industrial environment built around movement, timing and infiltration.","一座垂直运转的战争机器。围绕移动、时机与潜行构思的工业场景。")}{watch}</div></div>{fig("shadow-main","Final environment / main view","最终场景 / 主视角",False)}{meta("Environment art / Level concept","场景美术 / 关卡概念","Blender / Compositing / Unreal Engine 5.8","Personal environment study / Playable greybox","个人场景研究 / 可游玩白盒")}</section>'
     body+=section('world',heading('01','World & atmosphere','世界观与氛围','A fortress built to move.','一座运转中的要塞。')+f'<div class="concept-layout"><div class="prose">{p("Control the lifts. Control the fortress.","控制运输梯，就能控制整座要塞。","quote")}{p("Seized by a mechanical cult, the fortress has become a vertical war machine. Its elevators keep weapons and cargo moving. The cult believes that controlling this network will keep the core beyond reach. Until a shinobi arrives.","机械邪教将要塞改造成垂直运转的战争机器。升降梯网络维持武器与货物的流通。邪教相信，只要控制运输系统，核心便无人能及。直到那名忍者到来。")}</div>{fig("shadow-wide","Ground-level view / scale and material","地面视角 / 尺度与材质")}</div>'+'<div class="three-ideas">'+''.join(f'<article data-reveal>{tr(a,b,"h3")}{p(c,d)}</article>' for a,b,c,d in [('Space','空间','Staggered platforms and deep machinery create layered routes and changes in height.','错层平台与纵深机械形成分层路线和高度变化。'),('System','系统','The freight network becomes a concept for movement, timing and infiltration.','运输网络转化为移动、时机与潜行的机制构想。'),('Atmosphere','氛围','Cool haze separates the steel structures; worn yellow equipment guides the eye.','冷色雾气分离钢构层次，磨损的黄色设备引导视线。')])+'</div>')
-    body+=section('gameplay',heading('02','Traversal & combat','移动与战斗','Traversal as a system.','将移动设计成一套系统。')+fig('shadow-action','Traversal concept visualization','移动玩法概念画面')+'<div class="three-ideas">'+''.join(f'<article data-reveal>{tr(a,b,"h3")}{p(c,d)}</article>' for a,b,c,d in [('Observe','观察','Read the hoist network and identify the next landing point.','观察运输梯网络，判断下一个落脚点。'),('Transfer','转移','Catch the brief alignment window between moving platforms.','抓住移动平台之间短暂的对位时机。'),('Reposition','抵达','Use elevated routes to bypass guards and reach the core.','利用高处路线避开守卫，逐步接近核心。')])+'</div>'+fig('shadow-combat','Combat concept visualization / ground-level encounter','战斗概念画面 / 地面遭遇'))
+    body+=section('gameplay',heading('02','Traversal & combat','移动与战斗','Traversal as a system.','将移动设计成一套系统。')+fig('shadow-action','Traversal concept visualization','移动玩法概念画面')+'<div class="three-ideas">'+''.join(f'<article data-reveal>{tr(a,b,"h3")}{p(c,d)}</article>' for a,b,c,d in [('Observe','观察','Read the hoist network and identify the next landing point.','观察运输梯网络，判断下一个落脚点。'),('Transfer','转移','Catch the brief alignment window between moving platforms.','抓住移动平台之间短暂的对位时机。'),('Reposition','抵达','Use elevated routes to bypass guards and reach the core.','利用高处路线避开守卫，逐步接近核心。')])+'</div>'+shadow_traversal()+fig('shadow-combat','Combat concept visualization / ground-level encounter','战斗概念画面 / 地面遭遇'))
     body+=section('asset',shadow_heading('03','Key asset','核心资产','The freight hoist.','运输梯。','An industrial transport unit with two purposes: carrying cargo for the cult and creating a possible moving foothold for the shinobi.','同一件工业道具拥有两种用途：为机械邪教运输货物，也为忍者提供可能的移动落脚点。')+f'<div class="shadow-hoist-grid">{shadow_figure("shadow-lift-angle","Freight hoist / three-quarter view","运输梯 / 四分之三视角",cls="shadow-hoist-render")}<div class="shadow-hoist-story">{tr("Designed for two roles.","围绕双重功能设计。","h3")}{p("The reinforced door, visible mechanical components and worn safety-yellow finish convey a heavy-duty transport function. Its distinct silhouette is repeated throughout the scene so the hoist can be recognized from a distance.","加固舱门、外露机械组件和磨损的安全黄色涂装强调重型运输功能。鲜明的轮廓在场景中重复出现，便于从远处识别。")}{shadow_figure("shadow-lift-concept","A / B / C form studies","A / B / C 造型探索","05")}{p("The final model develops the enclosed cabin and paired side mechanisms into a recognizable hard-surface prop.","最终模型将封闭舱体与成对侧面机构发展为具备辨识度的硬表面道具。")}</div></div>')
     stages=[('shadow-embedded-step0','09','01 / Blockout','01 / 初始体块','Establish the room volume and platform levels.','建立空间体量及平台高差。'),('shadow-embedded-step1','10','02 / Structural Detail','02 / 结构深化','Develop pipes, beams and industrial surfaces.','深化管线、梁架及工业结构。'),('shadow-embedded-step2','11','03 / Transport Integration','03 / 运输系统整合','Introduce repeated hoists and refine circulation.','加入重复的运输梯并细化空间流通。')]
     process=shadow_heading('04','Concept & production','概念与制作','From structure to detail.','从空间结构到细节。','The scene evolved from a broad industrial volume into a layered environment organized around machinery, catwalks and transport units.','场景从粗略的工业空间体块，逐步发展为由机械、走道及运输单元组织起来的多层环境。')
