@@ -7,13 +7,17 @@
 </nav>
 <header>
 <div class="intro">
-  <small>05 / <span data-en="Animation &amp; Sound Design" data-zh="动画与声音设计">Animation &amp; Sound Design</span> / 2026</small>
+  <small>{{project_number}} / <span data-en="Animation &amp; Sound Design" data-zh="动画与声音设计">Animation &amp; Sound Design</span> / 2026</small>
   <h1><span data-en="QINHUAI LANTERNS" data-zh="秦淮灯彩">QINHUAI LANTERNS</span><span class="red">.</span></h1>
   <p data-en="Digital papercraft" data-zh="数字纸艺动画">Digital papercraft</p>
   <div class="mono muted"><span data-en="Team project" data-zh="团队作品">Team project</span>　/　02:19</div>
 </div>
 <div>
-<video id="film" controls preload="none" playsinline poster="poster.webp" src="film.mp4" aria-label="秦淮灯彩 / Qinhuai Lanterns"></video>
+<div class="video-player">
+<video id="film" preload="none" playsinline poster="poster.webp" data-src="film.mp4" aria-label="秦淮灯彩 / Qinhuai Lanterns"></video>
+<button class="video-play" type="button" aria-label="Play film / 播放影片" hidden></button>
+</div>
+<div class="video-error" role="alert" hidden data-en="Press play to retry or open the film below." data-zh="请点击播放重试，或使用下方链接打开影片。">Press play to retry or open the film below.</div>
 <div class="bar"><span data-en="Headphones recommended" data-zh="建议佩戴耳机观看">Headphones recommended</span><a href="film.mp4" target="_blank" rel="noopener" data-en="Open film ↗" data-zh="单独打开影片 ↗">Open film ↗</a></div>
 </div></header>
 <div class="roles split">
@@ -27,9 +31,9 @@
 </div>
 <div class="bar scene-title"><b data-en="Scene index" data-zh="镜头索引">Scene index</b><span data-en="Select a frame to play from that point" data-zh="点击画面跳转播放">Select a frame to play from that point</span></div>
 <div class="shots">
-<button data-time="23"><img src="23.webp" width="1920" height="1080" alt="Play from 00:23" data-alt-en="Play from 00:23" data-alt-zh="从 00:23 播放" loading="lazy"><b aria-hidden="true">00:23 ↗</b><span data-en="Painted boats" data-zh="秦淮画舫">Painted boats</span></button>
-<button data-time="32"><img src="32.webp" width="1920" height="1080" alt="Play from 00:32" data-alt-en="Play from 00:32" data-alt-zh="从 00:32 播放" loading="lazy"><b aria-hidden="true">00:32 ↗</b><span data-en="Revolving lantern" data-zh="走马灯">Revolving lantern</span></button>
-<button data-time="102"><img src="102.webp" width="1920" height="1080" alt="Play from 01:42" data-alt-en="Play from 01:42" data-alt-zh="从 01:42 播放" loading="lazy"><b aria-hidden="true">01:42 ↗</b><span data-en="Dragon lantern" data-zh="龙灯入夜">Dragon lantern</span></button>
+<button aria-controls="film" data-time="23"><img src="23.webp" width="1920" height="1080" alt="Play from 00:23" data-alt-en="Play from 00:23" data-alt-zh="从 00:23 播放" loading="lazy"><b aria-hidden="true">00:23 ↗</b><span data-en="Painted boats" data-zh="秦淮画舫">Painted boats</span></button>
+<button aria-controls="film" data-time="32"><img src="32.webp" width="1920" height="1080" alt="Play from 00:32" data-alt-en="Play from 00:32" data-alt-zh="从 00:32 播放" loading="lazy"><b aria-hidden="true">00:32 ↗</b><span data-en="Revolving lantern" data-zh="走马灯">Revolving lantern</span></button>
+<button aria-controls="film" data-time="102"><img src="102.webp" width="1920" height="1080" alt="Play from 01:42" data-alt-en="Play from 01:42" data-alt-zh="从 01:42 播放" loading="lazy"><b aria-hidden="true">01:42 ↗</b><span data-en="Dragon lantern" data-zh="龙灯入夜">Dragon lantern</span></button>
 </div></section>
 <section id="audio"><div class="split"><div><small data-en="02　/　AUDIO" data-zh="02　/　声音">02　/　AUDIO</small><h2 data-en="Scoring the page turns" data-zh="跟着翻页安排声音">Scoring the page turns</h2></div>
 <p data-en="I used the edited picture to guide the score in ACE Studio. The opening leaves room for the sound of paper. As the lantern market fills the frame, the music builds, then settles as the book closes." data-zh="我把剪好的画面导入 ACE Studio，按翻页和场景变化安排配乐。开篇给纸张展开的细响留出空间，灯市渐盛时加厚音乐，合书时再收回来。">I used the edited picture to guide the score in ACE Studio. The opening leaves room for the sound of paper. As the lantern market fills the frame, the music builds, then settles as the book closes.</p></div>

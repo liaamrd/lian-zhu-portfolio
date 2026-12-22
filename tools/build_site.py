@@ -20,6 +20,8 @@ def dimensions(name):
     try:
         # Reads WebP headers without an imaging dependency.
         b=(SITE/'assets/images'/f'{name}.webp').read_bytes()
+        if b[12:16] == b'VP8 ':
+            return tuple(int.from_bytes(b[i:i+2],'little') & 0x3fff for i in (26,28))
         i=b.index(b'VP8X'); return int.from_bytes(b[i+12:i+15],'little')+1,int.from_bytes(b[i+15:i+18],'little')+1
     except Exception:
         try:
@@ -34,8 +36,16 @@ def img(name,en,zh,lazy=True,cls=''):
 def fig(name,en,zh,lazy=True,cls=''):
     return f'<figure class="{cls} media-reveal" data-reveal><a class="figure-link" href="{asset(name)}" data-lightbox>{img(name,en,zh,lazy)}</a><figcaption>{tr(en,zh)}<span aria-hidden="true">↗</span></figcaption></figure>'
 def external(url,en,zh): return f'<a class="text-link" href="{esc(url,quote=True)}" target="_blank" rel="noopener noreferrer">{tr(en,zh)}<span class="arrow" aria-hidden="true">↗</span></a>'
-PROJECTS=[('shadow-factory','Shadow Factory.','暗影工厂。'),('magic-academy','The Magic Academy.','郊外的魔法学院。'),('music','Liam Red.','Liam Red。'),
-          ('echo-room','ECHO ROOM','ECHO ROOM'),('qinhuai-lanterns','Qinhuai Lanterns','秦淮灯彩')]
+PROJECTS = [
+    ('shadow-factory','Shadow Factory.','暗影工厂。'),
+    ('echo-room','ECHO ROOM','ECHO ROOM'),
+    ('qinhuai-lanterns','Qinhuai Lanterns','秦淮灯彩'),
+    ('magic-academy','The Magic Academy.','郊外的魔法学院。'),
+    ('music','Liam Red.','Liam Red。'),
+    ('everyday-objects','Everyday Objects','日常物件'),
+]
+PROJECT_NUMBER = {slug: i for i,(slug,_,_) in enumerate(PROJECTS,1)}
+
 def contact():
     return f'<section class="contact" id="contact"><div class="eyebrow">{tr("Have a project in mind?","让想法成为作品。")}</div>{tr("Let’s create something.","一起创造新的可能。","h2",attrs="data-reveal")}<div class="contact-bottom"><a class="contact-email" href="mailto:liamred@qq.com">liamred@qq.com</a><div class="socials"><a href="https://www.beatport.com/artist/liam-red/1323080" target="_blank" rel="noopener">Beatport ↗</a><a href="https://music.apple.com/us/artist/liam-red/1825743396" target="_blank" rel="noopener">Apple Music ↗</a><a href="https://beatarray.cn/label/TrailblazersRadar" target="_blank" rel="noopener">Trailblazers Radar ↗</a></div></div></section>'
 def page(slug,title,body,default='light'):
@@ -45,14 +55,17 @@ def page(slug,title,body,default='light'):
     if slug:
         nexts='<nav class="next-projects" aria-label="More projects" data-label-en="More projects" data-label-zh="其他项目">'
         for s,en,zh in PROJECTS:
-            if s!=slug: nexts+=f'<a href="{PREFIX}projects/{s}/index.html"><div><span class="eyebrow">{tr("Explore project","探索项目")}</span>{tr(en,zh,"h3")}</div><span class="arrow" aria-hidden="true">↗</span></a>'
+            if s == slug: continue
+            offset = PROJECT_NUMBER[s] - PROJECT_NUMBER[slug]
+            label = {-1: ('Previous project','上一个项目'), 1: ('Next project','下一个项目')}.get(offset, ('Explore project','探索项目'))
+            nexts+=f'<a href="{PREFIX}projects/{s}/index.html"><div><span class="eyebrow">{tr(*label)}</span>{tr(en,zh,"h3")}</div><span class="arrow" aria-hidden="true">↗</span></a>'
         nexts+='</nav>'
     doc=f'''<!doctype html>
 <html lang="en" data-theme="{default}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>{title} | Lian Zhu</title><meta name="description" content="{esc(title)}. A portfolio of virtual worlds, interactive experiences and electronic sound by Lian Zhu."><meta property="og:title" content="{esc(title)} | Lian Zhu"><meta property="og:type" content="website"><link rel="icon" href="{PREFIX}assets/icons/favicon.svg" type="image/svg+xml"><link rel="preload" href="{PREFIX}assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><script>try{{const t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch{{}}</script><link rel="stylesheet" href="{PREFIX}css/global.css"><link rel="stylesheet" href="{PREFIX}css/projects.css">{f'<link rel="stylesheet" href="{PREFIX}css/recognition.css">' if slug=='music' else ''}<link rel="stylesheet" href="{PREFIX}css/animations.css"><script defer src="{PREFIX}js/main.js"></script><script defer src="{PREFIX}js/gallery.js"></script><script defer src="{PREFIX}js/animations.js"></script>{f'<script defer src="{PREFIX}js/audio-player.js"></script>' if slug=='music' else ''}</head><body><a href="#main" class="skip">{tr('Skip to content','跳至正文')}</a><div class="wrap">{nav}<main id="main">{body}{nexts}{contact()}</main><footer class="site-footer"><span>© 2026 LIAN ZHU</span>{tr('Space, interaction & sound.','空间、交互与声音。')}<a href="#top">{tr('Back to top','返回顶部')} ↑</a></footer></div><dialog class="lightbox" aria-label="Image viewer" data-label-en="Image viewer" data-label-zh="图片查看器"><button class="close" type="button">{tr('Close','关闭')} ×</button><img alt=""><p></p></dialog></body></html>'''
     if slug == 'music':
         doc=doc.replace(f'<link rel="stylesheet" href="{PREFIX}css/recognition.css">', f'<link rel="stylesheet" href="{PREFIX}css/recognition.css"><link rel="stylesheet" href="{PREFIX}css/trailblazers.css">')
     if slug == 'qinhuai-lanterns':
-        doc=doc.replace('../../js/gallery.js','lanterns.js').replace('</head>', '<link rel="stylesheet" href="lanterns.css"></head>')
+        doc=doc.replace('../../js/gallery.js','lanterns.js').replace('</head>', '<link rel="stylesheet" href="lanterns.css"><link rel="stylesheet" href="../../css/video-player.css"><script defer src="../../js/video-player.js"></script></head>')
     dest=SITE/'projects'/slug/'index.html' if slug else SITE/'index.html'
     dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(doc,encoding='utf-8')
 def timeline():
@@ -61,12 +74,37 @@ def timeline():
 def home():
     global PREFIX; PREFIX=''
     body=f'''<section class="home-hero"><div class="hero-topline"><p>{tr('Game Design / 3D Environments / Electronic Music','游戏设计 / 3D 场景 / 电子音乐')}</p><span class="mono muted">LIAN ZHU / LIAM RED</span></div><h1><span class="hero-line">{tr('Designing worlds.','构建虚拟世界。')}</span><span class="hero-line red">{tr('Shaping sound.','塑造声音表达。')}</span></h1><div class="hero-foot">{p('I explore the intersection of virtual worlds, interactive experiences and electronic sound.','探索虚拟空间、交互体验与电子声音之间的联系。')}<a href="#work">{tr('Explore work','浏览作品')} <span class="scroll-arrow" aria-hidden="true">↓</span></a></div></section><section id="work"><div class="work-heading">{tr('Selected works','精选作品','h2')}<span class="mono">01–{len(PROJECTS):02d}</span></div><div class="selected-work">'''
-    body+=f'<a class="work" href="projects/shadow-factory/index.html"><div class="work-image parallax media-reveal" data-reveal>{img("shadow-main","Shadow Factory / final environment","暗影工厂 / 最终场景",False)}</div><div class="work-info"><span class="mono red">01</span><div>{tr("Shadow Factory.","暗影工厂。","h3")}{p("Environment Art & Level Design Concept","场景美术与关卡设计概念")}</div><span class="arrow" aria-hidden="true">↗</span></div></a>'
-    body+=f'<a class="work castle-card" href="projects/magic-academy/index.html"><div class="work-image media-reveal" data-reveal>{img("magic-transparent","The Magic Academy / isolated render","郊外的魔法学院 / 透明底渲染")}</div><div class="work-info"><span class="mono red">02</span><div>{tr("The Magic Academy.","郊外的魔法学院。","h3")}{p("Stylized Environment & Visual Storytelling","风格化场景与视觉叙事")}</div><span class="arrow" aria-hidden="true">↗</span></div></a>'
     bars=''.join(f'<i style="--height:{v}%;--i:{i}"></i>' for i,v in enumerate([12,23,40,28,68,85,45,25,52,100,72,44,29,20,46,74,91,56,32,60,86,49,23,41,65,35,19,9]))
-    body+=f'<a class="work music-card" href="projects/music/index.html"><div class="work-image media-reveal" data-reveal><span class="mono">{tr("Electronic music & sound","电子音乐与声音")}</span><strong>LIAM<span>RED.</span></strong><div class="sound-bars" aria-hidden="true">{bars}</div></div><div class="work-info"><span class="mono red">03</span><div><h3>Liam Red.</h3>{p("Electronic Music & Sound Design","电子音乐与音色设计")}</div><span class="arrow" aria-hidden="true">↗</span></div></a>'
-    body+=f'<a class="work echo-room-card" href="projects/echo-room/"><div class="work-image media-reveal" data-reveal><img src="projects/echo-room/assets/echo-room-full-light-a.webp" width="1280" height="960" alt="ECHO ROOM / fully lit maze with player, enemies and collectibles" data-alt-en="ECHO ROOM / fully lit maze with player, enemies and collectibles" data-alt-zh="ECHO ROOM / 全亮迷宫中的玩家、敌人与收集物" loading="lazy" decoding="async"></div><div class="work-info"><span class="mono red">04</span><div><h3>ECHO ROOM</h3>{p("Interactive Game & Sound Design","交互游戏 / 声音设计")}{p("See by sound. Survive by silence.","循声探路，静默求生。")}</div><span class="arrow" aria-hidden="true">↗</span></div></a>'
-    body+=f'<a class="work lantern-card" href="projects/qinhuai-lanterns/"><div class="work-image media-reveal" data-reveal><img src="projects/qinhuai-lanterns/cover.webp" width="800" height="450" loading="lazy" decoding="async" alt="Qinhuai Lanterns / 秦淮灯彩"></div><div class="work-info"><span class="mono red">05</span><div>{tr("QINHUAI LANTERNS","秦淮灯彩","h3")}{p("Animation & Sound Design","动画与声音设计")}</div><span class="arrow" aria-hidden="true">↗</span></div></a></div></section>'
+    cards = {
+        'shadow-factory': ('',
+            f'<div class="work-image parallax media-reveal" data-reveal>{img("shadow-main","Shadow Factory / final environment","暗影工厂 / 最终场景",False)}</div>',
+            f'{tr("Shadow Factory.","暗影工厂。","h3")}{p("Environment Art & Level Design Concept","场景美术与关卡设计概念")}'),
+        'echo-room': ('echo-room-card',
+            f'<div class="work-image media-reveal" data-reveal><img src="projects/echo-room/assets/echo-room-full-light-a.webp" width="1280" height="960" alt="ECHO ROOM / fully lit maze with player, enemies and collectibles" data-alt-en="ECHO ROOM / fully lit maze with player, enemies and collectibles" data-alt-zh="ECHO ROOM / 全亮迷宫中的玩家、敌人与收集物" loading="lazy" decoding="async"></div>',
+            f'<h3>ECHO ROOM</h3>{p("Interactive Game & Sound Design","交互游戏 / 声音设计")}{p("See by sound. Survive by silence.","循声探路，静默求生。")}'),
+        'qinhuai-lanterns': ('lantern-card',
+            f'<div class="work-image media-reveal" data-reveal><img src="projects/qinhuai-lanterns/cover.webp" width="800" height="450" loading="lazy" decoding="async" alt="Qinhuai Lanterns / 秦淮灯彩"></div>',
+            f'{tr("QINHUAI LANTERNS","秦淮灯彩","h3")}{p("Animation & Sound Design","动画与声音设计")}'),
+        'magic-academy': ('castle-card',
+            f'<div class="work-image media-reveal" data-reveal>{img("magic-transparent","The Magic Academy / isolated render","郊外的魔法学院 / 透明底渲染")}</div>',
+            f'{tr("The Magic Academy.","郊外的魔法学院。","h3")}{p("Stylized Environment & Visual Storytelling","风格化场景与视觉叙事")}'),
+        'music': ('music-card',
+            f'<div class="work-image media-reveal" data-reveal><span class="mono">{tr("Electronic music & sound","电子音乐与声音")}</span><strong>LIAM<span>RED.</span></strong><div class="sound-bars" aria-hidden="true">{bars}</div></div>',
+            f'<h3>Liam Red.</h3>{p("Electronic Music & Sound Design","电子音乐与音色设计")}'),
+        'everyday-objects': ('objects-card',
+            f'<div class="work-image media-reveal" data-reveal>{img("everyday-objects/cover","Everyday Objects / table-level view","日常物件 / 桌面平视图")}</div>',
+            f'{tr("Everyday Objects","日常物件","h3")}{p("Realistic 3D Modelling & Material Studies","写实三维建模与材质研究")}'),
+    }
+    for slug,_,_ in PROJECTS:
+        number = PROJECT_NUMBER[slug]
+        if number == 4:
+            body += '<div class="work-trio">'
+        cls,cover,copy = cards[slug]
+        href = f'projects/{slug}/' + ('index.html' if slug in ('shadow-factory','magic-academy','music') else '')
+        body += (f'<a class="work{(" "+cls) if cls else ""}" href="{href}">{cover}'
+                 f'<div class="work-info"><span class="mono red">{number:02d}</span><div>{copy}</div>'
+                 '<span class="arrow" aria-hidden="true">↗</span></div></a>')
+    body += '</div></div></section>'
     body+=section('about',f'<div class="about-layout"><div>{tr("Across disciplines.","跨越创作边界。","h2",attrs="data-reveal")}</div><div class="about-copy" data-reveal>{p("I’m Lian Zhu, a designer and electronic music producer working across space, interaction and sound.","我是朱里安，一名探索空间、交互与声音的设计者和电子音乐制作人。")}{p("I bring spatial design, visual storytelling and music production into a shared practice: creating digital experiences with a sense of place and energy.","通过空间设计、视觉叙事与音乐制作，构建具有场所感和能量的数字体验。","muted")}<div class="disciplines">{tr("Game Design","游戏设计")}{tr("3D Environment Art","3D 场景美术")}{tr("Electronic Music","电子音乐")}{tr("Sound Design","音色设计")}{tr("Label Operations & A&R","厂牌运营与 A&R")}</div>{timeline()}</div></div>')
     page('', 'Designing worlds. Shaping sound.',body)
 def meta(discipline,zdiscipline,tools,form,zform):
@@ -85,7 +123,7 @@ def credits(magic=False):
     return section('credits',f'<div class="credits"><span class="eyebrow">{tr("Credits & contributions","贡献与署名")}</span><div>{tr("Lian Zhu","朱里安","h3")}{p(*contribution)}{engine}{p(*attribution)}</div></div>')
 def magic():
     global PREFIX;PREFIX='../../'
-    body=f'<section class="project-hero"><div class="magic-hero"><div><div class="eyebrow"><span class="red">02 / </span>{tr("Stylized environment","风格化场景")}</div>{tr("The Magic Academy in the Suburbs.","郊外的魔法学院。","h1")}{p("Whimsical architecture. A forgotten siege. A small world with a story to tell.","奇趣的建筑，一场旧日攻防战，一座承载故事的微缩世界。")}</div>{fig("magic-transparent","The Magic Academy / isolated color render","郊外的魔法学院 / 透明底彩色渲染",False)}</div>{meta("Environment art / 3D modeling","场景美术 / 三维建模","Blender / Photoshop","Personal training project","个人学习项目")}</section>'
+    body=f'<section class="project-hero"><div class="magic-hero"><div><div class="eyebrow"><span class="red">{PROJECT_NUMBER["magic-academy"]:02d} / </span>{tr("Stylized environment","风格化场景")}</div>{tr("The Magic Academy in the Suburbs.","郊外的魔法学院。","h1")}{p("Whimsical architecture. A forgotten siege. A small world with a story to tell.","奇趣的建筑，一场旧日攻防战，一座承载故事的微缩世界。")}</div>{fig("magic-transparent","The Magic Academy / isolated color render","郊外的魔法学院 / 透明底彩色渲染",False)}</div>{meta("Environment art / 3D modeling","场景美术 / 三维建模","Blender / Photoshop","Personal training project","个人学习项目")}</section>'
     body+=section('world',heading('01','World & atmosphere','世界观与氛围','A legend in the making.','一座传奇学院。')+f'<div class="story-layout">{fig("magic-final","Final composite / moonlit academy","最终合成 / 月光下的学院")}<div class="prose" data-reveal>{p("The arrows are part of the architecture’s story.","箭矢，是建筑叙事的一部分。","quote")}{p("The academy attracts students from far and wide. When barbarian tribes attacked, its teachers and students defended it together. The arrows embedded in its roof preserve that moment in the building itself.","郊外的魔法学院吸引着远道而来的求学者。面对蛮族的进攻，师生携手保卫了学院。留在屋顶上的箭矢，将那场胜利保存在建筑之中。")}{p("Blue roof tiles and cool moonlight establish the nocturnal palette. Warm windows suggest life inside, while the floating terrain and crescent moon complete a self-contained fantasy world.","蓝色屋瓦与冷色月光构成夜景基调，暖色窗光暗示内部的生活。悬浮地台与新月共同构成完整的微缩奇幻世界。")}</div></div>')
     body+=section('concept',heading('02','Concept development','概念设计','From reference to form.','从参考到造型。')+f'<div class="concept-layout">{fig("magic-sketch","Architectural concept sketch","建筑概念手绘草图")}<div class="prose">{tr("A silhouette that tells a story.","用轮廓建立性格。","h3")}{p("Stone towers, timber framing and medieval rooftops informed the visual research. Curved roof profiles and irregular massing reinterpret those references through a fairy-tale language.","石砌塔楼、木构架与中世纪屋顶构成视觉研究的基础。弯曲的屋顶轮廓与不规则体块，用童话般的语言重新组织这些元素。")}{p("A dominant central tower anchors the composition. Smaller towers create a varied vertical rhythm, while the entrance and suspended terrain give the miniature world a readable scale.","主塔稳定构图，小塔之间的高低变化形成节奏。入口与悬浮地形为微缩场景建立易于理解的尺度。")}</div></div>')
     steps=[('Blockout','基础体块','Establish tower proportions, entrances and silhouette.','确定塔楼比例、入口与主体轮廓。'),('Architectural detail','建筑细化','Develop timber framing, windows, masonry and roofs.','完善木构、窗户、石砖与屋顶结构。'),('Scene assembly','场景搭建','Build the floating terrain and integrate vegetation and props.','搭建悬浮地形，整合植被与道具。'),('Final detailing','最终细化','Refine the composition with the moon, flags and arrows.','加入新月、旗帜和箭矢，完善整体构图。')]
@@ -154,7 +192,7 @@ def shadow_traversal():
 def shadow():
     global PREFIX;PREFIX='../../'
     watch=f'<a class="traversal-link red" href="#traversal-test">{tr("Watch UE5 Traversal","查看 UE5 实机跑图")} <span class="arrow" aria-hidden="true">↗</span> <span class="mono">00:24</span></a>'
-    body=f'<section class="project-hero"><div class="eyebrow"><span class="red">01 / </span>{tr("Environment art & level concept","场景美术与关卡概念")}</div><div class="project-head">{tr("Shadow Factory.","暗影工厂。","h1")}<div>{p("A vertical war machine. An industrial environment built around movement, timing and infiltration.","一座垂直运转的战争机器。围绕移动、时机与潜行构思的工业场景。")}{watch}</div></div>{fig("shadow-main","Final environment / main view","最终场景 / 主视角",False)}{meta("Environment art / Level concept","场景美术 / 关卡概念","Blender / Compositing / Unreal Engine 5.8","Personal environment study / Playable greybox","个人场景研究 / 可游玩白盒")}</section>'
+    body=f'<section class="project-hero"><div class="eyebrow"><span class="red">{PROJECT_NUMBER["shadow-factory"]:02d} / </span>{tr("Environment art & level concept","场景美术与关卡概念")}</div><div class="project-head">{tr("Shadow Factory.","暗影工厂。","h1")}<div>{p("A vertical war machine. An industrial environment built around movement, timing and infiltration.","一座垂直运转的战争机器。围绕移动、时机与潜行构思的工业场景。")}{watch}</div></div>{fig("shadow-main","Final environment / main view","最终场景 / 主视角",False)}{meta("Environment art / Level concept","场景美术 / 关卡概念","Blender / Compositing / Unreal Engine 5.8","Personal environment study / Playable greybox","个人场景研究 / 可游玩白盒")}</section>'
     body+=section('world',heading('01','World & atmosphere','世界观与氛围','A fortress built to move.','一座运转中的要塞。')+f'<div class="concept-layout"><div class="prose">{p("Control the lifts. Control the fortress.","控制运输梯，就能控制整座要塞。","quote")}{p("Seized by a mechanical cult, the fortress has become a vertical war machine. Its elevators keep weapons and cargo moving. The cult believes that controlling this network will keep the core beyond reach. Until a shinobi arrives.","机械邪教将要塞改造成垂直运转的战争机器。升降梯网络维持武器与货物的流通。邪教相信，只要控制运输系统，核心便无人能及。直到那名忍者到来。")}</div>{fig("shadow-wide","Ground-level view / scale and material","地面视角 / 尺度与材质")}</div>'+'<div class="three-ideas">'+''.join(f'<article data-reveal>{tr(a,b,"h3")}{p(c,d)}</article>' for a,b,c,d in [('Space','空间','Staggered platforms and deep machinery create layered routes and changes in height.','错层平台与纵深机械形成分层路线和高度变化。'),('System','系统','The freight network becomes a concept for movement, timing and infiltration.','运输网络转化为移动、时机与潜行的机制构想。'),('Atmosphere','氛围','Cool haze separates the steel structures; worn yellow equipment guides the eye.','冷色雾气分离钢构层次，磨损的黄色设备引导视线。')])+'</div>')
     body+=section('gameplay',heading('02','Traversal & combat','移动与战斗','Traversal as a system.','将移动设计成一套系统。')+fig('shadow-action','Traversal concept visualization','移动玩法概念画面')+'<div class="three-ideas">'+''.join(f'<article data-reveal>{tr(a,b,"h3")}{p(c,d)}</article>' for a,b,c,d in [('Observe','观察','Read the hoist network and identify the next landing point.','观察运输梯网络，判断下一个落脚点。'),('Transfer','转移','Catch the brief alignment window between moving platforms.','抓住移动平台之间短暂的对位时机。'),('Reposition','抵达','Use elevated routes to bypass guards and reach the core.','利用高处路线避开守卫，逐步接近核心。')])+'</div>'+shadow_traversal()+fig('shadow-combat','Combat concept visualization / ground-level encounter','战斗概念画面 / 地面遭遇'))
     body+=section('asset',shadow_heading('03','Key asset','核心资产','The freight hoist.','运输梯。','An industrial transport unit with two purposes: carrying cargo for the cult and creating a possible moving foothold for the shinobi.','同一件工业道具拥有两种用途：为机械邪教运输货物，也为忍者提供可能的移动落脚点。')+f'<div class="shadow-hoist-grid">{shadow_figure("shadow-lift-angle","Freight hoist / three-quarter view","运输梯 / 四分之三视角",cls="shadow-hoist-render")}<div class="shadow-hoist-story">{tr("Designed for two roles.","围绕双重功能设计。","h3")}{p("The reinforced door, visible mechanical components and worn safety-yellow finish convey a heavy-duty transport function. Its distinct silhouette is repeated throughout the scene so the hoist can be recognized from a distance.","加固舱门、外露机械组件和磨损的安全黄色涂装强调重型运输功能。鲜明的轮廓在场景中重复出现，便于从远处识别。")}{shadow_figure("shadow-lift-concept","A / B / C form studies","A / B / C 造型探索","05")}{p("The final model develops the enclosed cabin and paired side mechanisms into a recognizable hard-surface prop.","最终模型将封闭舱体与成对侧面机构发展为具备辨识度的硬表面道具。")}</div></div>')
@@ -179,7 +217,7 @@ def player():
     return f'''<section class="audio-player" aria-label="Aspiring Souls audio player" data-label-en="Aspiring Souls audio player" data-label-zh="Aspiring Souls 音频播放器"><div class="audio-heading"><div><h3>Aspiring Souls.</h3>{p('Signature lead fill / isolated sound excerpt','标志性 Lead Fill / 独立音色片段')}</div><span class="mono">140 BPM / DRAGON X</span></div><div class="player-main"><button class="play-button" id="play" aria-label="Play audio" data-label-en="Play audio" data-label-zh="播放音频">▶</button><svg class="waveform" id="waveform" viewBox="0 0 900 100" preserveAspectRatio="none" tabindex="0" role="slider" aria-label="Audio progress" data-label-en="Audio progress" data-label-zh="音频播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><defs><clipPath id="progress-clip"><rect id="progress-rect" width="0" height="100"/></clipPath></defs><g>{bars}</g><g class="wave-progress" clip-path="url(#progress-clip)">{bars}</g></svg></div><div class="player-bottom"><span class="mono"><output id="audio-time">0:00</output> / <span id="audio-duration">0:05</span></span><label class="volume">{tr('Volume','音量')}<input id="volume" type="range" min="0" max="100" value="18" aria-label="Volume" data-label-en="Volume" data-label-zh="音量"><output id="volume-value">18%</output></label></div><p id="audio-status" class="audio-status" role="status">{tr('Press play to listen.','点击播放按钮试听。')}</p><audio id="audio" class="audio-fallback" controls preload="none" src="{PREFIX}assets/audio/aspiring-souls-lead-fill.mp3"></audio></section>'''
 def music():
     global PREFIX;PREFIX='../../'
-    body=f'<section class="music-hero"><div class="eyebrow"><span class="red">03 / </span>{tr("Electronic music & sound design","电子音乐与音色设计")}</div><div class="music-hero-top"><h1 class="music-wordmark">LIAM<br><span>RED.</span></h1><div>{tr("Electronic music producer & DJ.","电子音乐制作人 / DJ。","h3")}{p("Since 2021, I’ve explored the energy of electronic music through melodic writing, rhythmic contrast and synthesizer design. My practice connects independent production, international releases and label A&R.","自 2021 年起，我通过旋律创作、节奏对比和合成器音色设计探索电子音乐的能量。我的实践涵盖独立制作、国际发行与厂牌 A&R。","production-wide")}<div class="music-links">{external("https://www.beatport.com/artist/liam-red/1323080","Beatport","Beatport")}{external("https://music.apple.com/us/artist/liam-red/1825743396","Apple Music","Apple Music")}</div></div></div>{player()}</section>'
+    body=f'<section class="music-hero"><div class="eyebrow"><span class="red">{PROJECT_NUMBER["music"]:02d} / </span>{tr("Electronic music & sound design","电子音乐与音色设计")}</div><div class="music-hero-top"><h1 class="music-wordmark">LIAM<br><span>RED.</span></h1><div>{tr("Electronic music producer & DJ.","电子音乐制作人 / DJ。","h3")}{p("Since 2021, I’ve explored the energy of electronic music through melodic writing, rhythmic contrast and synthesizer design. My practice connects independent production, international releases and label A&R.","自 2021 年起，我通过旋律创作、节奏对比和合成器音色设计探索电子音乐的能量。我的实践涵盖独立制作、国际发行与厂牌 A&R。","production-wide")}<div class="music-links">{external("https://www.beatport.com/artist/liam-red/1323080","Beatport","Beatport")}{external("https://music.apple.com/us/artist/liam-red/1825743396","Apple Music","Apple Music")}</div></div></div>{player()}</section>'
     releases=[
         ('music-hypnotized', 'Hypnotized', 'Liam Red, Link Us', 'Madox Records', '2026.12.18', 'https://music.amazon.com/albums/B0HS4QRWLH'),
         ('music-diving-in', 'Diving In', 'Liam Red', 'DRAGON X', '2026.10.23', 'https://music.apple.com/us/album/diving-in-single/6803731165'),
@@ -251,7 +289,57 @@ def lanterns():
         elif not (dest/file).is_file():
             raise FileNotFoundError(dest/file)
     body=(ROOT/'tools'/'qinhuai-lanterns.html').read_text(encoding='utf-8')
+    body=body.replace('{{project_number}}',f'{PROJECT_NUMBER[slug]:02d}')
     page(slug,'Qinhuai Lanterns / 秦淮灯彩',body)
 
+def everyday_objects():
+    global PREFIX
+    PREFIX='../../'
+    def view(name,en,zh):
+        return fig('everyday-objects/'+name,en,zh,lazy=name!='cover')
+
+    body=f'''<article class="objects" data-gallery>
+    <section class="project-hero" id="overview">
+      <div class="eyebrow"><span class="red">{PROJECT_NUMBER["everyday-objects"]:02d} / </span>{tr("3D Modelling / Still Life","三维建模 / 静物")} / 2026</div>
+      <div class="project-head">{tr("Everyday Objects","日常物件","h1")}{p("Realistic 3D Modelling & Material Studies","写实三维建模与材质研究")}</div>
+      {view("cover","Table-level view","桌面平视图")}
+      {meta("3D Modelling","三维建模","Blender / Photoshop","Still life","静物")}
+    </section>'''
+    items=[
+        ('headphones','Headphones / Fabric and plastic','耳机 / 织物与塑料'),
+        ('eyeglasses','Eyeglasses / Glass and metal','眼镜 / 玻璃与金属'),
+        ('perfume','Perfume bottle / Glass and liquid','香水瓶 / 玻璃与液体'),
+        ('watch','Watch / Case and dial','腕表 / 表壳与表盘'),
+        ('belt','Belt / Leather and buckle','皮带 / 皮革与带扣'),
+        ('keychain','Keychain / Plate and chain','钥匙扣 / 铭牌与链条')]
+    body+=section('objects',heading('01','Still life','静物','Six Objects','六件物品')+
+        p('I modelled each object in a separate Blender file, then arranged all six on one desk. Under the same light, I could compare the sharp highlight on a metal edge with the soft glow of an ear cushion and see how the lenses bent the grain of the wood.',
+          '我在独立的 Blender 文件中分别建模，再把六件物品摆到同一张桌上。在相同的光线下，我可以对比金属边缘的锐利高光与耳罩表面的柔和亮度，观察木纹透过镜片产生的变化。','prose')+
+        view('overview','All six objects from above','六件物品俯视图')+
+        '<div class="grid-3">'+''.join(view(*item) for item in items)+'</div>')
+
+    def study(title,zh,en_copy,zh_copy,images,layout='grid-2'):
+        return (f'<div class="object-study"><div class="grid-2" data-reveal>{tr(title,zh,"h3")}{p(en_copy,zh_copy,"prose")}</div>'
+                f'<div class="{layout}">'+''.join(view(*item) for item in images)+'</div></div>')
+
+    process=heading('02','Material studies','材质研究','Making of','制作过程')
+    process+=study('Ear cushions','耳罩材质',
+        'I separated the ear cups, yokes and headband to check how they fit together. I then compared the cushion fabric with the hard shell under the same light.',
+        '我拆分耳杯、支架和头梁，检查各部件的连接方式，再在相同的光照下对比耳罩织物与硬质外壳的质感。',
+        [('headphone-parts','Headphones / Exploded view','耳机爆炸图'),('cushions','Ear cushion material tests','耳罩材质测试')])
+    process+=study('Perfume bottle cap','香水瓶盖',
+        'I photographed the cap from above and cleaned up the pattern in Photoshop. I converted the photograph into a depth map and used it to displace the surface in Blender, raising the Greek key pattern around the rim.',
+        '我从正上方拍摄瓶盖，在 Photoshop 中清理纹样并制作灰度深度图，再在 Blender 中用这张图置换瓶盖表面，让边缘的回纹浮起。',
+        [('cap-photo','Cap photograph','瓶盖实拍'),('depth','Depth map','灰度深度图'),('cap','Displaced surface','置换后的浮雕效果')],'grid-3 cap-steps')
+    process+=study('Lens refraction','镜片折射',
+        'I separated a face from each lens to give it an independent material. By varying the index of refraction, I could control how much the view shifted through the glass.',
+        '我从每片镜片中分离出一个面，单独赋予材质。通过调整折射率，我可以控制透过镜片看到的景物偏移量。',
+        [('frame-parts','Bridge, nose pads and temples','镜架拆件 / 鼻梁、鼻托与镜腿'),('tint','Tinted lenses / Refraction test','有色镜片 / 折射测试')])
+    body+=section('process',process)
+    body+=section('final',heading('03','Still life','静物','Final View','最终效果')+
+        view('closing','Eyeglasses and perfume against a dark backdrop','深色背景下的眼镜与香水瓶')+
+        f'<a class="text-link" href="../../index.html#work">← {tr("Selected works","精选作品")}</a>')
+    page('everyday-objects','Everyday Objects / Realistic 3D Modelling & Material Studies',body+'</article>')
+
 if __name__=='__main__':
-    home();magic();shadow();music();lanterns()
+    home();magic();shadow();music();lanterns();everyday_objects()

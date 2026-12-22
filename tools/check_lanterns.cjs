@@ -15,8 +15,8 @@ const base=process.argv[2] || 'http://127.0.0.1:4173/', route=base+'projects/qin
  const shot=async name=>{await page.waitForTimeout(950);await page.screenshot({path:out+'/'+width+'-'+name+'.jpg',quality:91});};
  const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.goto(base);
- assert.equal(await page.locator('.work').count(),5);
- assert.equal(await page.locator('.work-heading .mono').innerText(),'01–05');
+ assert.equal(await page.locator('.work').count(),6);
+ assert.equal(await page.locator('.work-heading .mono').innerText(),'01–06');
  await page.locator('.lantern-card').scrollIntoViewIfNeeded();
  await page.locator('.lantern-card img').evaluate(i=>i.decode());
  await fit(); await shot('home'); assert.equal(await page.locator('.lantern-card img').evaluate(i=>getComputedStyle(i).objectFit),'cover');
