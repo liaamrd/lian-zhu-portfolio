@@ -180,10 +180,37 @@ def player():
 def music():
     global PREFIX;PREFIX='../../'
     body=f'<section class="music-hero"><div class="eyebrow"><span class="red">03 / </span>{tr("Electronic music & sound design","电子音乐与音色设计")}</div><div class="music-hero-top"><h1 class="music-wordmark">LIAM<br><span>RED.</span></h1><div>{tr("Electronic music producer & DJ.","电子音乐制作人 / DJ。","h3")}{p("Since 2021, I’ve explored the energy of electronic music through melodic writing, rhythmic contrast and synthesizer design. My practice connects independent production, international releases and label A&R.","自 2021 年起，我通过旋律创作、节奏对比和合成器音色设计探索电子音乐的能量。我的实践涵盖独立制作、国际发行与厂牌 A&R。","production-wide")}<div class="music-links">{external("https://www.beatport.com/artist/liam-red/1323080","Beatport","Beatport")}{external("https://music.apple.com/us/artist/liam-red/1825743396","Apple Music","Apple Music")}</div></div></div>{player()}</section>'
-    releases=[('music-diving-in','Diving In','DRAGON X','2026.10.23','diving-in-single/6803731165'),('music-artwork','Here Comes The Acid','Dragon Records','2026.08.07','here-comes-the-acid-single/6790461582'),('music-source-06','Solar System','Futurising Music','2026.07.03','solar-system-single/6780568031'),('music-alien-kingdom','Alien Kingdom','Dragon Records','2026.06.12','alien-kingdom-single/1894779478'),('music-dischno','Dischno','Dragon Records','2026.05.22','dischno-single/1894780442'),('music-aspiring-souls','Aspiring Souls','DRAGON X','2025.11.07','aspiring-souls-single/1842405468')]
-    filters='<div class="filters" role="group" aria-label="Filter by label" data-label-en="Filter by label" data-label-zh="按厂牌筛选">'+''.join(f'<button data-filter="{label}" aria-pressed="{str(label=="all").lower()}">{tr(en,zh)}</button>' for label,en,zh in [('all','All labels','全部厂牌'),('DRAGON X','DRAGON X','DRAGON X'),('Dragon Records','Dragon Records','Dragon Records'),('Futurising Music','Futurising Music','Futurising Music')])+'</div>'
-    listing='<div class="release-list">'+''.join(f'<article class="release" data-label="{label}" data-reveal><a href="https://music.apple.com/us/album/{url}" target="_blank" rel="noopener">{img(name,title+" / official artwork",title+" / 正式发行封面")}<h3>{title}</h3></a><div class="details">{f'<a href="https://futurisingmusic.com/" target="_blank" rel="noopener noreferrer">{label}</a>' if label=="Futurising Music" else f'<span>{label}</span>'}<time datetime="{date.replace(".","-")}">{date}</time></div>{external("https://music.apple.com/us/album/"+url,"Listen","收听")}</article>' for name,title,label,date,url in releases)+'</div>'
-    upcoming=f'<article class="upcoming">{fig("music-hypnotized","Hypnotized / official artwork","Hypnotized / 正式封面")}<div><span class="eyebrow red">{tr("Upcoming release","即将发行")}</span><h3>Hypnotized.</h3><p class="mono">LIAM RED & LINK US<br>MADOX RECORDS / MXR117</p>{p("A collaboration with Link Us, forthcoming on Madox Records.","与 Link Us 合作的单曲，将由 Madox Records 发行。")}</div></article>'
+    releases=[
+        ('music-hypnotized', 'Hypnotized', 'Liam Red, Link Us', 'Madox Records', '2026.12.18', 'https://music.amazon.com/albums/B0HS4QRWLH'),
+        ('music-diving-in', 'Diving In', 'Liam Red', 'DRAGON X', '2026.10.23', 'https://music.apple.com/us/album/diving-in-single/6803731165'),
+        ('music-artwork', 'Here Comes The Acid', 'Liam Red', 'Dragon Records', '2026.08.07', 'https://music.apple.com/us/album/here-comes-the-acid-single/6790461582'),
+        ('music-source-06', 'Solar System', 'Liam Red', 'Futurising Music', '2026.07.03', 'https://music.apple.com/us/album/solar-system-single/6780568031'),
+        ('music-alien-kingdom', 'Alien Kingdom', 'Liam Red', 'Dragon Records', '2026.06.12', 'https://music.apple.com/us/album/alien-kingdom-single/1894779478'),
+        ('music-dischno', 'Dischno', 'Liam Red', 'Dragon Records', '2026.05.22', 'https://music.apple.com/us/album/dischno-single/1894780442'),
+        ('music-aspiring-souls', 'Aspiring Souls', 'Liam Red', 'DRAGON X', '2025.11.07', 'https://music.apple.com/us/album/aspiring-souls-single/1842405468'),
+        ('music-behind-my-house', 'Behind My House', 'Juax', 'Bluebird Day', '2023.03.31', 'https://bluebirdday.bandcamp.com/album/behind-my-house'),
+    ]
+    filters='<div class="filters" role="group" aria-label="Filter by label" data-label-en="Filter by label" data-label-zh="按厂牌筛选">'+''.join(f'<button data-filter="{label}" aria-pressed="{str(label=="all").lower()}">{tr(en,zh)}</button>' for label,en,zh in [('all','All labels','全部厂牌'),('DRAGON X','DRAGON X','DRAGON X'),('Dragon Records','Dragon Records','Dragon Records'),('Futurising Music','Futurising Music','Futurising Music'),('Madox Records','Madox Records','Madox Records'),('Bluebird Day','Bluebird Day','Bluebird Day')])+'</div>'
+    listing='<div class="release-list">'
+    for name,title,artist,label,date,url in releases:
+        label_html=(f'<a href="https://futurisingmusic.com/" target="_blank" rel="noopener noreferrer">{label}</a>'
+                    if label=="Futurising Music" else f'<span>{label}</span>')
+        genre=' data-genre="Lo-Fi / Chillhop"' if name=='music-behind-my-house' else ''
+        listing+=(
+            f'<article class="release" data-label="{label}"{genre} data-reveal>'
+            f'<a href="{esc(url)}" target="_blank" rel="noopener">{img(name,title+" / official artwork",title+" / 正式发行封面")}<h3>{title}</h3></a>'
+            f'<div class="release-artist">{esc(artist)}</div>'
+            f'<div class="details">{label_html}<time datetime="{date.replace(".","-")}">{date}</time></div>'
+            f'{external(url,"Listen","收听")}</article>'
+        )
+    listing+='</div>'
+    upcoming=(
+        f'<article class="upcoming">{fig("music-poison","Poison / official artwork","Poison / 正式封面")}'
+        f'<div><span class="eyebrow red">{tr("Pre-order","预购")}</span><h3>Poison.</h3>'
+        '<p class="mono">Link Us &amp; Liam Red<br>Futurising Music Limited<br>Trance / 136&nbsp;BPM</p>'
+        f'{p("Poison is a high-energy trance collaboration between Link Us and Liam Red. Driven by a powerful 136 BPM rhythm, punchy beats and an infectious melodic hook, the track creates a dark, hypnotic atmosphere for peak-time dancefloors.","《Poison》是 Link Us 与 Liam Red 合作的 Trance 单曲。强劲的 136 BPM 节奏、扎实的鼓点与抓耳的旋律，营造出适合舞池高峰时刻的暗黑迷幻氛围。")}'
+        f'<time datetime="2027-01">{tr("Coming January 2027","2027 年 1 月发行")}</time></div></article>'
+    )
     body+=section('releases',heading('01','Discography','发行档案','Selected releases.','精选发行。')+filters+listing+upcoming)
     recognition_heading=f'<header class="recognition-heading" data-reveal><div class="eyebrow"><span class="section-index">02 /</span>{tr("Recognition","发行成果")}</div>{tr("Music in circulation.","让声音走向更远。","h2")}</header>'
     stats='<div class="recognition-stats" data-reveal>'+''.join(f'<div class="recognition-stat"><strong>{value}</strong>{p(en,zh)}</div>' for value,en,zh in [('2021','Active as Liam Red since','Liam Red 艺人项目起始年份'),('2×','Beatport Mainstage Hype Top 100 entries · per artist records','Beatport Mainstage Hype Top 100 入榜两次 · 个人记录'),('#91','Alien Kingdom · documented chart position, not peak','Alien Kingdom · 截图记录位置，非最高排名')])+'</div>'
@@ -206,7 +233,7 @@ def music():
     label_catalogue=f'<div class="label-editorial-row label-editorial-catalogue"><div class="label-editorial-copy" data-reveal><div class="label-editorial-kicker">{tr("Selected releases / Label catalogue","精选发行 / 厂牌目录")}</div>{tr("A shared creative direction.","共同的创作方向。","h3")}{p("The selected covers showcase the visual diversity of the label\'s catalogue, spanning abstract digital imagery, atmospheric compositions and character-led artwork across different electronic music releases.","精选封面呈现厂牌发行目录的多样化视觉表达，涵盖抽象数字图像、氛围构图与角色主题艺术，展现不同电子音乐作品的视觉风格。")}</div>{fig("music-label-catalogue","Selected catalogue artwork / collective label output","精选发行封面 / 厂牌团队成果",cls="label-editorial-artwork")}</div>'
     body+=section('trailblazers',label_header+label_intro+label_catalogue)
     body+=section('experience',heading('05','Practice & experience','实践与经历','Artist. Producer. A&R.','艺人、制作人、A&R。')+timeline().replace('id="experience"','id="music-timeline"')+f'<div class="case-head production-wide"><div>{tr("Interactive music.","互动音乐。","h3")}{tr('Wwise / Music Segment / Transitions / Events','Wwise / 音乐片段 / 过渡 / 事件','p','mono muted')}</div>{p("Exploring dynamic game audio through Wwise, integrating energetic electronic music into an experimental game demo and investigating how musical transitions respond to gameplay.","借助 Wwise 将富有动感的电子音乐融入实验性游戏 Demo 的音频设计，探索音乐过渡与游戏状态之间的动态联动。")}</div>')
-    body+=section('credits',f'<div class="credits"><span class="eyebrow">{tr("Credits & contributions","贡献与署名")}</span><div>{tr("Liam Red / music & sound","Liam Red / 音乐与声音","h3")}{p("Composition, arrangement, sound design, mixing and mastering: Liam Red. Hypnotized: Liam Red & Link Us. Release artwork: respective artists and labels. Trailblazers Radar catalogue: collective label output.","作曲、编曲、音色设计、混音与母带：Liam Red。Hypnotized：Liam Red 与 Link Us。发行封面：对应艺术家与厂牌。开拓者雷达目录：厂牌团队成果。")}</div></div>')
+    body+=section('credits',f'<div class="credits"><span class="eyebrow">{tr("Credits & contributions","贡献与署名")}</span><div>{tr("Liam Red / music & sound","Liam Red / 音乐与声音","h3")}{p("Composition, arrangement, sound design, mixing and mastering: Liam Red. Hypnotized: Liam Red & Link Us. Behind My House: Juax (my earlier alias). Poison: Link Us & Liam Red. Release artwork: respective artists and labels. Trailblazers Radar catalogue: collective label output.","作曲、编曲、音色设计、混音与母带：Liam Red。Hypnotized：Liam Red 与 Link Us。Behind My House：Juax（我的早期艺名）。Poison：Link Us 与 Liam Red。发行封面：对应艺术家与厂牌。开拓者雷达目录：厂牌团队成果。")}</div></div>')
     page('music','Liam Red | Music & Sound',body)
 
 def lanterns():

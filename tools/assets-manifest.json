@@ -490,6 +490,26 @@
       "source": "Music/屏幕截图 2026-11-29 173534.png",
       "bytes": 38550,
       "alpha": true
+    },
+    "Music/Juax-Behind My House.webp": {
+      "path": "assets/images/music-behind-my-house.webp",
+      "width": 500,
+      "height": 500,
+      "originalWidth": 500,
+      "originalHeight": 500,
+      "source": "Music/Juax-Behind My House.webp",
+      "bytes": 14058,
+      "alpha": false
+    },
+    "Music/Poison.webp": {
+      "path": "assets/images/music-poison.webp",
+      "width": 500,
+      "height": 500,
+      "originalWidth": 500,
+      "originalHeight": 500,
+      "source": "Music/Poison.webp",
+      "bytes": 19018,
+      "alpha": false
     }
   },
   "embedded": {

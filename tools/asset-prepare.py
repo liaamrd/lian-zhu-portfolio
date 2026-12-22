@@ -29,11 +29,22 @@ def export_image(raw,stem,source):
     return entry.copy()
 
 for folder in ['Castle','Fortress','Music']:
-    for i,p in enumerate(sorted((ROOT/folder).glob('*'))):
+    # Keep legacy source indices stable when adding ready-to-use Music covers.
+    files=sorted((ROOT/folder).glob('*'))
+    if folder=='Music':files=[p for p in files if p.suffix.lower()!='.webp']
+    for i,p in enumerate(files):
         if p.suffix.lower() not in ('.png','.jpg','.jpeg'):continue
         source=p.relative_to(ROOT).as_posix()
         stem=names.get(source,folder.lower()+f'-source-{i:02}')
         manifest['originals'][source]=export_image(p.read_bytes(),stem,source)
+
+for source,stem in {
+    'Music/Juax-Behind My House.webp':'music-behind-my-house',
+    'Music/Poison.webp':'music-poison',
+}.items():
+    raw=(ROOT/source).read_bytes()
+    (OUT/'images'/f'{stem}.webp').write_bytes(raw)
+    manifest['originals'][source]=export_image(raw,stem,source)
 
 class ParseAssets(HTMLParser):
     def __init__(self):super().__init__();self.assets={}
