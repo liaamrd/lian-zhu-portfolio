@@ -519,3 +519,9 @@
     margin-top: 5px;
   }
 }
+
+html:lang(zh) .echo-room :is(.hero h1,section h2,.closing-copy h2,.tagline,.statement,.echo-eyebrow,.micro,.stat,.project-index,h3) {
+  letter-spacing: normal;
+  line-height: 1.18;
+}
+html:lang(zh) .echo-room :is(p,figcaption) { line-height: 1.75; }

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>ECHO ROOM | Lian Zhu</title>
-  <meta name="description" content="ECHO ROOM is a sound-driven maze prototype built in Godot with Wwise.">
-  <meta property="og:title" content="ECHO ROOM | Lian Zhu">
+  <title data-en="ECHO ROOM | Lian Zhu" data-zh="回声密室 ECHO ROOM | 朱里安">回声密室 ECHO ROOM | 朱里安</title>
+  <meta name="description" content="用 Godot 和 Wwise 实现的声音驱动型迷宫游戏原型，展示声波探路、技能设计与自适应音乐。" data-content-en="ECHO ROOM is a sound-driven maze prototype built in Godot with Wwise." data-content-zh="用 Godot 和 Wwise 实现的声音驱动型迷宫游戏原型，展示声波探路、技能设计与自适应音乐。">
+  <meta property="og:title" content="回声密室 ECHO ROOM | 朱里安" data-content-en="ECHO ROOM | Lian Zhu" data-content-zh="回声密室 ECHO ROOM | 朱里安">
   <meta property="og:type" content="website">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,137 +19,137 @@
   <script defer src="echo-room.js"></script>
 </head>
 <body>
-  <a href="#main" class="skip"><span class="" data-en="Skip to content" data-zh="跳至正文" >Skip to content</span></a>
+  <a href="#main" class="skip"><span class="" data-en="Skip to content" data-zh="跳至正文" >跳至正文</span></a>
   <div class="wrap">
     <header class="site-header" id="top">
       <a class="brand" href="../../index.html">LIAN ZHU<span>.</span></a>
-      <nav class="navlinks" id="navigation" aria-label="Main navigation" data-label-en="Main navigation" data-label-zh="主导航"><a href="../../index.html#work" aria-current=page><span class="" data-en="Work" data-zh="作品" >Work</span></a><a href="../../index.html#about"><span class="" data-en="About" data-zh="关于" >About</span></a><a href="../../index.html#experience"><span class="" data-en="Experience" data-zh="经历" >Experience</span></a><a href="../../index.html#contact"><span class="" data-en="Contact" data-zh="联系" >Contact</span></a></nav>
-      <div class="preferences"><button type="button" data-language-toggle aria-label="Switch language / 切换语言">中文</button><button type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon" aria-hidden="true"></span></button></div>
-      <button class="menu-toggle" data-menu aria-expanded="false" aria-controls="navigation"><span class="" data-en="Menu" data-zh="菜单" >Menu</span></button>
+      <nav class="navlinks" id="navigation" aria-label="主导航" data-label-en="Main navigation" data-label-zh="主导航"><a href="../../index.html#work" aria-current=page><span class="" data-en="Work" data-zh="作品" >作品</span></a><a href="../../index.html#about"><span class="" data-en="About" data-zh="关于" >关于</span></a><a href="../../index.html#experience"><span class="" data-en="Experience" data-zh="经历" >经历</span></a><a href="../../index.html#contact"><span class="" data-en="Contact" data-zh="联系" >联系</span></a></nav>
+      <div class="preferences"><button type="button" data-language-toggle aria-label="切换为英文">EN</button><button type="button" data-theme-toggle aria-label="切换主题"><span class="theme-icon" aria-hidden="true"></span></button></div>
+      <button class="menu-toggle" data-menu aria-expanded="false" aria-controls="navigation"><span class="" data-en="Menu" data-zh="菜单" >菜单</span></button>
     </header>
   </div>
-  <main class="echo-room" id="main" lang="en">
-    <nav class="echo-section-nav" aria-label="Project navigation">
-      <a href="#ideation">Ideation</a>
-      <a href="#journey">Journey</a>
-      <a href="#audio">Audio</a>
-      <a href="#project">Gameplay</a>
-      <a href="#about">Reflection</a>
+  <main class="echo-room" id="main">
+    <nav class="echo-section-nav" aria-label="项目导航" data-label-en="Project navigation" data-label-zh="项目导航">
+      <a href="#ideation"><i18n-text data-en="Ideation" data-zh="创意构思">创意构思</i18n-text></a>
+      <a href="#journey"><i18n-text data-en="Journey" data-zh="视觉设计">视觉设计</i18n-text></a>
+      <a href="#audio"><i18n-text data-en="Audio" data-zh="音频系统">音频系统</i18n-text></a>
+      <a href="#project"><i18n-text data-en="Gameplay" data-zh="玩法机制">玩法机制</i18n-text></a>
+      <a href="#about"><i18n-text data-en="Reflection" data-zh="设计复盘">设计复盘</i18n-text></a>
     </nav>
-    <div class="project-index">02 / INTERACTIVE GAME PROJECT / 2026</div>
+    <div class="project-index"><i18n-text data-en="02 / INTERACTIVE GAME PROJECT / 2026" data-zh="02 / 交互游戏项目 / 2026">02 / 交互游戏项目 / 2026</i18n-text></div>
     <section class="hero">
       <div class="hero-copy">
         <div>
-          <div class="echo-eyebrow">A sound-driven maze experience</div>
-          <h1>ECHO<br>ROOM<span>.</span></h1>
-          <div class="tagline">See by sound.<br>Survive by silence.</div>
-          <p class="hero-desc">A 2D maze game inspired by Pac-Man, where sound reveals the environment, guides exploration and creates danger.</p>
+          <div class="echo-eyebrow"><i18n-text data-en="A sound-driven maze experience" data-zh="用声音探索迷宫">用声音探索迷宫</i18n-text></div>
+          <h1><i18n-text data-en="ECHO" data-zh="回声">回声</i18n-text><br><i18n-text data-en="ROOM" data-zh="密室">密室</i18n-text><span>.</span></h1>
+          <div class="tagline"><i18n-text data-en="See by sound." data-zh="循声探路，">循声探路，</i18n-text><br><i18n-text data-en="Survive by silence." data-zh="静默求生。">静默求生。</i18n-text></div>
+          <p class="hero-desc"><i18n-text data-en="A 2D maze game inspired by Pac-Man, where sound reveals the environment, guides exploration and creates danger." data-zh="这款 2D 迷宫游戏的灵感来自《吃豆人》。声音能照亮道路，指引玩家探索，也会引来危险。">这款 2D 迷宫游戏的灵感来自《吃豆人》。声音能照亮道路，指引玩家探索，也会引来危险。</i18n-text></p>
         </div>
         <div class="hero-meta">
-          <span>Godot 4.7</span><span>Wwise 2025</span><span>2D Prototype</span>
+          <span>Godot 4.7</span><span>Wwise 2025</span><span><i18n-text data-en="2D Prototype" data-zh="2D 游戏原型">2D 游戏原型</i18n-text></span>
         </div>
       </div>
       <div class="hero-visual">
         <div class="sonar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="echo-media"><img src="assets/echo-room-full-light-a.webp" width="1280" height="960" fetchpriority="high" decoding="async" alt="Fully lit maze showing the player, ghosts, collectibles, exit and HUD"></div>
-        <div class="hero-label">Gameplay / Full-light view</div>
+        <div class="echo-media"><img src="assets/echo-room-full-light-a.webp" width="1280" height="960" fetchpriority="high" decoding="async" alt="全亮迷宫中的玩家、幽灵、收集物、出口与状态栏" data-alt-en="Fully lit maze showing the player, ghosts, collectibles, exit and HUD" data-alt-zh="全亮迷宫中的玩家、幽灵、收集物、出口与状态栏"></div>
+        <div class="hero-label"><i18n-text data-en="Gameplay / Full-light view" data-zh="游戏画面 / 全亮模式">游戏画面 / 全亮模式</i18n-text></div>
       </div>
     </section>
 
     <div class="intro-strip">
-      <div class="micro">The central question</div>
-      <p>What if players had to listen instead of look? ECHO ROOM turns sound from background decoration into a way to understand and interact with the game world.</p>
-      <div class="stat">ROLE / GAME DESIGN · GODOT · AUDIO IMPLEMENTATION</div>
+      <div class="micro"><i18n-text data-en="The central question" data-zh="核心问题">核心问题</i18n-text></div>
+      <p><i18n-text data-en="What if players had to listen instead of look? ECHO ROOM turns sound from background decoration into a way to understand and interact with the game world." data-zh="如果玩家必须靠听觉辨认方向，会发生什么？在《回声密室》中，声音既传递环境信息，也是玩家与世界互动的手段。">如果玩家必须靠听觉辨认方向，会发生什么？在《回声密室》中，声音既传递环境信息，也是玩家与世界互动的手段。</i18n-text></p>
+      <div class="stat"><i18n-text data-en="ROLE / GAME DESIGN · GODOT · AUDIO IMPLEMENTATION" data-zh="个人职责 / 游戏设计 · Godot 开发 · 音频实现">个人职责 / 游戏设计 · Godot 开发 · 音频实现</i18n-text></div>
     </div>
 
     <section class="gameplay-video" aria-labelledby="gameplay-title">
       <div class="gameplay-inner" data-echo-reveal>
         <div class="gameplay-heading">
-          <h2 id="gameplay-title">Gameplay</h2>
+          <h2 id="gameplay-title"><i18n-text data-en="Gameplay" data-zh="实机演示">实机演示</i18n-text></h2>
           <time class="mono" datetime="PT2M18S">02:18</time>
         </div>
         <div class="gameplay-player video-player">
           <video playsinline preload="none" width="1440" height="1080"
-                 aria-label="ECHO ROOM gameplay" aria-describedby="gameplay-note"
+                 aria-label="《回声密室》实机演示" data-label-en="ECHO ROOM gameplay" data-label-zh="《回声密室》实机演示" aria-describedby="gameplay-note"
                  poster="assets/echo-room-gameplay-poster.webp" data-src="assets/echo-room-gameplay.mp4">
-            <a href="assets/echo-room-gameplay.mp4">Open gameplay video</a>
+            <a href="assets/echo-room-gameplay.mp4"><i18n-text data-en="Open gameplay video" data-zh="打开实机演示视频">打开实机演示视频</i18n-text></a>
           </video>
-          <button class="video-play" type="button" aria-label="Play ECHO ROOM gameplay" hidden></button>
+          <button class="video-play" type="button" aria-label="播放《回声密室》实机演示" data-label-en="Play ECHO ROOM gameplay" data-label-zh="播放《回声密室》实机演示" hidden></button>
         </div>
-        <noscript><a href="assets/echo-room-gameplay.mp4">Open gameplay video</a></noscript>
+        <noscript><a href="assets/echo-room-gameplay.mp4"><i18n-text data-en="Open gameplay video" data-zh="打开实机演示视频">打开实机演示视频</i18n-text></a></noscript>
         <p class="gameplay-error video-error" role="alert" hidden>
-          The video couldn’t play. <a href="assets/echo-room-gameplay.mp4">Open the MP4 directly</a> or press play to retry.
+          <i18n-text data-en="The video couldn’t play." data-zh="视频播放失败。">视频播放失败。</i18n-text> <a href="assets/echo-room-gameplay.mp4"><i18n-text data-en="Open the MP4 directly" data-zh="直接打开 MP4 视频">直接打开 MP4 视频</i18n-text></a> <i18n-text data-en="or press play to retry." data-zh="或点击播放重试。">或点击播放重试。</i18n-text>
         </p>
-        <p id="gameplay-note"><strong>Headphones recommended.</strong> Listen for changes in the music as enemies approach.</p>
+        <p id="gameplay-note"><strong><i18n-text data-en="Headphones recommended." data-zh="建议佩戴耳机。">建议佩戴耳机。</i18n-text></strong> <i18n-text data-en="Listen for changes in the music as enemies approach." data-zh="留意敌人靠近时音乐的变化。">留意敌人靠近时音乐的变化。</i18n-text></p>
       </div>
     </section>
 
     <section id="ideation">
       <div class="section-head" data-echo-reveal>
-        <div class="section-no">01 / IDEATION</div>
+        <div class="section-no"><i18n-text data-en="01 / IDEATION" data-zh="01 / 创意构思">01 / 创意构思</i18n-text></div>
         <div>
-          <h2>Listen to<br>understand the world.</h2>
-          <p class="section-lead">Most games communicate through continuous visual information. I wanted to reverse that relationship and make listening the player's primary way to navigate a familiar maze.</p>
+          <h2><i18n-text data-en="Listen to" data-zh="用耳朵">用耳朵</i18n-text><br><i18n-text data-en="understand the world." data-zh="读懂世界。">读懂世界。</i18n-text></h2>
+          <p class="section-lead"><i18n-text data-en="Most games communicate through continuous visual information. I wanted to reverse that relationship and make listening the player&#x27;s primary way to navigate a familiar maze." data-zh="多数游戏持续提供视觉线索。我想颠倒这种关系，让玩家走进熟悉的迷宫，主要靠听觉辨认方向。">多数游戏持续提供视觉线索。我想颠倒这种关系，让玩家走进熟悉的迷宫，主要靠听觉辨认方向。</i18n-text></p>
         </div>
       </div>
       <div class="ideation-grid">
         <article class="idea-card" data-echo-reveal>
-          <div class="number">01 — THE REFERENCE</div>
-          <h3>A familiar maze</h3>
-          <p>Inspired by Pac-Man, the prototype keeps the maze, collectibles, enemies and exit, while changing how players perceive the environment.</p>
+          <div class="number"><i18n-text data-en="01 — THE REFERENCE" data-zh="01 — 灵感来源">01 — 灵感来源</i18n-text></div>
+          <h3><i18n-text data-en="A familiar maze" data-zh="熟悉的迷宫">熟悉的迷宫</i18n-text></h3>
+          <p><i18n-text data-en="Inspired by Pac-Man, the prototype keeps the maze, collectibles, enemies and exit, while changing how players perceive the environment." data-zh="我保留了《吃豆人》式的迷宫、收集物、敌人和出口，改变了玩家感知环境的方式。">我保留了《吃豆人》式的迷宫、收集物、敌人和出口，改变了玩家感知环境的方式。</i18n-text></p>
         </article>
         <article class="idea-card" data-echo-reveal>
-          <div class="number">02 — THE TWIST</div>
-          <h3>Darkness as a mechanic</h3>
-          <p>The maze is mostly hidden. Players emit sound pulses to reveal nearby paths, objects and threats for a short time.</p>
+          <div class="number"><i18n-text data-en="02 — THE TWIST" data-zh="02 — 机制变化">02 — 机制变化</i18n-text></div>
+          <h3><i18n-text data-en="Darkness as a mechanic" data-zh="让黑暗成为规则">让黑暗成为规则</i18n-text></h3>
+          <p><i18n-text data-en="The maze is mostly hidden. Players emit sound pulses to reveal nearby paths, objects and threats for a short time." data-zh="迷宫的大部分区域藏在黑暗中。玩家发出声波后，附近的道路、物品和威胁会短暂显现。">迷宫的大部分区域藏在黑暗中。玩家发出声波后，附近的道路、物品和威胁会短暂显现。</i18n-text></p>
         </article>
         <article class="idea-card" data-echo-reveal>
-          <div class="number">03 — THE CONFLICT</div>
-          <h3>Sound is a risk</h3>
-          <p>A sound pulse helps the player explore, but making noise can also expose their position and increase the pressure from enemies.</p>
+          <div class="number"><i18n-text data-en="03 — THE CONFLICT" data-zh="03 — 核心矛盾">03 — 核心矛盾</i18n-text></div>
+          <h3><i18n-text data-en="Sound is a risk" data-zh="出声的代价">出声的代价</i18n-text></h3>
+          <p><i18n-text data-en="A sound pulse helps the player explore, but making noise can also expose their position and increase the pressure from enemies." data-zh="声波能帮助玩家探路，也可能暴露自己的位置，引来敌人追击。">声波能帮助玩家探路，也可能暴露自己的位置，引来敌人追击。</i18n-text></p>
         </article>
         <article class="idea-card" data-echo-reveal>
-          <div class="number">04 — THE GOAL</div>
-          <h3>Explore, collect, escape</h3>
-          <p>Players must read the environment, collect the required items, manage abilities and find the exit while avoiding ghosts.</p>
+          <div class="number"><i18n-text data-en="04 — THE GOAL" data-zh="04 — 游戏目标">04 — 游戏目标</i18n-text></div>
+          <h3><i18n-text data-en="Explore, collect, escape" data-zh="探索、收集、逃脱">探索、收集、逃脱</i18n-text></h3>
+          <p><i18n-text data-en="Players must read the environment, collect the required items, manage abilities and find the exit while avoiding ghosts." data-zh="玩家要判断路况，收集指定物品，把握技能释放时机，避开幽灵并找到出口。">玩家要判断路况，收集指定物品，把握技能释放时机，避开幽灵并找到出口。</i18n-text></p>
         </article>
       </div>
       <div class="statement">
-        <strong>The more you reveal,<br>the more you risk being discovered.</strong>
-        <span>CORE DESIGN PRINCIPLE ↗</span>
+        <strong><i18n-text data-en="The more you reveal," data-zh="看清的区域越多，">看清的区域越多，</i18n-text><br><i18n-text data-en="the more you risk being discovered." data-zh="暴露的风险就越大。">暴露的风险就越大。</i18n-text></strong>
+        <span><i18n-text data-en="CORE DESIGN PRINCIPLE ↗" data-zh="核心设计原则 ↗">核心设计原则 ↗</i18n-text></span>
       </div>
     </section>
 
     <section id="journey">
       <div class="section-head" data-echo-reveal>
-        <div class="section-no">02 / VISUAL JOURNEY</div>
+        <div class="section-no"><i18n-text data-en="02 / VISUAL JOURNEY" data-zh="02 / 视觉设计">02 / 视觉设计</i18n-text></div>
         <div>
-          <h2>From a classic maze<br>to a hidden world.</h2>
-          <p class="section-lead">The visual language uses a limited field of view, cool blue exploration cues and red enemy signals. The interface remains visible while the maze itself is revealed in fragments.</p>
+          <h2><i18n-text data-en="From a classic maze" data-zh="从经典迷宫">从经典迷宫</i18n-text><br><i18n-text data-en="to a hidden world." data-zh="到隐匿的世界。">到隐匿的世界。</i18n-text></h2>
+          <p class="section-lead"><i18n-text data-en="The visual language uses a limited field of view, cool blue exploration cues and red enemy signals. The interface remains visible while the maze itself is revealed in fragments." data-zh="我限制了玩家的视野，用冷蓝色标记探索范围，用红色提示敌人的位置。界面始终可见，迷宫则随探索逐步显现。">我限制了玩家的视野，用冷蓝色标记探索范围，用红色提示敌人的位置。界面始终可见，迷宫则随探索逐步显现。</i18n-text></p>
         </div>
       </div>
       <div class="gallery">
         <figure data-echo-reveal class="wide">
-          <div class="echo-media"><img src="assets/gameplay-level-01.webp" width="1582" height="1194" fetchpriority="low" alt="ECHO ROOM level one gameplay with the player, notes and ghost"></div>
-          <figcaption><b>FIG. 01 / First encounter</b><span>Learning to move, listen and read the maze.</span></figcaption>
+          <div class="echo-media"><img src="assets/gameplay-level-01.webp" width="1582" height="1194" fetchpriority="low" alt="第一关中的玩家、音符和幽灵" data-alt-en="ECHO ROOM level one gameplay with the player, notes and ghost" data-alt-zh="第一关中的玩家、音符和幽灵"></div>
+          <figcaption><b><i18n-text data-en="FIG. 01 / First encounter" data-zh="图 01 / 初入迷宫">图 01 / 初入迷宫</i18n-text></b><span><i18n-text data-en="Learning to move, listen and read the maze." data-zh="学习移动、倾听和辨认路径。">学习移动、倾听和辨认路径。</i18n-text></span></figcaption>
         </figure>
         <figure data-echo-reveal class="tall">
-          <div class="echo-media"><img src="assets/caught-screen.webp" width="1522" height="1134" fetchpriority="low" alt="ECHO ROOM caught screen"></div>
-          <figcaption><b>FIG. 02 / Failure state</b><span>A clear visual consequence when the player is caught.</span></figcaption>
+          <div class="echo-media"><img src="assets/caught-screen.webp" width="1522" height="1134" fetchpriority="low" alt="玩家被幽灵抓住时的画面" data-alt-en="ECHO ROOM caught screen" data-alt-zh="玩家被幽灵抓住时的画面"></div>
+          <figcaption><b><i18n-text data-en="FIG. 02 / Failure state" data-zh="图 02 / 失败反馈">图 02 / 失败反馈</i18n-text></b><span><i18n-text data-en="A clear visual consequence when the player is caught." data-zh="玩家被抓住时，画面直接呈现失败结果。">玩家被抓住时，画面直接呈现失败结果。</i18n-text></span></figcaption>
         </figure>
       </div>
       <div class="process-grid">
         <article class="process-card early-prototype" data-echo-reveal>
-          <div class="echo-media"><img src="assets/echo-room-early-prototype.webp" width="640" height="480" fetchpriority="low" alt="Early maze prototype with blue grid walls and a single glowing player marker"></div>
-          <div class="cap"><small>DEVELOPMENT / 01</small><h3>Early prototype</h3><p>A simpler version of the maze with basic movement and a sound pulse.</p></div>
+          <div class="echo-media"><img src="assets/echo-room-early-prototype.webp" width="640" height="480" fetchpriority="low" alt="早期迷宫原型中的蓝色网格墙和发光的玩家标记" data-alt-en="Early maze prototype with blue grid walls and a single glowing player marker" data-alt-zh="早期迷宫原型中的蓝色网格墙和发光的玩家标记"></div>
+          <div class="cap"><small><i18n-text data-en="DEVELOPMENT / 01" data-zh="开发 / 01">开发 / 01</i18n-text></small><h3><i18n-text data-en="Early prototype" data-zh="早期原型">早期原型</i18n-text></h3><p><i18n-text data-en="A simpler version of the maze with basic movement and a sound pulse." data-zh="用简化的迷宫测试基础移动和声波探测。">用简化的迷宫测试基础移动和声波探测。</i18n-text></p></div>
         </article>
         <article class="process-card" data-echo-reveal>
-          <div class="echo-media"><img src="assets/gameplay-level-03.webp" width="1567" height="1179" fetchpriority="low" alt="Level three gameplay"></div>
-          <div class="cap"><small>GAMEPLAY / 01</small><h3>Sonar exploration</h3><p>Light and visibility are tied to the player's actions.</p></div>
+          <div class="echo-media"><img src="assets/gameplay-level-03.webp" width="1567" height="1179" fetchpriority="low" alt="第三关实机画面" data-alt-en="Level three gameplay" data-alt-zh="第三关实机画面"></div>
+          <div class="cap"><small><i18n-text data-en="GAMEPLAY / 01" data-zh="玩法 / 01">玩法 / 01</i18n-text></small><h3><i18n-text data-en="Sonar exploration" data-zh="声呐探路">声呐探路</i18n-text></h3><p><i18n-text data-en="Light and visibility are tied to the player&#x27;s actions." data-zh="玩家的行动决定照明范围和可见区域。">玩家的行动决定照明范围和可见区域。</i18n-text></p></div>
         </article>
         <article class="process-card" data-echo-reveal>
-          <div class="echo-media"><img src="assets/godot-audio-code.webp" width="1717" height="1407" fetchpriority="low" alt="GDScript code for Wwise audio test"></div>
-          <div class="cap"><small>IMPLEMENTATION / 03</small><h3>Runtime verification</h3><p>Testing initialization, bank loading and event playback through GDScript.</p></div>
+          <div class="echo-media"><img src="assets/godot-audio-code.webp" width="1717" height="1407" fetchpriority="low" alt="用于测试 Wwise 音频的 GDScript 代码" data-alt-en="GDScript code for Wwise audio test" data-alt-zh="用于测试 Wwise 音频的 GDScript 代码"></div>
+          <div class="cap"><small><i18n-text data-en="IMPLEMENTATION / 03" data-zh="实现 / 03">实现 / 03</i18n-text></small><h3><i18n-text data-en="Runtime verification" data-zh="运行时验证">运行时验证</i18n-text></h3><p><i18n-text data-en="Testing initialization, bank loading and event playback through GDScript." data-zh="通过 GDScript 测试初始化、音频库加载和事件播放。">通过 GDScript 测试初始化、音频库加载和事件播放。</i18n-text></p></div>
         </article>
       </div>
     </section>
@@ -157,110 +157,110 @@
     <section class="dark-section" id="audio">
       <div class="audio-inner">
         <div class="section-head" data-echo-reveal>
-          <div class="section-no">03 / AUDIO SYSTEM</div>
+          <div class="section-no"><i18n-text data-en="03 / AUDIO SYSTEM" data-zh="03 / 音频系统">03 / 音频系统</i18n-text></div>
           <div>
-            <h2>Audio is not<br>just atmosphere.</h2>
-            <p class="section-lead">I used FL Studio to prepare the musical material, then explored Wwise's music hierarchy and RTPC system to connect audio behavior with gameplay state.</p>
+            <h2><i18n-text data-en="Audio is not" data-zh="声音也能">声音也能</i18n-text><br><i18n-text data-en="just atmosphere." data-zh="传递信息。">传递信息。</i18n-text></h2>
+            <p class="section-lead"><i18n-text data-en="I used FL Studio to prepare the musical material, then explored Wwise&#x27;s music hierarchy and RTPC system to connect audio behavior with gameplay state." data-zh="我先在 FL Studio 中制作音乐素材，再利用 Wwise 的音乐层级和实时参数控制（RTPC），让音乐随游戏状态变化。">我先在 FL Studio 中制作音乐素材，再利用 Wwise 的音乐层级和实时参数控制（RTPC），让音乐随游戏状态变化。</i18n-text></p>
           </div>
         </div>
         <div class="audio-layout">
           <figure data-echo-reveal>
-            <div class="echo-media"><img src="assets/fl-studio-mix.webp" width="2048" height="1113" fetchpriority="low" alt="FL Studio production and mix session"></div>
-            <figcaption><b>FIG. 03 / Music production</b><span>Preparing and balancing the musical material in FL Studio.</span></figcaption>
+            <div class="echo-media"><img src="assets/fl-studio-mix.webp" width="2048" height="1113" fetchpriority="low" alt="FL Studio 制作与混音工程" data-alt-en="FL Studio production and mix session" data-alt-zh="FL Studio 制作与混音工程"></div>
+            <figcaption><b><i18n-text data-en="FIG. 03 / Music production" data-zh="图 03 / 音乐制作">图 03 / 音乐制作</i18n-text></b><span><i18n-text data-en="Preparing and balancing the musical material in FL Studio." data-zh="在 FL Studio 中准备音乐素材并平衡各声部音量。">在 FL Studio 中准备音乐素材并平衡各声部音量。</i18n-text></span></figcaption>
           </figure>
           <figure data-echo-reveal>
-            <div class="echo-media"><img src="assets/wwise-music-segment.webp" width="2047" height="1112" fetchpriority="low" alt="Wwise music segment with instrumental and kick tracks"></div>
-            <figcaption><b>FIG. 04 / Music segment</b><span>Instrumental and Kick arranged as synchronized layers.</span></figcaption>
+            <div class="echo-media"><img src="assets/wwise-music-segment.webp" width="2047" height="1112" fetchpriority="low" alt="Wwise 音乐片段中的伴奏轨和底鼓轨" data-alt-en="Wwise music segment with instrumental and kick tracks" data-alt-zh="Wwise 音乐片段中的伴奏轨和底鼓轨"></div>
+            <figcaption><b><i18n-text data-en="FIG. 04 / Music segment" data-zh="图 04 / 音乐片段">图 04 / 音乐片段</i18n-text></b><span><i18n-text data-en="Instrumental and Kick arranged as synchronized layers." data-zh="将伴奏与底鼓分层，同步播放。">将伴奏与底鼓分层，同步播放。</i18n-text></span></figcaption>
           </figure>
           <figure data-echo-reveal>
-            <div class="echo-media"><img src="assets/wwise-rtpc.webp" width="2047" height="1112" fetchpriority="low" alt="Wwise RTPC curve mapping Monster Danger to voice volume"></div>
-            <figcaption><b>FIG. 05 / Adaptive music RTPC</b><span>Monster_Danger controls the Kick layer's voice volume.</span></figcaption>
+            <div class="echo-media"><img src="assets/wwise-rtpc.webp" width="2047" height="1112" fetchpriority="low" alt="Wwise 中将危险程度映射到音量的 RTPC 曲线" data-alt-en="Wwise RTPC curve mapping Monster Danger to voice volume" data-alt-zh="Wwise 中将危险程度映射到音量的 RTPC 曲线"></div>
+            <figcaption><b><i18n-text data-en="FIG. 05 / Adaptive music RTPC" data-zh="图 05 / 自适应音乐参数">图 05 / 自适应音乐参数</i18n-text></b><span><i18n-text data-en="Monster_Danger controls the Kick layer&#x27;s voice volume." data-zh="用 Monster_Danger 控制底鼓层的音量。">用 Monster_Danger 控制底鼓层的音量。</i18n-text></span></figcaption>
           </figure>
           <figure data-echo-reveal>
-            <div class="echo-media"><img src="assets/godot-wwise-browser.webp" width="862" height="783" fetchpriority="low" alt="Wwise Browser in Godot showing events, soundbanks and game parameters"></div>
-            <figcaption><b>FIG. 06 / Godot integration</b><span>Wwise project data exposed inside the Godot editor.</span></figcaption>
+            <div class="echo-media"><img src="assets/godot-wwise-browser.webp" width="862" height="783" fetchpriority="low" alt="Godot 中的 Wwise 浏览器显示事件、音频库和游戏参数" data-alt-en="Wwise Browser in Godot showing events, soundbanks and game parameters" data-alt-zh="Godot 中的 Wwise 浏览器显示事件、音频库和游戏参数"></div>
+            <figcaption><b><i18n-text data-en="FIG. 06 / Godot integration" data-zh="图 06 / 接入 Godot">图 06 / 接入 Godot</i18n-text></b><span><i18n-text data-en="Wwise project data exposed inside the Godot editor." data-zh="在 Godot 编辑器中查看 Wwise 工程数据。">在 Godot 编辑器中查看 Wwise 工程数据。</i18n-text></span></figcaption>
           </figure>
           <figure class="editor-figure" data-echo-reveal>
-            <div class="echo-media"><img src="assets/echo-room-godot-editor.webp" width="3838" height="2085" fetchpriority="low" alt="Godot editor showing the project tree, generated SoundBanks and isolated Wwise audio test"></div>
-            <figcaption><b>FIG. 06A / Audio test scene</b><span>The Godot workspace and Wwise workflow for testing event playback before gameplay integration.</span></figcaption>
+            <div class="echo-media"><img src="assets/echo-room-godot-editor.webp" width="3838" height="2085" fetchpriority="low" alt="Godot 中的项目树、生成的音频库和独立的 Wwise 测试场景" data-alt-en="Godot editor showing the project tree, generated SoundBanks and isolated Wwise audio test" data-alt-zh="Godot 中的项目树、生成的音频库和独立的 Wwise 测试场景"></div>
+            <figcaption><b><i18n-text data-en="FIG. 06A / Audio test scene" data-zh="图 06A / 音频测试场景">图 06A / 音频测试场景</i18n-text></b><span><i18n-text data-en="The Godot workspace and Wwise workflow for testing event playback before gameplay integration." data-zh="接入玩法前，先在 Godot 的独立场景中测试 Wwise 事件播放。">接入玩法前，先在 Godot 的独立场景中测试 Wwise 事件播放。</i18n-text></span></figcaption>
           </figure>
         </div>
         <div class="audio-note">
-          <div class="micro">HOW IT WORKS</div>
-          <p>Godot calculates the nearest ghost's distance and sends a normalized danger value to Wwise through the <strong>Monster_Danger</strong> game parameter. An RTPC curve then adjusts the Kick layer's volume, making the music respond to the player's proximity to danger. This separates gameplay detection from detailed audio control.</p>
+          <div class="micro"><i18n-text data-en="HOW IT WORKS" data-zh="实现原理">实现原理</i18n-text></div>
+          <p><i18n-text data-en="Godot calculates the nearest ghost&#x27;s distance and sends a normalized danger value to Wwise through the" data-zh="Godot 计算玩家与最近幽灵的距离，将其换算为归一化的危险值，再通过游戏参数">Godot 计算玩家与最近幽灵的距离，将其换算为归一化的危险值，再通过游戏参数</i18n-text> <strong>Monster_Danger</strong> <i18n-text data-en="game parameter. An RTPC curve then adjusts the Kick layer&#x27;s volume, making the music respond to the player&#x27;s proximity to danger. This separates gameplay detection from detailed audio control." data-zh="传给 Wwise。RTPC 曲线据此调节底鼓层的音量，让音乐随敌人的远近变化。这样，游戏逻辑负责判断危险程度，音频系统负责控制声音细节。">传给 Wwise。RTPC 曲线据此调节底鼓层的音量，让音乐随敌人的远近变化。这样，游戏逻辑负责判断危险程度，音频系统负责控制声音细节。</i18n-text></p>
         </div>
       </div>
     </section>
 
     <section id="project">
       <div class="section-head" data-echo-reveal>
-        <div class="section-no">04 / GAMEPLAY SYSTEMS</div>
+        <div class="section-no"><i18n-text data-en="04 / GAMEPLAY SYSTEMS" data-zh="04 / 玩法机制">04 / 玩法机制</i18n-text></div>
         <div>
-          <h2>One note.<br>Two meanings.</h2>
-          <p class="section-lead">Musical notes are both collectible identities and gameplay abilities. The controls connect pitch, sound and player action in one system.</p>
+          <h2><i18n-text data-en="One note." data-zh="一个音符，">一个音符，</i18n-text><br><i18n-text data-en="Two meanings." data-zh="两种用途。">两种用途。</i18n-text></h2>
+          <p class="section-lead"><i18n-text data-en="Musical notes are both collectible identities and gameplay abilities. The controls connect pitch, sound and player action in one system." data-zh="音符既是收集物，也对应不同的技能。玩家按下对应按键，就能把音高、声音与行动联系起来。">音符既是收集物，也对应不同的技能。玩家按下对应按键，就能把音高、声音与行动联系起来。</i18n-text></p>
         </div>
       </div>
       <div class="mechanics">
-        <article class="mechanic" data-echo-reveal><div class="key">E / ECHO</div><h3>Reveal</h3><p>Emit a sound pulse to reveal nearby areas and help navigate the maze.</p></article>
-        <article class="mechanic" data-echo-reveal><div class="key">C / CLEANSE</div><h3>Defend</h3><p>Use a defensive ability to affect nearby ghosts and create room to move.</p></article>
-        <article class="mechanic" data-echo-reveal><div class="key">G / BREAK</div><h3>Interact</h3><p>Break through designated obstacles and open another route through the maze.</p></article>
+        <article class="mechanic" data-echo-reveal><div class="key"><i18n-text data-en="E / ECHO" data-zh="E / 回声">E / 回声</i18n-text></div><h3><i18n-text data-en="Reveal" data-zh="探测">探测</i18n-text></h3><p><i18n-text data-en="Emit a sound pulse to reveal nearby areas and help navigate the maze." data-zh="发出声波，短暂照亮周围区域，辨认前进方向。">发出声波，短暂照亮周围区域，辨认前进方向。</i18n-text></p></article>
+        <article class="mechanic" data-echo-reveal><div class="key"><i18n-text data-en="C / CLEANSE" data-zh="C / 净化">C / 净化</i18n-text></div><h3><i18n-text data-en="Defend" data-zh="防御">防御</i18n-text></h3><p><i18n-text data-en="Use a defensive ability to affect nearby ghosts and create room to move." data-zh="使用防御技能干扰附近的幽灵，为移动腾出空间。">使用防御技能干扰附近的幽灵，为移动腾出空间。</i18n-text></p></article>
+        <article class="mechanic" data-echo-reveal><div class="key"><i18n-text data-en="G / BREAK" data-zh="G / 破障">G / 破障</i18n-text></div><h3><i18n-text data-en="Interact" data-zh="交互">交互</i18n-text></h3><p><i18n-text data-en="Break through designated obstacles and open another route through the maze." data-zh="击破指定障碍，在迷宫中开辟新路线。">击破指定障碍，在迷宫中开辟新路线。</i18n-text></p></article>
       </div>
       <div class="gallery">
         <figure data-echo-reveal class="wide">
-          <div class="echo-media"><img src="assets/gameplay-level-03.webp" width="1567" height="1179" fetchpriority="low" alt="Dark maze with sonar reveal and red ghost danger zones"></div>
-          <figcaption><b>FIG. 07 / Threat and visibility</b><span>Blue indicates exploration; red signals danger.</span></figcaption>
+          <div class="echo-media"><img src="assets/gameplay-level-03.webp" width="1567" height="1179" fetchpriority="low" alt="黑暗迷宫中的声呐探测范围和红色幽灵危险区" data-alt-en="Dark maze with sonar reveal and red ghost danger zones" data-alt-zh="黑暗迷宫中的声呐探测范围和红色幽灵危险区"></div>
+          <figcaption><b><i18n-text data-en="FIG. 07 / Threat and visibility" data-zh="图 07 / 威胁与视野">图 07 / 威胁与视野</i18n-text></b><span><i18n-text data-en="Blue indicates exploration; red signals danger." data-zh="蓝色表示探索范围，红色提示危险。">蓝色表示探索范围，红色提示危险。</i18n-text></span></figcaption>
         </figure>
         <figure data-echo-reveal class="tall">
-          <div class="echo-media"><img src="assets/gameplay-level-01.webp" width="1582" height="1194" fetchpriority="low" alt="Player navigating the maze"></div>
-          <figcaption><b>FIG. 08 / Player controls</b><span>Movement, sound pulse and abilities are shown in the HUD.</span></figcaption>
+          <div class="echo-media"><img src="assets/gameplay-level-01.webp" width="1582" height="1194" fetchpriority="low" alt="玩家在迷宫中移动" data-alt-en="Player navigating the maze" data-alt-zh="玩家在迷宫中移动"></div>
+          <figcaption><b><i18n-text data-en="FIG. 08 / Player controls" data-zh="图 08 / 操作提示">图 08 / 操作提示</i18n-text></b><span><i18n-text data-en="Movement, sound pulse and abilities are shown in the HUD." data-zh="界面显示移动、声波探测和技能按键。">界面显示移动、声波探测和技能按键。</i18n-text></span></figcaption>
         </figure>
       </div>
       <div class="gameplay-examples">
         <figure data-echo-reveal>
-          <div class="echo-media"><img src="assets/echo-room-full-light-a.webp" width="1280" height="960" fetchpriority="low" alt="Fully lit maze with the player, ghosts, collectibles, exit and HUD"></div>
-          <figcaption><b>FIG. 09 / Full maze</b><span>The full-light view shows enemy positions, collectibles and the HUD.</span></figcaption>
+          <div class="echo-media"><img src="assets/echo-room-full-light-a.webp" width="1280" height="960" fetchpriority="low" alt="全亮模式下的玩家、幽灵、收集物、出口和状态栏" data-alt-en="Fully lit maze with the player, ghosts, collectibles, exit and HUD" data-alt-zh="全亮模式下的玩家、幽灵、收集物、出口和状态栏"></div>
+          <figcaption><b><i18n-text data-en="FIG. 09 / Full maze" data-zh="图 09 / 迷宫全貌">图 09 / 迷宫全貌</i18n-text></b><span><i18n-text data-en="The full-light view shows enemy positions, collectibles and the HUD." data-zh="全亮模式下可查看敌人的位置、收集物和游戏界面。">全亮模式下可查看敌人的位置、收集物和游戏界面。</i18n-text></span></figcaption>
         </figure>
         <figure data-echo-reveal>
-          <div class="echo-media"><img src="assets/echo-room-full-light-b.webp" width="1280" height="960" fetchpriority="low" alt="Maze with a barricaded exit and a HUD showing three red beans still needed"></div>
-          <figcaption><b>FIG. 10 / Blocked exit</b><span>Collect three red beans and break the wall to reach the exit.</span></figcaption>
+          <div class="echo-media"><img src="assets/echo-room-full-light-b.webp" width="1280" height="960" fetchpriority="low" alt="出口被封锁，界面提示还需收集三颗红豆" data-alt-en="Maze with a barricaded exit and a HUD showing three red beans still needed" data-alt-zh="出口被封锁，界面提示还需收集三颗红豆"></div>
+          <figcaption><b><i18n-text data-en="FIG. 10 / Blocked exit" data-zh="图 10 / 出口封锁">图 10 / 出口封锁</i18n-text></b><span><i18n-text data-en="Collect three red beans and break the wall to reach the exit." data-zh="收集三颗红豆并击破墙壁，才能抵达出口。">收集三颗红豆并击破墙壁，才能抵达出口。</i18n-text></span></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="closing">
       <div class="closing-copy">
-        <div class="micro">A MOMENT OF CONSEQUENCE / GAME OVER</div>
+        <div class="micro"><i18n-text data-en="A MOMENT OF CONSEQUENCE / GAME OVER" data-zh="决策的后果 / 游戏结束">决策的后果 / 游戏结束</i18n-text></div>
         <div>
-          <h2>Listen.<br>React.<br>Survive.</h2>
-          <p>The caught screen is a reminder that sound is not a guaranteed advantage. Every decision to reveal the maze comes with a risk.</p>
+          <h2><i18n-text data-en="Listen." data-zh="倾听。">倾听。</i18n-text><br><i18n-text data-en="React." data-zh="应变。">应变。</i18n-text><br><i18n-text data-en="Survive." data-zh="求生。">求生。</i18n-text></h2>
+          <p><i18n-text data-en="The caught screen is a reminder that sound is not a guaranteed advantage. Every decision to reveal the maze comes with a risk." data-zh="被抓住的画面提醒玩家，发出声音未必有利。每一次探路，都要承担暴露的风险。">被抓住的画面提醒玩家，发出声音未必有利。每一次探路，都要承担暴露的风险。</i18n-text></p>
         </div>
-        <div class="echo-eyebrow">ECHO ROOM / PROTOTYPE</div>
+        <div class="echo-eyebrow"><i18n-text data-en="ECHO ROOM / PROTOTYPE" data-zh="回声密室 / 游戏原型">回声密室 / 游戏原型</i18n-text></div>
       </div>
-      <div class="echo-media"><img src="assets/caught-screen.webp" width="1522" height="1134" fetchpriority="low" alt="You were caught game over screen"></div>
+      <div class="echo-media"><img src="assets/caught-screen.webp" width="1522" height="1134" fetchpriority="low" alt="玩家被抓住后的游戏结束画面" data-alt-en="You were caught game over screen" data-alt-zh="玩家被抓住后的游戏结束画面"></div>
     </section>
 
     <section id="about">
       <div class="section-head" data-echo-reveal>
-        <div class="section-no">05 / REFLECTION</div>
+        <div class="section-no"><i18n-text data-en="05 / REFLECTION" data-zh="05 / 设计复盘">05 / 设计复盘</i18n-text></div>
         <div>
-          <h2>Rethinking the role<br>of game audio.</h2>
-          <p class="section-lead">ECHO ROOM helped me understand that audio can communicate information, guide decisions and shape the rules of a game — not only decorate its atmosphere.</p>
+          <h2><i18n-text data-en="Rethinking the role" data-zh="重新思考">重新思考</i18n-text><br><i18n-text data-en="of game audio." data-zh="游戏音频的作用。">游戏音频的作用。</i18n-text></h2>
+          <p class="section-lead"><i18n-text data-en="ECHO ROOM helped me understand that audio can communicate information, guide decisions and shape the rules of a game — not only decorate its atmosphere." data-zh="制作《回声密室》让我意识到，声音除了营造氛围，还能传递信息、引导决策，甚至构成游戏规则。">制作《回声密室》让我意识到，声音除了营造氛围，还能传递信息、引导决策，甚至构成游戏规则。</i18n-text></p>
         </div>
       </div>
       <div class="about-grid">
-        <div class="micro">WHAT I LEARNED</div>
-        <p>Connecting Godot with Wwise taught me to think across gameplay logic, Events, SoundBanks and RTPCs. I learned that importing audio is only the beginning: the runtime behavior must also be structured, connected and tested.</p>
-        <p>My next step is to polish the 2D prototype and strengthen its audio feedback. Later, I want to explore a 3D version with spatial audio, where sound positioning can become an even richer part of navigation and immersion.</p>
+        <div class="micro"><i18n-text data-en="WHAT I LEARNED" data-zh="项目收获">项目收获</i18n-text></div>
+        <p><i18n-text data-en="Connecting Godot with Wwise taught me to think across gameplay logic, Events, SoundBanks and RTPCs. I learned that importing audio is only the beginning: the runtime behavior must also be structured, connected and tested." data-zh="在 Godot 中接入 Wwise 时，我需要同时考虑玩法逻辑、音频事件、音频库和实时参数控制。导入素材只是第一步，还要设计声音在运行时的行为，接入游戏逻辑并逐项测试。">在 Godot 中接入 Wwise 时，我需要同时考虑玩法逻辑、音频事件、音频库和实时参数控制。导入素材只是第一步，还要设计声音在运行时的行为，接入游戏逻辑并逐项测试。</i18n-text></p>
+        <p><i18n-text data-en="My next step is to polish the 2D prototype and strengthen its audio feedback. Later, I want to explore a 3D version with spatial audio, where sound positioning can become an even richer part of navigation and immersion." data-zh="下一步，我会继续打磨 2D 原型，强化声音反馈。之后我想在 3D 版本中尝试空间音频，让玩家通过声源方位辨认路线，增强探索时的沉浸感。">下一步，我会继续打磨 2D 原型，强化声音反馈。之后我想在 3D 版本中尝试空间音频，让玩家通过声源方位辨认路线，增强探索时的沉浸感。</i18n-text></p>
       </div>
     </section>
-    <div class="echo-credit"><span>ECHO ROOM / INTERACTIVE GAME PROJECT</span><span>DESIGN · GODOT · WWISE</span></div>
+    <div class="echo-credit"><span><i18n-text data-en="ECHO ROOM / INTERACTIVE GAME PROJECT" data-zh="回声密室 / 交互游戏项目">回声密室 / 交互游戏项目</i18n-text></span><span><i18n-text data-en="DESIGN · GODOT · WWISE" data-zh="游戏设计 · Godot · Wwise">游戏设计 · Godot · Wwise</i18n-text></span></div>
   </main>
   <div class="wrap">
-    <nav class="next-projects" aria-label="More projects" data-label-en="More projects" data-label-zh="其他项目">
-      <a href="../../index.html#work"><h3 data-en="Selected works" data-zh="精选作品">Selected works</h3><span class="arrow" aria-hidden="true">↗</span></a>
-      <a href="../qinhuai-lanterns/"><div><span class="eyebrow" data-en="Next project" data-zh="下一个项目">Next project</span><h3 data-en="Qinhuai Lanterns" data-zh="秦淮灯彩">Qinhuai Lanterns</h3></div><span class="arrow" aria-hidden="true">↗</span></a>
+    <nav class="next-projects" aria-label="其他项目" data-label-en="More projects" data-label-zh="其他项目">
+      <a href="../../index.html#work"><h3 data-en="Selected works" data-zh="精选作品">精选作品</h3><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="../qinhuai-lanterns/"><div><span class="eyebrow" data-en="Next project" data-zh="下一个项目">下一个项目</span><h3 data-en="Qinhuai Lanterns" data-zh="秦淮灯彩">秦淮灯彩</h3></div><span class="arrow" aria-hidden="true">↗</span></a>
     </nav>
-    <footer class="site-footer"><span>© 2026 LIAN ZHU</span><span class="" data-en="Space, interaction &amp; sound." data-zh="空间、交互与声音。" >Space, interaction &amp; sound.</span><a href="#top"><span class="" data-en="Back to top" data-zh="返回顶部" >Back to top</span> ↑</a></footer>
+    <footer class="site-footer"><span>© 2026 LIAN ZHU</span><span class="" data-en="Space, interaction &amp; sound." data-zh="空间、交互与声音。" >空间、交互与声音。</span><a href="#top"><span class="" data-en="Back to top" data-zh="返回顶部" >返回顶部</span> ↑</a></footer>
   </div>
 </body>
 </html>

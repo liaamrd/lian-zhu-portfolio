@@ -1,6 +1,6 @@
 # Lian Zhu / Personal Creative Portfolio
 
-完整的六页静态作品集，采用 HTML、CSS 和原生 JavaScript。无需 npm、构建步骤、数据库或后端服务。
+完整的七页静态作品集，采用 HTML、CSS 和原生 JavaScript。无需 npm、构建步骤、数据库或后端服务。
 
 ## 本地启动
 
@@ -22,7 +22,8 @@ site/                         唯一公开部署目录
   projects/shadow-factory/    暗影工厂，默认深色
   projects/magic-academy/     魔法学院，默认浅色
   projects/music/             音乐与声音，默认浅色
-  projects/echo-room/         ECHO ROOM，默认浅色
+  projects/echo-room/         回声密室 ECHO ROOM，默认浅色
+  projects/everyday-objects/  日常物件，默认浅色
   projects/qinhuai-lanterns/  秦淮灯彩，默认浅色
   assets/                     WebP、MP3、真实波形、本地 Inter 及授权
   css/                        global / projects / animations
@@ -33,14 +34,14 @@ DESIGN_SYSTEM.md               设计与交互规范
 TEST_REPORT.md                 已执行的验证及边界
 ```
 
-原始三个 HTML、Castle、Fortress、Music 和履历文档保留在原位置。未移动、覆盖或删除。为避免重复保存大型素材，没有额外复制完整原始目录。
+根目录和素材目录的独立预览 HTML 各自维护，默认简体中文。为避免重复保存大型素材，没有额外复制完整原始目录。
 
 ## 使用与维护
 
-运行 `python tools/build_site.py` 重新生成页面。秦淮灯彩正文在 `tools/qinhuai-lanterns.html`，样式和脚本直接维护在项目页目录，构建从 `QinhuaiLantern/Qinhuai_Web_v2/qinhuai-lanterns/` 复制指定媒体文件。没有本地素材包时复用 site 中的网页素材。ECHO ROOM 单独维护。预览脚本支持 MP4 分段请求。
+运行 `python tools/build_site.py` 重新生成页面。秦淮灯彩正文在 `tools/qinhuai-lanterns.html`，样式和脚本直接维护在项目页目录，构建从 `QinhuaiLantern/Qinhuai_Web_v2/qinhuai-lanterns/` 复制指定媒体文件。没有本地素材包时复用 site 中的网页素材。回声密室使用独立模板 `tools/echo-room.html`，由同一构建脚本生成。预览脚本支持 MP4 分段请求。
 
-- 默认英文。语言切换会保存到 `portfolio-language`；主动选择的主题保存到 `portfolio-theme`。未选择时使用各页面默认主题。
-- 清除这两个 localStorage 项即可恢复默认设置。
+- 默认简体中文，忽略旧的 `portfolio-language`。主动切换英文后，通过站内页面链接的 `?lang=en` 参数保持英文。主题偏好仍保存到 `portfolio-theme`。未选择时使用各页面默认主题。
+- 用普通链接打开即可恢复中文。清除 localStorage 中的主题偏好可恢复各页默认主题。
 - 图片支持点击、Enter、关闭按钮、背景点击、Escape；关闭后焦点返回原图片入口。
 - 渲染与灯光按钮可用 Tab 和 Enter 操作。
 - 音乐页尝试自动播放一次，默认音量 18%，不循环。浏览器阻止时保留手动播放按钮。离开页面时停止并重置。
@@ -48,13 +49,13 @@ TEST_REPORT.md                 已执行的验证及边界
 - 关闭 JavaScript 后，正文、项目导航、原图链接、全部通道图和浏览器原生音频控件仍可使用。交互筛选和偏好切换需要 JavaScript。
 - 动画遵循 `prefers-reduced-motion`；不接管滚动。View Transition 与 CSS 视差仅作为渐进增强。
 
-可以直接修改正式 HTML。若希望统一维护导航、页脚和双语模板，修改 `tools/build_site.py` 后运行：
+修改页面时请编辑对应模板或 `tools/build_site.py` 后运行：
 
 ```powershell
 python tools/build_site.py
 ```
 
-此脚本仅使用 Python 标准库和现有素材映射，不是部署所需步骤。重新生成会覆盖 `site/` 下五个 HTML，直接修改 HTML 后不要无意运行它。
+此脚本仅使用 Python 标准库和现有素材映射，不是部署所需步骤。重新生成会覆盖 `site/` 下七个 HTML。新增项目时在 PROJECTS 注册中英文名，通过 page() 输出，正文使用 tr(en, zh)，图片和控件提供双语 alt 与 label 字段。
 
 `tools/asset-prepare.py` 是可选的原始素材提取工具，需要 Pillow 与 FFmpeg；字体来源及授权写在素材清单中。正常运行网站无需这些工具。新增项目时更新生成器的 `PROJECTS` 和首页入口，并沿用共享 CSS、双语字段与相对路径。
 

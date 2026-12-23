@@ -1,4 +1,8 @@
 (() => {
+  function loading(el, percent = '') {
+    el.dataset.percent = percent;
+    el.textContent = (document.documentElement.lang.startsWith('zh') ? '加载中' : 'Loading') + percent;
+  }
   async function download(src, signal, progress) {
     const response = await fetch(src, { signal });
     if (response.status !== 200) throw new Error('Expected a complete MP4');
@@ -19,7 +23,7 @@
       received += value.byteLength;
       const percent = Math.floor(received * 100 / total);
       if (percent !== last) {
-        progress.textContent = 'Loading  ' + percent + '%';
+        loading(progress, '  ' + percent + '%');
         progress.style.setProperty('--progress', percent + '%');
         last = percent;
       }
@@ -36,6 +40,7 @@
     progress.className = 'video-progress';
     progress.hidden = true;
     player.append(progress);
+    document.addEventListener('languagechange', () => loading(progress, progress.dataset.percent));
     button.hidden = false;
 
     let request;
@@ -70,7 +75,7 @@
       if (!url) {
         const controller = new AbortController();
         request = controller;
-        progress.textContent = 'Loading';
+        loading(progress);
         progress.style.removeProperty('--progress');
         progress.hidden = false;
         try {

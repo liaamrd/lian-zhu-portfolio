@@ -8,3 +8,8 @@ body:not(.js) .preferences,body:not(.js) .menu-toggle,body:not(.js) .player-main
 @media(min-width:1600px){.wrap{width:calc(100% - 160px);max-width:1760px}}
 @media(max-width:1000px){.wrap{width:calc(100% - 64px)}.navlinks{gap:20px}.preferences{margin-left:8px}.section{padding:76px 0}.section-heading{margin-bottom:32px}.contact{padding:76px 0 48px}}
 @media(max-width:700px){.wrap{width:calc(100% - 36px)}.site-header{height:70px;gap:12px}.brand{font-size:21px}.preferences{margin-left:auto;gap:2px}.menu-toggle{display:block;font-size:13px;min-height:44px;padding:0 4px}.navlinks{display:flex;position:absolute;top:69px;left:0;right:0;margin:0;padding:18px 0;gap:20px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}.js .navlinks{display:none}.js .navlinks.open{display:flex}body:not(.js) .site-header{margin-bottom:80px}.section{padding:56px 0}.section-heading .eyebrow{margin-bottom:20px}.section-heading p,.prose{font-size:16px}.grid-2,.grid-3{grid-template-columns:1fr;gap:28px}.contact{padding:58px 0 40px}.contact h2{margin:25px 0 32px}.contact-bottom{align-items:start;flex-direction:column}.site-footer{align-items:start;flex-wrap:wrap}.next-projects{grid-template-columns:1fr;gap:36px;padding:50px 0}.next-projects h3{font-size:32px}figcaption{font-size:12px}html:lang(zh-CN) h1,html:lang(zh-CN) h2{letter-spacing:-.04em;line-height:1.12}}
+
+html:lang(zh) body { line-break: strict; }
+html:lang(zh) :is(h1,h2,h3,.eyebrow,.mono,.navlinks) { letter-spacing: normal; }
+html:lang(zh) :is(h1,h2,h3) { line-height: 1.16; text-wrap: balance; }
+html:lang(zh) :is(.prose,.about-copy,.project-intro) p { line-height: 1.8; }

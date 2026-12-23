@@ -14,10 +14,12 @@
     controls.className = 'gallery-controls';
     caption.setAttribute('aria-live', 'polite');
     const step = delta => show(slides[(slides.indexOf(current) + delta + slides.length) % slides.length]);
-    for (const [delta, label, icon] of [[-1, 'Previous image / ÉÏÒ»ÕÅ', '¡û'], [1, 'Next image / ÏÂÒ»ÕÅ', '¡ú']]) {
+    for (const [delta, label, zh, icon] of [[-1, 'Previous image', 'ä¸Šä¸€å¼ ', 'â†'], [1, 'Next image', 'ä¸‹ä¸€å¼ ', 'â†’']]) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.setAttribute('aria-label', label);
+      button.dataset.labelEn = label;
+      button.dataset.labelZh = zh;
+      button.setAttribute('aria-label', document.documentElement.lang.startsWith('zh') ? zh : label);
       button.textContent = icon;
       button.addEventListener('click', () => step(delta));
       controls.append(button);

@@ -138,3 +138,6 @@ body:not(.js) .traversal-cues{display:none}
 }
 .lightbox .gallery-controls { position: absolute; top: 18px; left: 4vw; display: flex; align-items: center; gap: 12px; }
 .lightbox .gallery-controls button { width: 44px; height: 44px; border: 1px solid #888; }
+
+html:lang(zh) .magic-hero h1 { white-space: pre-line; text-wrap: wrap; letter-spacing: -.015em; line-height: 1.14; font-size: clamp(44px, 7vw, 110px); }
+@media(max-width:700px){html:lang(zh) .magic-hero h1 { font-size: min(15vw, 76px); }}

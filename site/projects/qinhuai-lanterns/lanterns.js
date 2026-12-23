@@ -19,9 +19,12 @@
   caption.setAttribute('aria-live', 'polite');
   const close = dialog.querySelector('.close');
   const links = [...document.querySelectorAll('.lanterns figure a')];
-  dialog.insertAdjacentHTML('afterbegin', '<div class="tools"><button aria-label="Previous / 上一张">←</button><button aria-label="Next / 下一张">→</button></div>');
-  image.insertAdjacentHTML('beforebegin','<div class="viewport"><button class="zoom" aria-label="Zoom / 缩放"></button></div>');
+  dialog.insertAdjacentHTML('afterbegin', '<div class="tools"><button aria-label="上一张" data-label-en="Previous" data-label-zh="上一张">←</button><button aria-label="下一张" data-label-en="Next" data-label-zh="下一张">→</button></div>');
+  image.insertAdjacentHTML('beforebegin','<div class="viewport"><button class="zoom" aria-label="缩放" data-label-en="Zoom" data-label-zh="缩放"></button></div>');
   const zoom = dialog.querySelector('.zoom');
+  dialog.querySelectorAll('[data-label-en]').forEach(control => {
+    if (document.documentElement.lang === 'en') control.setAttribute('aria-label', control.dataset.labelEn);
+  });
   zoom.append(image);
   let index, opener;
   function show(n) {
