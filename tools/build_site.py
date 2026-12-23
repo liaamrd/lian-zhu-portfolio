@@ -43,6 +43,7 @@ PROJECTS = [
     ('magic-academy','The Magic Academy.','郊外的魔法学院。'),
     ('music','Liam Red.','Liam Red。'),
     ('everyday-objects','Everyday Objects','日常物件'),
+    ('edm-library','EDM Library','EDM Library'),
 ]
 PROJECT_NUMBER = {slug: i for i,(slug,_,_) in enumerate(PROJECTS,1)}
 
@@ -88,6 +89,8 @@ def page(slug,title,body,default='light'):
         doc=doc.replace(f'<link rel="stylesheet" href="{PREFIX}css/recognition.css">', f'<link rel="stylesheet" href="{PREFIX}css/recognition.css"><link rel="stylesheet" href="{PREFIX}css/trailblazers.css">')
     if slug == 'qinhuai-lanterns':
         doc=doc.replace('../../js/gallery.js','lanterns.js').replace('</head>', '<link rel="stylesheet" href="lanterns.css"><link rel="stylesheet" href="../../css/video-player.css"><script defer src="../../js/video-player.js"></script></head>')
+    if slug == 'edm-library':
+        doc=doc.replace('</head>', '<link rel="stylesheet" href="edm.css"><script defer src="edm.js"></script></head>')
     title_zh = next((zh.rstrip('。') for key,_,zh in PROJECTS if key==slug), '游戏设计、场景美术与声音作品集')
     if slug=='music': title_zh += ' / 电子音乐与声音设计'
     descriptions = {
@@ -96,6 +99,7 @@ def page(slug,title,body,default='light'):
         'magic-academy': '从建筑草图到最终合成，展示《郊外的魔法学院》的场景建模、灯光与视觉叙事。',
         'music': 'Liam Red 的电子音乐发行、音色设计、编曲工程与独立厂牌运营经历。',
         'qinhuai-lanterns': '数字纸艺动画《秦淮灯彩》的概念设计、剪辑、配音、配乐与音效制作。',
+        'edm-library': '为自己的 378 GB 参考曲库设计和开发 Windows 桌面播放器，检索、对比和试听不同版本的混音。',
         'everyday-objects': '在 Blender 中制作六件日常物件，研究织物、金属、玻璃与液体的材质表现。',
     }
     doc=chinese_html(doc, title_zh, descriptions.get(slug, title_zh+' | 朱里安作品集'))
@@ -104,6 +108,26 @@ def page(slug,title,body,default='light'):
 def timeline():
     items=[('2021 – '+tr('Present','至今'),'Liam Red','Liam Red','Electronic music production, DJ performance and international label releases. Composition, arrangement, mixing and mastering in FL Studio and Ableton Live.','电子音乐制作、DJ 演出与国际厂牌发行。使用 FL Studio 和 Ableton Live 完成作曲、编曲、混音与母带。'),('2021 – 2024','Trailblazers Radar','Trailblazers Radar','Label development, A&R and release coordination. Working with domestic and international artists from demo review to release materials and scheduling.','参与厂牌筹建、A&R 与发行统筹，对接国内外艺人，连接投稿审核、物料准备与发行排期。'),(tr('Expected 2028','预计 2028 毕业'),'Animation & Interactive Media','动画与互动媒体','Undergraduate studies in digital media art at Beijing Normal-Hong Kong Baptist University.','北师香港浸会大学，动画与互动媒体（数字媒体艺术）本科在读。')]
     return '<div class="timeline" id="experience">'+''.join(f'<article class="line-reveal" data-reveal><div class="mono muted">{date}</div><div>{tr(en,zh,"h3")}{p(text,ztext)}</div></article>' for date,en,zh,text,ztext in items)+'</div>'
+def edm_feature():
+    return f'''<a class="work edm-card" href="projects/edm-library/">
+      <div class="edm-info" data-reveal>
+        <div>
+          <span class="mono red">{PROJECT_NUMBER["edm-library"]:02d}</span>
+          <h3>EDM Library.</h3>
+          {p("Product Design & Development","产品设计与开发","muted")}
+        </div>
+        <div class="edm-stats">
+          <strong>378 <small>GB</small></strong>
+          {tr("13,890 Files","13,890 个文件")}
+          {tr("120 Folders","120 个文件夹")}
+        </div>
+        <div class="edm-link">{tr("View Project","探索项目")} <span class="arrow" aria-hidden="true">↗</span></div>
+      </div>
+      <div class="work-image media-reveal" data-reveal>
+        <img src="projects/edm-library/assets/cover.webp" width="1920" height="876" loading="lazy" decoding="async" alt="EDM Library / 频谱与最近播放的专辑封面" data-alt-zh="EDM Library / 频谱与最近播放的专辑封面" data-alt-en="EDM Library / Spectrum and recently played covers">
+      </div>
+    </a>'''
+
 def home():
     global PREFIX; PREFIX=''
     body=f'''<section class="home-hero"><div class="hero-topline"><p>{tr('Game Design / 3D Environments / Electronic Music','游戏设计 / 3D 场景 / 电子音乐')}</p><span class="mono muted">LIAN ZHU / LIAM RED</span></div><h1><span class="hero-line">{tr('Designing worlds.','构建虚拟世界。')}</span><span class="hero-line red">{tr('Shaping sound.','用声音引路。')}</span></h1><div class="hero-foot">{p('I explore the intersection of virtual worlds, interactive experiences and electronic sound.','游戏原型、三维场景与交互音频作品。')}<a href="#work">{tr('Explore work','浏览作品')} <span class="scroll-arrow" aria-hidden="true">↓</span></a></div></section><section id="work"><div class="work-heading">{tr('Selected works','精选作品','h2')}<span class="mono">01–{len(PROJECTS):02d}</span></div><div class="selected-work">'''
@@ -129,15 +153,20 @@ def home():
             f'{tr("Everyday Objects","日常物件","h3")}{p("Realistic 3D Modelling & Material Studies","写实三维建模与材质研究")}'),
     }
     for slug,_,_ in PROJECTS:
+        if slug == 'edm-library':
+            body += edm_feature()
+            continue
         number = PROJECT_NUMBER[slug]
-        if number == 4:
+        if slug == 'magic-academy':
             body += '<div class="work-trio">'
         cls,cover,copy = cards[slug]
         href = f'projects/{slug}/' + ('index.html' if slug in ('shadow-factory','magic-academy','music') else '')
         body += (f'<a class="work{(" "+cls) if cls else ""}" href="{href}">{cover}'
                  f'<div class="work-info"><span class="mono red">{number:02d}</span><div>{copy}</div>'
                  '<span class="arrow" aria-hidden="true">↗</span></div></a>')
-    body += '</div></div></section>'
+        if slug == 'everyday-objects':
+            body += '</div>'
+    body += '</div></section>'
     body+=section('about',f'<div class="about-layout"><div>{tr("Across disciplines.","关于我。","h2",attrs="data-reveal")}</div><div class="about-copy" data-reveal>{p("I’m Lian Zhu, a designer and electronic music producer working across space, interaction and sound.","我是朱里安，主攻游戏设计、三维场景美术与交互音频，也以 Liam Red 的艺名制作电子音乐。")}{p("I bring spatial design, visual storytelling and music production into a shared practice: creating digital experiences with a sense of place and energy.","我在 Unreal Engine 中测试工业场景的通行路线，用 Godot 和 Wwise 制作迷宫原型，探索玩家如何通过声音判断方向和危险。","muted")}<div class="disciplines">{tr("Game Design","游戏设计")}{tr("3D Environment Art","3D 场景美术")}{tr("Electronic Music","电子音乐")}{tr("Sound Design","声音设计")}{tr("Label Operations & A&R","厂牌运营与 A&R")}</div>{timeline()}</div></div>')
     page('', 'Designing worlds. Shaping sound.',body)
 def meta(discipline,zdiscipline,tools,form,zform):
@@ -326,6 +355,24 @@ def lanterns():
     body=body.replace('{{project_number}}',f'{PROJECT_NUMBER[slug]:02d}')
     page(slug,'Qinhuai Lanterns / 秦淮灯彩',body)
 
+def edm_library():
+    global PREFIX
+    PREFIX='../../'
+    slug='edm-library'
+    source=ROOT/'EDM Library'/'EDM-Library'/slug/'assets'
+    dest=SITE/'projects'/slug/'assets'
+    dest.mkdir(parents=True,exist_ok=True)
+    images=('cover','demo-poster','folder','explorer-results','tag','filter-queue',
+            'player-top','player-bottom','spectrum')
+    for file in ['demo.mp4', *(name+'.webp' for name in images)]:
+        if (source/file).is_file():
+            shutil.copyfile(source/file,dest/file)
+        elif not (dest/file).is_file():
+            raise FileNotFoundError(dest/file)
+    body=(ROOT/'tools'/'edm-library.html').read_text(encoding='utf-8')
+    body=body.replace('{{project_number}}',f'{PROJECT_NUMBER[slug]:02d}')
+    page(slug,'EDM Library / Desktop Music Player',body)
+
 def everyday_objects():
     global PREFIX
     PREFIX='../../'
@@ -376,4 +423,4 @@ def everyday_objects():
     page('everyday-objects','Everyday Objects / Realistic 3D Modelling & Material Studies',body+'</article>')
 
 if __name__=='__main__':
-    home();echo_room();magic();shadow();music();lanterns();everyday_objects()
+    home();echo_room();magic();shadow();music();lanterns();edm_library();everyday_objects()

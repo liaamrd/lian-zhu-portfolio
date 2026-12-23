@@ -83,8 +83,8 @@ body:not(.js) .traversal-cues{display:none}
   .shadow-lighting-copy h3{max-width:none}
 }
 
-/* With 3:3:4 columns, both 4:3 covers match the height of the 16:9 still life. */
-.work-trio {
+/* Keep the final feature on the same column lines as the three covers above it. */
+.work-trio, .edm-card {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 3fr 3fr 4fr;
@@ -125,6 +125,56 @@ body:not(.js) .traversal-cues{display:none}
 @media (max-width: 767px) {
   .work-trio { display: block; }
   #work .lantern-card .work-image { aspect-ratio: 16 / 9; }
+}
+
+.edm-card .work-image {
+  grid-column: 2 / -1;
+  align-self: center;
+  aspect-ratio: 1920 / 876;
+  background: #0b0c11;
+}
+.edm-card .work-image img { height: 100%; object-fit: contain; }
+.edm-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1.45;
+}
+.edm-info .mono { display: block; }
+#work .edm-info h3 {
+  margin: .22em 0 .16em;
+  font-size: clamp(28px, 3.2vw, 56px);
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+.edm-info p { margin: 0; }
+.edm-stats { display: grid; gap: 3px; font-variant-numeric: tabular-nums; }
+.edm-stats strong {
+  font-size: clamp(46px, 5.2vw, 90px);
+  letter-spacing: -.055em;
+  line-height: 1;
+  margin: 0 0 .12em -.035em;
+  font-variant-numeric: normal;
+}
+.edm-stats small { font-size: .54em; letter-spacing: -.04em; }
+.edm-link { display: flex; align-items: baseline; gap: .8em; font-weight: 600; }
+.edm-link .arrow { font-size: 1.35em; line-height: 1; }
+.edm-card:is(:hover, :focus-visible) :is(h3, .edm-link) { color: var(--accent-text); }
+@media (min-width: 768px) and (max-width: 1000px) {
+  .edm-info { gap: 10px; font-size: 13px; line-height: 1.35; }
+  .edm-info .mono { font-size: 11px; }
+  .edm-stats { gap: 1px; }
+}
+@media (max-width: 767px) {
+  .edm-card { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .edm-card .work-image { grid-area: 1 / 1; }
+  .edm-info { gap: 20px; }
+  #work .edm-info h3 { font-size: 30px; }
+  .edm-stats { grid-template-columns: auto 1fr; align-items: center; gap: 0 24px; }
+  .edm-stats strong { grid-row: span 2; margin-bottom: 0; font-size: clamp(36px, 10.5vw, 48px); }
 }
 
 .objects .prose { max-width: 62ch; margin: 0 0 32px; }

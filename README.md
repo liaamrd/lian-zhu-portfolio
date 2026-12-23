@@ -1,6 +1,6 @@
 # Lian Zhu / Personal Creative Portfolio
 
-完整的七页静态作品集，采用 HTML、CSS 和原生 JavaScript。无需 npm、构建步骤、数据库或后端服务。
+首页与七个项目详情页均采用 HTML、CSS 和原生 JavaScript。无需 npm、构建步骤、数据库或后端服务。
 
 ## 本地启动
 
@@ -25,6 +25,7 @@ site/                         唯一公开部署目录
   projects/echo-room/         回声密室 ECHO ROOM，默认浅色
   projects/everyday-objects/  日常物件，默认浅色
   projects/qinhuai-lanterns/  秦淮灯彩，默认浅色
+  projects/edm-library/       EDM Library，默认浅色
   assets/                     WebP、MP3、真实波形、本地 Inter 及授权
   css/                        global / projects / animations
   js/                         main / gallery / animations / audio-player
@@ -55,7 +56,9 @@ TEST_REPORT.md                 已执行的验证及边界
 python tools/build_site.py
 ```
 
-此脚本仅使用 Python 标准库和现有素材映射，不是部署所需步骤。重新生成会覆盖 `site/` 下七个 HTML。新增项目时在 PROJECTS 注册中英文名，通过 page() 输出，正文使用 tr(en, zh)，图片和控件提供双语 alt 与 label 字段。
+此脚本仅使用 Python 标准库和现有素材映射，不是部署所需步骤。重新生成会覆盖 `site/` 下八个 HTML。新增项目时在 PROJECTS 注册中英文名，通过 page() 输出，正文使用 tr(en, zh)，图片和控件提供双语 alt 与 label 字段。
+
+EDM Library 的双语正文在 `tools/edm-library.html`，样式和演示交互在 `site/projects/edm-library/edm.css` 和 `edm.js`。构建从 `EDM Library/EDM-Library/edm-library/assets/` 复制 9 张 WebP 和一份 demo.mp4，缺少素材包时复用站点内文件。首页入口由 `edm_feature()` 生成，仅引用封面。
 
 `tools/asset-prepare.py` 是可选的原始素材提取工具，需要 Pillow 与 FFmpeg；字体来源及授权写在素材清单中。正常运行网站无需这些工具。新增项目时更新生成器的 `PROJECTS` 和首页入口，并沿用共享 CSS、双语字段与相对路径。
 

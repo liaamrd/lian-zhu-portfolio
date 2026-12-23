@@ -26,10 +26,10 @@ Swiss-inspired digital exhibition of space, interaction and sound。面向创意
 - Hero 700–800，章节标题 700，正文 400–500。中文回退 Noto Sans SC、Microsoft YaHei、系统 sans-serif；数字与技术说明使用系统 monospace。
 - 正文 16–19px，次级信息 13–14px。移动端正文至少 16px，少量图片说明和技术元数据为 12–13px。
 - 桌面容器约 56–80px 水平边距，最大 1760px；平板 32px，手机 18px。
-- 首页使用 12 列思路：主项目占满，学院 7 列，音乐偏右 4 列。小屏重排为单列。
+- 首页按 1+2+3+1 排列。主项目占满首行，回声密室与秦淮灯彩并排，魔法学院、音乐和日常物件按 3:3:4 等高排列。EDM Library 沿用同一网格，文字占首列，封面跨后两列。小屏重排为单列。
 - 桌面章节间距 104px，平板 76px，手机 56px。容器直角，无卡片投影。
 - 图片展示使用原比例和 `object-fit: contain`，明确宽高。只有轻微 hover 放大和渐进增强视差，不裁切作品的关键结构。
-- 项目编号固定为 01 Shadow Factory、02 Magic Academy、03 Music；章节编号只表示各页内部顺序。
+- 项目编号由 `tools/build_site.py` 的 `PROJECTS` 顺序生成，与首页及相邻项目导航一致。章节编号只表示各页内部顺序。
 
 ## 动效
 
