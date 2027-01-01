@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《疑案追声》关卡设计拆解 · 朱里安</title>
+<meta name="author" content="朱里安 Lian Zhu">
+<meta name="description" content="从《空画框》《剧院》与《致命剧本》分析《疑案追声》的核心循环、空间与时间的谜题、难度梯度，以及纸笔辅助和信息管理。">
+<meta name="theme-color" content="#f6f6f3">
+<link rel="canonical" href="https://lian-zhu-portfolio.pages.dev/writing/unheard/">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="《疑案追声》关卡设计拆解 · 朱里安">
+<meta property="og:description" content="从《空画框》《剧院》与《致命剧本》分析《疑案追声》的核心循环、空间与时间的谜题、难度梯度，以及纸笔辅助和信息管理。">
+<meta property="og:url" content="https://lian-zhu-portfolio.pages.dev/writing/unheard/">
+<style>
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}}
+</style>
+<style>*{box-sizing:border-box}
+:root{--paper:#f6f6f3;--gray:#eaeae6;--ink:#171717;--muted:#565752;--red:#d50713;--rule:#cccdc7;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+html{scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.92 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:#ffd0d0;color:#171717}a{color:inherit;text-decoration:underline;text-decoration-color:#94948e;text-decoration-thickness:1px;text-underline-offset:.24em}a:hover,a:focus-visible{color:var(--red);text-decoration-color:currentColor}button{font:inherit;color:inherit;cursor:pointer;appearance:none;border:none;padding:0;background:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.wrap{width:min(1160px,90%);margin:auto}
+.top,.foot,.byline{display:flex;align-items:center;justify-content:space-between;font-weight:bold;line-height:1.4;gap:12px}.top,.foot{padding:25px 0;font-size:14px}.top{border-bottom:2px solid}.foot{border-top:2px solid;margin-top:85px;padding-bottom:40px}
+.top a,.foot a,aside a,.cue{text-decoration:none}.home{font-size:18px;letter-spacing:-.035em}.home i{display:inline-block;background:var(--red);width:15px;height:15px;vertical-align:-1px;margin-right:8px}.code{font:600 12px/1.4 var(--mono);letter-spacing:.05em}
+.hero{display:grid;grid-template-columns:1.72fr 1fr;align-items:center;gap:4%;padding:66px 0 48px}.topic{color:var(--red);font-weight:700;font-size:18px;margin-left:-.5em;line-height:1.3}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(47px,5.4vw,74px);line-height:1.19;font-weight:850;letter-spacing:-.06em;margin:20px 0 0 -.046em}h1 em{color:var(--red);font-style:normal}.byline{padding:18px 0;border-block:1px solid var(--ink);font-size:14px}.warn{font-weight:400;color:var(--muted);font-size:13px;}
+.cue svg,figure svg{width:100%;height:auto;display:block}svg text{font-family:var(--sans)}.cue:hover svg .red{fill:var(--ink)}
+.layout{display:grid;grid-template-columns:21% minmax(0,750px);gap:6%;margin:62px auto 0}
+aside{align-self:start;position:sticky;top:36px}aside nav{display:grid;gap:8px;font-size:14px;max-width:195px}aside a{padding:6px 0;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:15px}aside a b{font:13px var(--mono)}aside a[aria-current]{color:var(--red);font-weight:bold}aside .code{font-size:12px;display:block;margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid var(--rule);color:var(--muted)}.back{margin-top:20px;font-size:13px;border-top:1px solid var(--rule);padding-top:15px}
+article{min-width:0;line-break:strict}p{margin:0 0 1.2em}.lead,.end{font-size:1.3em;font-weight:700;line-height:1.72;letter-spacing:-.02em}.end{margin:36px 0 0;padding-left:1em;border-left:4px solid var(--red)}h2{margin:68px 0 26px;border-top:2px solid;padding-top:22px;font-size:clamp(26px,2.1vw,32px);letter-spacing:-.035em;line-height:1.4;display:flex;gap:.58em;text-wrap:pretty}h2 span{color:var(--red);font-family:Arial,sans-serif}h3{margin:40px 0 12px;line-height:1.45;font-size:1.28em}strong{font-weight:700}
+figure{margin:32px 0 26px}.artwork{display:block;width:100%;border-block:1px solid var(--rule);cursor:zoom-in}figcaption,.cap,.hint,.legend{font-size:13px;color:var(--muted);line-height:1.75;margin:9px 0 0}.cap+p:not(.cap){margin-top:24px}
+table{border-collapse:collapse;line-height:1.6;font-size:15px;width:100%;margin:26px 0 14px;text-align:left;font-variant-numeric:tabular-nums}thead{background:var(--ink);color:white}tbody tr:nth-child(odd){background:var(--gray)}th,td{padding:11px 13px}.art tbody tr:first-child{color:#c60914;font-weight:700}.levels tr>*:not(:first-child){text-align:right}.idea td{width:41%;vertical-align:top}.idea~p{margin-top:18px}
+.explorer{margin:27px 0 32px;border-block:1px solid var(--rule);padding:18px 0 16px}.explorer h3{font-size:18px;margin:0}.options{display:flex;flex-wrap:wrap;gap:5px;margin:13px 0 18px}.options button{background:var(--gray);line-height:1.25;font-size:14px;padding:10px 15px}.options button[aria-pressed=true]{background:var(--ink);color:#fff}.options button:hover{box-shadow:inset 0 -2px var(--red)}
+.meter{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;line-height:1.4}#when{font:700 25px var(--mono);color:var(--red)}#total{margin-left:auto;color:var(--muted);font-size:13px}
+#track{margin:17px 9px 0 32px;position:relative;isolation:isolate}.lane{position:relative;height:20px;background:linear-gradient(0deg,transparent 49%,#cccdc7 49%,#cccdc7 54%,transparent 54%)}.lane b{position:absolute;left:-31px;font:12px/20px var(--mono);color:var(--muted)}.lane.active b{color:var(--red);font-weight:700}.bar{position:absolute;top:4px;height:12px;background:#787a75;box-shadow:inset -1px 0 var(--paper)}.lane.active .bar.now{background:var(--ink)}.shade{position:absolute;top:0;bottom:0;background:#ffe1dd;z-index:-1}#head{position:absolute;top:-5px;bottom:-6px;width:2px;background:var(--red);margin-left:-1px;pointer-events:none}#head:before{content:"";position:absolute;left:-4px;border:5px solid transparent;border-top-color:var(--red)}
+#seek{display:block;width:calc(100% - 24px);margin:4px 0 0 23px;height:25px;accent-color:var(--red);cursor:ew-resize}
+.axis{margin:0 5px 0 29px;display:flex;justify-content:space-between;color:var(--muted);font:12px var(--mono)}.legend{display:flex;flex-wrap:wrap;gap:4px 17px;margin-top:16px}.legend i{display:inline-block;width:13px;height:10px;margin-right:6px;background:#787a75}.legend span+span i{background:#ffccc6}.legend span:last-child i{background:var(--ink)}
+dialog{margin:auto;padding:0;border:0;background:var(--paper);width:min(1280px,96vw);max-width:96vw;overflow:auto}dialog::backdrop{background:#111b}dialog header{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}dialog header button{font-weight:bold;flex:none}#large{overflow:auto}#large svg{width:100%;min-width:800px;height:auto;display:block}
+@media(max-width:980px){.wrap{width:min(90%,760px)}.layout{display:block;margin:0 auto}aside{position:static}aside nav{display:flex;justify-content:space-between;max-width:none;gap:12px;margin:17px 0 44px;flex-wrap:wrap}aside a{gap:7px}aside .code,.back{display:none}.hero{padding:45px 0 38px;grid-template-columns:1.63fr 1fr}h1{font-size:clamp(39px,5.8vw,52px)}.topic{font-size:16px}.byline{font-size:12px}.warn{font-size:12px}}
+@media(max-width:680px){.wrap{width:89%}.hero{display:block;padding:34px 0 22px}h1{font-size:clamp(30px,9.1vw,52px);margin-top:14px}.home{font-size:16px}.home i{width:13px;height:13px}.top{padding:18px 0}.code{font-size:10px;letter-spacing:0}.cue{display:block;width:100%;max-width:342px;margin-top:18px}.topic{font-size:14px}.byline{display:block;padding:12px 0}.warn{display:block;margin-top:6px}aside nav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;font-size:13px;margin:12px 0 32px}body{font-size:16px;line-height:1.86}.lead,.end{font-size:1.18em}h2{font-size:23px;margin:48px 0 21px;padding-top:16px}h3{font-size:19px;margin-top:32px}table{font-size:13px;line-height:1.55}td,th{padding:9px 5px}.levels{font-size:clamp(11px,3.18vw,13px)}.levels td,.levels th{padding:9px 3px}.levels th:last-child{width:26%}.art th:first-child{width:22%}.idea th:first-child{width:21%}.artwork:after{content:"轻触放大";display:block;text-align:right;color:var(--muted);font-size:11px;padding:2px 6px 2px;background:#f1f1ed}.options button{font-size:13px;padding:9px 6px}.options{gap:3px;justify-content:space-between}.meter{font-size:13px}#total{font-size:12px}#when{font-size:20px}.legend,.hint,.cap,figcaption{font-size:12px}.foot{font-size:12px;margin-top:48px}figure{margin:24px 0}.lane{height:17px}.bar{height:10px}}
+@media print{.wrap{width:100%}body{background:white;font-size:10.5pt;line-height:1.58}.layout{display:block;margin-top:18px}aside,.foot,.top,.cue,.explorer,.artwork:after{display:none}.hero{display:block;padding:0 0 14px}h1{font-size:26pt}h1 br{display:none}h2{font-size:18pt;margin:16px 0;padding:10px 0 0}h3{font-size:14pt;margin-top:14px}h2,h3{break-after:avoid}figure,table,tr{break-inside:avoid}figure{margin:15px 0}thead{color:var(--ink)}table{font-size:10pt}td,th{padding:5px}a{text-decoration:none}}.hero h1{margin:0;line-height:1.25}.hero h1 em{display:inline-block;margin-left:.44em}.hero{padding:50px 0 44px}.hero h1{margin-left:-.44em}
+article>h2:first-child{margin-top:0;border:none;padding-top:0}article h2{gap:.12em}
+article h3{font-size:1.17em}article p.item{margin:24px 0 5px}article .space th:first-child{width:25%}.space+ .cap{margin-bottom:25px}
+#track{cursor:crosshair}#explore-title{font-size:18px}#phone{scroll-margin-top:24px}
+@media(max-width:980px) and (min-width:681px){aside nav{display:grid;grid-template-columns:repeat(5,max-content);font-size:13px;gap:3px}}
+@media(max-width:680px){.hero{padding:28px 0 21px}aside nav{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}aside a{font-size:clamp(11px,3.27vw,14px);gap:5px}aside a b{font-size:11px}article h3{font-size:18px}.hero h1{font-size:clamp(32px,10.5vw,48px)}.hero .cue{max-width:320px}}
+@media print{.hero h1 em{margin-left:0}}
+#large svg[viewBox="0 0 1340 376"]{min-width:925px}</style></head>
+<body id="top"><div class="wrap">
+<header class="top"><a class="home" href="../../" aria-label="返回 Lian Zhu 作品集"><i></i>LIAN ZHU</a><span class="code">UNHEARD &nbsp; / &nbsp; LEVEL DESIGN</span></header>
+<main><header>
+<div class="hero"><div><h1>《疑案追声》<br><em>关卡设计拆解</em></h1></div>
+<a class="cue" href="#phone" aria-label="跳到刘总与麦克的通话时间轴"><svg width="392" height="156" viewBox="0 0 392 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="0" y="62" fill="#171717" font-size="15" font-weight="bold">来电</text><path d="M48 57H390" stroke="#171717" stroke-width="1.5"/><text x="0" y="124" fill="#171717" font-size="15" font-weight="bold">拨号</text><path d="M48 119H390" stroke="#171717" stroke-width="1.5"/><text x="87" y="22" text-anchor="middle" font-weight="bold" font-size="14" fill="#171717">00:24</text><path d="M87 32V144" stroke="#d50713" stroke-width="1" stroke-dasharray="3 3"/><circle class="red" cx="87" cy="57" r="8.2" fill="#e30613"/><circle class="red" cx="87" cy="119" r="8.2" fill="#e30613"/><text x="223" y="22" text-anchor="middle" font-weight="bold" font-size="14" fill="#171717">00:40</text><path d="M223 32V144" stroke="#d50713" stroke-width="1" stroke-dasharray="3 3"/><circle class="red" cx="223" cy="57" r="8.2" fill="#e30613"/><circle class="red" cx="223" cy="119" r="8.2" fill="#e30613"/><text x="350" y="22" text-anchor="middle" font-weight="bold" font-size="14" fill="#171717">00:55</text><path d="M350 32V144" stroke="#d50713" stroke-width="1" stroke-dasharray="3 3"/><circle class="red" cx="350" cy="57" r="8.2" fill="#e30613"/><circle class="red" cx="350" cy="119" r="8.2" fill="#e30613"/><text x="155" y="93" text-anchor="middle" fill="#585854" font-size="14">16 秒</text><text x="287" y="93" text-anchor="middle" fill="#585854" font-size="14">15 秒</text></svg></a></div>
+<div class="byline"><span>朱里安　/　关卡设计</span><span class="warn">含《空画框》《剧院》及免费 DLC《致命剧本》的关键剧透</span></div>
+</header>
+<div class="layout"><aside><nav aria-label="文章目录"><span class="code">目录　/　INDEX</span><a data-index="0" href="#part1"><b>01</b>前引</a><a data-index="1" href="#part2"><b>02</b>核心循环</a><a data-index="2" href="#part3"><b>03</b>空间与时间的谜题</a><a data-index="3" href="#part4"><b>04</b>难度梯度</a><a data-index="4" href="#part5"><b>05</b>设计得失与综合思考</a><a class="back" href="#top">↑　回到开头</a></nav></aside>
+<article aria-label="《疑案追声》关卡设计拆解"><h2 id="part1"><span>一、</span>前引：广播剧与解谜游戏</h2>
+<p class="p"><a href="https://dj.sina.com.cn/article/hsxncvh7323416.shtml" rel="noopener noreferrer" target="_blank">NEXT Studios 在早期采访中提到</a>，他们最初希望借鉴盖·里奇、诺兰等导演的多角色、碎片化电影叙事。由于缺少美术人员和拍摄经费，团队尝试使用手机录音模拟剧情，逐渐找到了游戏的方向。</p>
+<p class="p">类似的情景让我想起了小学的逻辑奥数题。那时的题目是书面形式，文字量小，很适合做思维训练。到了《疑案追声》里，题目的条件被分在了不同房间，还可能在同一时间出现。</p>
+<p class="p">有趣的是，游戏几乎没有强制要求玩家先去哪里、跟着谁。玩家可以自由移动（WASD）、反复播放录音，并在任意时间探索案发现场。所有关键线索从一开始就已经存在于关卡之中。</p>
+<p class="p">玩到后来，我开始频繁地用纸笔，记录人物身份、事件发生的时间以及不同角色之间的关系。几条线索对上的时候，很有解谜的那种爽感。</p>
+<h2 id="part2"><span>二、</span>核心循环</h2>
+<h3>2.1　玩家拥有的基本操作</h3>
+<p class="p">移动、跟踪角色、播放与暂停、回溯录音、标记身份、提交答案。每一次回溯，游戏世界中的事件都保持不变，玩家对案件的认识却在变化。</p>
+<figure id="loop"><button type="button" class="artwork" aria-label="放大查看。听录音取得信息。暂时用不上的线索可以搁置，已有猜测可以回听验证或先试答，证据充分时可以还原经过再作答。未全对可修改答案或回听，全对则通关。"><svg xmlns="http://www.w3.org/2000/svg" width="1340" height="376" viewBox="0 0 1340 376" role="img" aria-label="听录音取得信息。暂时用不上的线索可以搁置，已有猜测可以回听验证或先试答，证据充分时可以还原经过再作答。未全对可修改答案或回听，全对则通关。"><rect x="0" y="0" width="1340" height="376" fill="#F1F1ED"/><rect x="27" y="151" width="147" height="74" fill="#191A19"/><text x="100.5" y="199" fill="#fff" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="31" font-weight="700" text-anchor="middle">听录音</text><rect x="232" y="151" width="174" height="74" fill="#fff"/><text x="319.0" y="199" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="31" font-weight="700" text-anchor="middle">获得信息</text><rect x="597" y="76" width="178" height="74" fill="#fff"/><text x="686.0" y="124" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="31" font-weight="700" text-anchor="middle">提出猜测</text><rect x="597" y="226" width="178" height="74" fill="#fff"/><text x="686.0" y="274" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="31" font-weight="700" text-anchor="middle">还原经过</text><rect x="946" y="151" width="178" height="74" fill="#fff"/><text x="1035.0" y="199" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="31" font-weight="700" text-anchor="middle">提交答案</text><rect x="1211" y="151" width="103" height="74" fill="#191A19"/><text x="1262.5" y="199" fill="#fff" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="31" font-weight="700" text-anchor="middle">通关</text><polyline points="174,188 232,188" fill="none" stroke="#191A19" stroke-linejoin="round" stroke-width="3"/><path d="M232 188l-16.0 8.0l0.0 -16.0Z" fill="#191A19"/><polyline points="406,188 438,188 438,113 597,113" fill="none" stroke="#191A19" stroke-linejoin="round" stroke-width="3"/><path d="M597 113l-16.0 8.0l0.0 -16.0Z" fill="#191A19"/><polyline points="438,188 438,263 597,263" fill="none" stroke="#191A19" stroke-linejoin="round" stroke-width="3"/><path d="M597 263l-16.0 8.0l0.0 -16.0Z" fill="#191A19"/><text x="511" y="97" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="27" font-weight="500" text-anchor="middle">线索有限</text><text x="511" y="247" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="27" font-weight="500" text-anchor="middle">证据充分</text><polyline points="775,113 888,113 888,188 946,188" fill="none" stroke="#191A19" stroke-linejoin="round" stroke-width="3"/><path d="M946 188l-16.0 8.0l0.0 -16.0Z" fill="#191A19"/><polyline points="775,263 888,263 888,188" fill="none" stroke="#191A19" stroke-linejoin="round" stroke-width="3"/><text x="831" y="97" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="26" font-weight="500" text-anchor="middle">先试答</text><text x="831" y="247" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="26" font-weight="500" text-anchor="middle">据此作答</text><polyline points="1124,188 1211,188" fill="none" stroke="#191A19" stroke-linejoin="round" stroke-width="3"/><path d="M1211 188l-16.0 8.0l0.0 -16.0Z" fill="#191A19"/><text x="1167" y="172" fill="#191A19" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="26" font-weight="700" text-anchor="middle">全对</text><polyline points="686,76 686,34 69,34 69,151" fill="none" stroke="#C61120" stroke-linejoin="round" stroke-width="3"/><path d="M69 151l-8.0 -16.0l16.0 -0.0Z" fill="#C61120"/><rect x="298.5" y="12" width="191" height="44" fill="#F1F1ED"/><text x="394" y="43" fill="#C61120" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="27" font-weight="700" text-anchor="middle">回听验证猜测</text><polyline points="316,151 316,102 130,102 130,151" fill="none" stroke="#565956" stroke-linejoin="round" stroke-width="2.7"/><path d="M130 151l-8.0 -16.0l16.0 -0.0Z" fill="#565956"/><rect x="156.0" y="80" width="134" height="44" fill="#F1F1ED"/><text x="223" y="111" fill="#565956" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="26" font-weight="700" text-anchor="middle">暂不相关</text><polyline points="1035,225 1035,340 100,340 100,225" fill="none" stroke="#C61120" stroke-linejoin="round" stroke-width="3"/><path d="M100 225l8.0 16.0l-16.0 -0.0Z" fill="#C61120"/><rect x="321.0" y="318" width="288" height="44" fill="#F1F1ED"/><text x="465" y="349" fill="#C61120" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="27" font-weight="700" text-anchor="middle">未全对，回听存疑处</text><polyline points="974,151 974,68 1096,68 1096,151" fill="none" stroke="#C61120" stroke-linejoin="round" stroke-width="3"/><path d="M1096 151l-8.0 -16.0l16.0 -0.0Z" fill="#C61120"/><text x="1035" y="48" fill="#C61120" font-family="Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="27" font-weight="700" text-anchor="middle">未全对，改一项再试</text></svg></button><figcaption>图 1　核心循环与试错。玩家可以回听，也可以先试答。每次只改一项，看<a href="https://www.bilibili.com/opus/476197682839409090" rel="noopener noreferrer" target="_blank">答对的数量</a>有没有变，就能排除一些选项。</figcaption></figure>
+<h3>2.2　以第二章《空画框》为例</h3>
+<p class="p">先跟刘总这条线，能听到他从马秘书那里买画。先跟黄毛，就能听到他从储藏室的保险柜里取画。听完马秘书的电话，我推测他卖的是假画，黄毛手里的（暂时）是真画。</p>
+<p class="p">麦克说“还有人比我还早搞到”，其实他自己就是最早拿到真品的人。刘总信了马秘书的话，误导了麦克，结果麦克在卫生间用真画换走了黄毛手里的假画（喜感又逼真的配音很加分）。最后黄毛被拦，把真画塞给了保安。即使我一开始就猜中了“保安”，也未必能解释麦克为什么要调包。</p>
+<table class="art" aria-label="三幅画在调包前后的去向"><thead><tr><th scope="col">画作</th><th scope="col">卫生间调包前</th><th scope="col">卫生间调包后</th><th scope="col">最后去向</th></tr></thead><tbody><tr><th scope="row">真迹</th><td>麦克</td><td>黄毛</td><td>保安</td></tr><tr><th scope="row">麦克留下的仿品</th><td>黄毛从保险柜取出</td><td>麦克</td><td>带去找刘总</td></tr><tr><th scope="row">马秘书的仿品</th><td>马秘书向刘总兜售</td><td>不参与调包</td><td>卖给刘总</td></tr></tbody></table>
+<p class="cap">表 1　<a href="https://www.233leyuan.com/post-detail/1949356398513112784" rel="noopener noreferrer" target="_blank">把三幅画分开追踪</a>。马秘书那幅从没进过卫生间，却促成了里面的调包。</p>
+<h2 id="part3"><span>三、</span>空间与时间的谜题</h2>
+<table class="levels" aria-label="五个本体案件与免费 DLC 的角色、空间和事件分段统计"><thead><tr><th scope="col">关卡</th><th scope="col">地点数</th><th scope="col">人物数</th><th scope="col">记录至</th><th scope="col">至少四处并行</th></tr></thead><tbody><tr><th scope="row"><a href="https://gl.ali213.net/html/2020-4/428497.html" rel="noopener noreferrer" target="_blank">双胞胎</a></th><td>3</td><td>4</td><td>03:05</td><td>00:00</td></tr><tr><th scope="row"><a href="https://gl.ali213.net/html/2020-4/428505.html" rel="noopener noreferrer" target="_blank">空画框</a></th><td>6</td><td>7</td><td>04:46</td><td>02:33</td></tr><tr><th scope="row"><a href="https://gl.ali213.net/html/2020-4/428513.html" rel="noopener noreferrer" target="_blank">乌鸦</a></th><td>9</td><td><a href="https://www.233leyuan.com/post-detail/1992410499216084931" rel="noopener noreferrer" target="_blank">12</a></td><td>04:46</td><td>02:40</td></tr><tr><th scope="row"><a href="https://gl.ali213.net/html/2020-4/428529.html" rel="noopener noreferrer" target="_blank">剧院</a></th><td>10</td><td><a href="https://www.18183.com/gonglue/201904/1990474.html" rel="noopener noreferrer" target="_blank">12</a></td><td>12:06</td><td>06:09</td></tr><tr><th scope="row"><a href="https://gl.ali213.net/html/2020-4/428537.html" rel="noopener noreferrer" target="_blank">精神病院</a></th><td>11</td><td><a href="https://m.te5.com/gonglue/2019/0405/418981.html" rel="noopener noreferrer" target="_blank">14</a></td><td>11:20</td><td>08:16</td></tr><tr><th scope="row">致命剧本</th><td>10 间</td><td>初期 16</td><td>超 24 分钟</td><td>未统计</td></tr></tbody></table>
+<p class="cap">表 2　本体五关按<a href="https://gl.ali213.net/html/2020-4/428497.html" rel="noopener noreferrer" target="_blank">游侠网攻略</a>中的编号地点统计，含走廊。时长取最后一条记录的终点。</p>
+<p class="cap">逐秒统计同时有事件记录的地点，达到四处就累计一秒。事件包含移动和停留，不能据此推算重叠对白的轮数。DLC 数据取自<a href="https://finance.sina.cn/stock/relnews/hk/2019-08-19/detail-ihytcitn0250348.d.html" rel="noopener noreferrer" target="_blank">游戏葡萄的报道</a>，缺少同口径的分段记录。</p>
+<section class="explorer" id="explore" aria-labelledby="explore-title" hidden>
+<h3 id="explore-title">同一秒，有几处在发生事情？</h3>
+<div class="options" id="options" role="group" aria-label="选择案件"></div>
+<div class="meter"><output id="when" for="seek"></output><span id="count"></span><span id="total"></span></div>
+<div id="track" aria-hidden="true"></div>
+<input id="seek" type="range" min="0" step="1" aria-label="查看录音中所选秒数的地点记录">
+<div class="axis"><span>00:00</span><span id="mid"></span><span id="to"></span></div>
+<div class="legend"><span><i></i>攻略记录时段</span><span><i></i>至少四处并行</span><span><i></i>当前有记录</span></div>
+<p class="hint">每行对应攻略中的一个地点编号。拖动时间轴或点选图中位置，查看这一秒的记录。各关横轴按本关时长缩放，空白只表示攻略未标注该时段。</p>
+</section>
+<h3>3.1　空间维度：信息的分割</h3>
+<p class="p">以第二章《空画框》为例。只听储藏室这一段，能确定黄毛拿到了画。要判断画的真假，还得回去听麦克和刘总的电话。</p>
+<table class="space" aria-label="《空画框》的空间与主要信息"><thead><tr><th scope="col">空间</th><th scope="col">主要信息</th></tr></thead><tbody><tr><th scope="row">馆长所在房间</th><td>金馆长与刘总的交谈、刘总接到的三次来电</td></tr><tr><th scope="row">卫生间</th><td>麦克拨号、麦克与黄毛调包</td></tr><tr><th scope="row">展厅</th><td>画展开幕，徐老公布行为艺术的安排</td></tr><tr><th scope="row">储藏室</th><td>黄毛从保险柜取画</td></tr><tr><th scope="row">出入口</th><td>黄毛被拦，画到了保安手上</td></tr></tbody></table>
+<p class="cap">表 3　<a href="https://gl.ali213.net/html/2020-4/428505.html" rel="noopener noreferrer" target="_blank">《空画框》</a>中与画作去向有关的几个空间。</p>
+<h3>3.2　时间维度：并行发生的信息</h3>
+<p class="p">《空画框》开局，麦克在卫生间连续拨出三次电话，时间上正好对应刘总的三次来电。玩家主动比对两条时间线，就能把身处不同房间的两个人联系起来。</p>
+<figure id="phone"><button type="button" class="artwork" aria-label="放大查看。00:24、00:40、00:55 分别出现相互对应的拨号和来电，01:05 至 01:16 为接通后的通话。"><svg role="img" aria-label="00:24、00:40、00:55 分别出现相互对应的拨号和来电，01:05 至 01:16 为接通后的通话。" xmlns="http://www.w3.org/2000/svg" width="960" height="252" viewBox="0 0 960 252"><rect width="960" height="252" fill="#F1F1ED"/><text x="170.0" y="33" font-family="Noto Sans CJK SC" font-size="20" font-weight="400" fill="#50524F" text-anchor="middle">00:20</text><line x1="170.0" y1="49" x2="170.0" y2="234" stroke="#D1D2CC" stroke-width="1.5" stroke-dasharray="none"/><text x="293.5" y="33" font-family="Noto Sans CJK SC" font-size="20" font-weight="400" fill="#50524F" text-anchor="middle">00:30</text><line x1="293.5" y1="49" x2="293.5" y2="234" stroke="#D1D2CC" stroke-width="1.5" stroke-dasharray="none"/><text x="417.0" y="33" font-family="Noto Sans CJK SC" font-size="20" font-weight="400" fill="#50524F" text-anchor="middle">00:40</text><line x1="417.0" y1="49" x2="417.0" y2="234" stroke="#D1D2CC" stroke-width="1.5" stroke-dasharray="none"/><text x="540.5" y="33" font-family="Noto Sans CJK SC" font-size="20" font-weight="400" fill="#50524F" text-anchor="middle">00:50</text><line x1="540.5" y1="49" x2="540.5" y2="234" stroke="#D1D2CC" stroke-width="1.5" stroke-dasharray="none"/><text x="664.0" y="33" font-family="Noto Sans CJK SC" font-size="20" font-weight="400" fill="#50524F" text-anchor="middle">01:00</text><line x1="664.0" y1="49" x2="664.0" y2="234" stroke="#D1D2CC" stroke-width="1.5" stroke-dasharray="none"/><text x="787.5" y="33" font-family="Noto Sans CJK SC" font-size="20" font-weight="400" fill="#50524F" text-anchor="middle">01:10</text><line x1="787.5" y1="49" x2="787.5" y2="234" stroke="#D1D2CC" stroke-width="1.5" stroke-dasharray="none"/><text x="911.0" y="33" font-family="Noto Sans CJK SC" font-size="20" font-weight="400" fill="#50524F" text-anchor="middle">01:20</text><line x1="911.0" y1="49" x2="911.0" y2="234" stroke="#D1D2CC" stroke-width="1.5" stroke-dasharray="none"/><text x="26" y="110" font-family="Noto Sans CJK SC" font-size="24" font-weight="700" fill="#1A1A19" text-anchor="start">刘总来电</text><line x1="162" y1="102" x2="924" y2="102" stroke="#1A1A19" stroke-width="2" stroke-dasharray="none"/><rect x="725.75" y="82" width="135.85000000000002" height="40" fill="#222421"/><text x="793.675" y="109" font-family="Noto Sans CJK SC" font-size="21" font-weight="700" fill="white" text-anchor="middle">通话</text><text x="26" y="202" font-family="Noto Sans CJK SC" font-size="24" font-weight="700" fill="#1A1A19" text-anchor="start">麦克拨号</text><line x1="162" y1="194" x2="924" y2="194" stroke="#1A1A19" stroke-width="2" stroke-dasharray="none"/><rect x="725.75" y="174" width="135.85000000000002" height="40" fill="#222421"/><text x="793.675" y="201" font-family="Noto Sans CJK SC" font-size="21" font-weight="700" fill="white" text-anchor="middle">通话</text><line x1="219.4" y1="102" x2="219.4" y2="194" stroke="#CD101C" stroke-width="2" stroke-dasharray="5 5"/><circle cx="219.4" cy="102" r="9" fill="#CD101C"/><circle cx="219.4" cy="194" r="9" fill="#CD101C"/><text x="219.4" y="77" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#CD101C" text-anchor="middle">00:24</text><line x1="417.0" y1="102" x2="417.0" y2="194" stroke="#CD101C" stroke-width="2" stroke-dasharray="5 5"/><circle cx="417.0" cy="102" r="9" fill="#CD101C"/><circle cx="417.0" cy="194" r="9" fill="#CD101C"/><text x="417.0" y="77" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#CD101C" text-anchor="middle">00:40</text><line x1="602.25" y1="102" x2="602.25" y2="194" stroke="#CD101C" stroke-width="2" stroke-dasharray="5 5"/><circle cx="602.25" cy="102" r="9" fill="#CD101C"/><circle cx="602.25" cy="194" r="9" fill="#CD101C"/><text x="602.25" y="77" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#CD101C" text-anchor="middle">00:55</text><text x="793.675" y="72" font-family="Noto Sans CJK SC" font-size="20" font-weight="700" fill="#1A1A19" text-anchor="middle">01:05 – 01:16</text><text x="318.2" y="156" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#1A1A19" text-anchor="middle">16 秒</text><text x="509.625" y="156" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#1A1A19" text-anchor="middle">15 秒</text></svg></button><figcaption>图 2　刘总与麦克的<a href="https://gl.ali213.net/html/2020-4/428505.html" rel="noopener noreferrer" target="_blank">通话时间轴</a>。三次拨号分别间隔 16 秒和 15 秒。</figcaption></figure>
+<p class="p">电话是个很好的“溶剂”，把不同房间里的人物关系串联起来。电话铃声作为音效，接连打断了刘总与金馆长的谈话，既增加了叙事的趣味性，也控制了这段对白的节奏。</p>
+<h2 id="part4"><span>四、</span>难度梯度</h2>
+<h3>4.1　信息量与回听次数</h3>
+<p class="p">从第四章开始，文本量就很大了。可疑的信息和当时的猜测都要及时记下来。第三章《乌鸦》和第四章《剧院》同样是 12 个人。按表 2 统计，至少四处同时有事件记录的时长，占比分别约为 56% 和 51%。比例差不多，累计时长却从 2 分 40 秒增加到了 6 分 09 秒。</p>
+<p class="p">卡关时，反复听同一段录音确实会觉得枯燥。我用纸笔辅助之后，减少了重复回听的次数。第四章我没听完全部对话，也一次答对了题目。眼镜把手机留在总控室这个细节，我是复盘时才知道的。</p>
+<h3>4.2　人物关系与信息传递</h3>
+<p class="p">到了第四章《剧院》，电话又扮演了不同的角色。彭导手机上显示的来电人是“小雪”，实际拨号的是眼镜。眼镜把手机留在总控室。要是一直跟着眼镜走，我会错过他离开后莎莎和老黄谈起当年断绳事故的那段话。留在总控室，我能知道他们说了什么。后来我看<a href="https://www.bilibili.com/video/BV1YZ2eBeEJD/?p=4&amp;t=966" target="_blank" rel="noopener noreferrer">B 站复盘视频（第 4 集，16:06）</a>，剪辑把莎莎和老黄交谈、彭导接电话这两个场景并排放在一起，彭导后面的动机就清楚了。自己跑图时，一次只能听一个房间，很容易漏掉这一层关系，我就漏了。</p>
+<figure id="theatre"><button type="button" class="artwork" aria-label="放大查看。05:21 眼镜拨号，05:30 留下手机离开，07:40 通话结束。莎莎与老黄在总控室交谈，彭导在舞台听到。"><svg role="img" aria-label="05:21 眼镜拨号，05:30 留下手机离开，07:40 通话结束。莎莎与老黄在总控室交谈，彭导在舞台听到。" xmlns="http://www.w3.org/2000/svg" width="960" height="222" viewBox="0 0 960 222"><rect width="960" height="222" fill="#F1F1ED"/><text x="34" y="38" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#CD101C" text-anchor="start">05:21</text><text x="34" y="73" font-family="Noto Sans CJK SC" font-size="24" font-weight="700" fill="#1A1A19" text-anchor="start">眼镜拨号</text><text x="324" y="38" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#CD101C" text-anchor="start">05:30</text><text x="324" y="73" font-family="Noto Sans CJK SC" font-size="24" font-weight="700" fill="#1A1A19" text-anchor="start">眼镜离开，手机留在桌上</text><text x="921" y="38" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#CD101C" text-anchor="end">07:40</text><text x="921" y="73" font-family="Noto Sans CJK SC" font-size="24" font-weight="700" fill="#1A1A19" text-anchor="end">通话结束</text><line x1="163" y1="52" x2="290" y2="52" stroke="#1A1A19" stroke-width="2.5" stroke-dasharray="none"/><path d="M290 52 l-12.0 -6.0 l-0.0 12.0 Z" fill="#1A1A19"/><line x1="656" y1="52" x2="785" y2="52" stroke="#1A1A19" stroke-width="2.5" stroke-dasharray="none"/><path d="M785 52 l-12.0 -6.0 l-0.0 12.0 Z" fill="#1A1A19"/><rect x="34" y="104" width="342" height="85" fill="#1A1A19"/><text x="205" y="138" font-family="Noto Sans CJK SC" font-size="21" font-weight="400" fill="#D8D8D3" text-anchor="middle">总控室</text><text x="205" y="171" font-family="Noto Sans CJK SC" font-size="24" font-weight="700" fill="white" text-anchor="middle">莎莎与老黄交谈</text><rect x="582" y="104" width="342" height="85" fill="#1A1A19"/><text x="753" y="138" font-family="Noto Sans CJK SC" font-size="21" font-weight="400" fill="#D8D8D3" text-anchor="middle">舞台</text><text x="753" y="171" font-family="Noto Sans CJK SC" font-size="24" font-weight="700" fill="white" text-anchor="middle">彭导听见谈话</text><line x1="376" y1="156" x2="582" y2="156" stroke="#CD101C" stroke-width="2.5" stroke-dasharray="none"/><path d="M582 156 l-12.0 -6.0 l-0.0 12.0 Z" fill="#CD101C"/><text x="479" y="137" font-family="Noto Sans CJK SC" font-size="22" font-weight="700" fill="#CD101C" text-anchor="middle">电话传声</text></svg></button><figcaption>图 3　<a href="https://gl.ali213.net/html/2020-4/428529.html" rel="noopener noreferrer" target="_blank">《剧院》</a>总控室与舞台之间的通话。眼镜离场后，手机还留在桌上。</figcaption></figure>
+<p class="p">只听舞台上的指令，导演让演员换个位置很寻常。我当时是靠猜答对的。复盘时知道彭导刚听过什么，再看他把演员的站位挪到道具落点下面，才明白他为什么这么做。</p>
+<p class="p">《空画框》用电话把两个人连起来。《剧院》又把拨号的人和说话的人拆开了。利用电话这个媒介，就能很灵活地调动玩家的走位。前者让我换个房间找人，后者却要在人走了以后留下来听。</p>
+<h3>4.3　试错与答题难度</h3>
+<p class="p">越往后，信息量越大，越难靠猜。人物和房间看着只多了几个，时间轴一拉长，要对照的细节就多了很多。到了免费 DLC <a href="https://store.steampowered.com/app/1065280/Unheard__The_Lethal_Script/?l=schinese" rel="noopener noreferrer" target="_blank">《致命剧本》</a>，换枪这道题要按顺序填出<a href="https://www.3dmgame.com/gl/3782849.html" rel="noopener noreferrer" target="_blank">真枪经过了哪些人的手</a>。安楠先把枪放进柜子，后来又捡到了这把枪。单是猜到安楠碰过枪还不够，名字要填两次，顺序也得对。</p>
+<p class="p">本体里我还能靠试错排除一些选项。到了这道题，留给我猜的余地就很小了，得把枪的去向从头到尾捋一遍。我觉得把这样的挑战题放在免费 DLC 里挺合适。</p>
+<h2 id="part5"><span>五、</span>设计得失与综合思考</h2>
+<h3>5.1　纸笔辅助与信息管理</h3>
+<p class="p">我觉得最劝退的地方是信息太多，破题的几句话很容易淹没在大量对白里。做关卡时，也不能默认玩家会在电脑旁备好纸笔。我有动手记的习惯，还是因为开头提到的思维训练题。拿着纸笔有当侦探的代入感，一边整理信息，也敢先做个推测。比如前面黄毛那幅画，我特意加了个“暂时”。</p>
+<p class="p">游戏里的弹幕已经能作为时间锚点。要降低《致命剧本》这类长剧本的信息管理难度，我想试试下面两个办法。</p>
+<p class="item"><strong>（1）剧本页</strong></p>
+<p class="p">我会在平面图 UI 的下方加一个剧本图标，点开后可以翻阅几个关键情节。比如撞警车那场戏，用几格连环画把场景画出来，玩家可以在人物旁边标注谁饰演谁。人物的五官可以留白，让玩家自己去匹配。</p>
+<p class="p">我的设想是，对应片段听过两遍，才可以翻阅这部分连环画。比如第一遍为了拿成就，不间断地听完整段录音。第二遍主动找信息，听到关键场次就解锁对应的画格，顺手把人物标上，后面就能专心推理。</p>
+<p class="item"><strong>（2）更衣室局部图</strong></p>
+<p class="p">同样是《致命剧本》，<a href="https://www.233leyuan.com/post-detail/1925064990027980800" rel="noopener noreferrer" target="_blank">换枪</a>时到底开的是几号柜子，光靠脑子记，听上几遍也容易搞混。枪本来就是个小物件，放在整张平面图上更容易被忽略。局部图能提醒玩家留意开柜的顺序。</p>
+<p class="p">如果要降低难度，我会给更衣室画一张简单的第三人称视角示意图。玩家在不同时间进入，可以查看柜子的状态，到最后一段能看到地上有一把枪。图上不标枪的真假。不过，直接画出枪的位置也可能提前透露换枪的顺序。</p>
+<h3>5.2　综合思考</h3>
+<p class="p">房产平面图的空间构思与侦探电影一样的对话文本，加上配音演员的投入，是我很喜欢的一种玩法组合。（先记在小本本上，以后做关卡时也想试试）</p><p class="p">电话铃声是个很好的音效切入点。本作在这方面已经做得很好了。音效还能怎么配合侦探叙事？我暂时只想到一个点子。假如要把《致命剧本》里匪徒开车的戏实时演出来，可以加一段车载语音导航。玩家听到导航提示，再对照匪徒实际走的路线，就能判断他们有没有按导航走，为什么会开进死胡同。</p>
+<p class="p">在一些 3A 大作里，比如《赛博朋克 2077》，也有类似的声探环节。最经典的就是偷芯片前的那段<a href="https://www.gamersky.com/handbook/202012/1344539_16.shtml" rel="noopener noreferrer" target="_blank">超梦（Braindance）</a>。同样是一条时间轴，不过换成了 3D 视角，去找摄像头、听电话，最后确定芯片的位置。那一段里，几个主要人物的身份基本是明牌。《疑案追声》连谁是谁都得自己听出来，所以前期光是给角色填名字，就已经有了推理的代入感与推进感。对刚接触这类游戏的玩家来说，可以先跟着剧情把名字填上，再回头找细节。</p>
+<p class="p">最后说一点遗憾。《致命剧本》里演员大 D 被打死，对我来说是个钩子。我还挺好奇后面是不是另有隐情，故事却到这里就结束了，收尾有点仓促。不过从文案的角度想，每构思一个冲突点，后面又得想办法圆回来，也确实费劲。对我来说，这点遗憾无伤大雅。</p></article></div></main>
+<footer class="foot"><a href="../../#writing">←　返回策划文章</a><a href="#top">回到开头　↑</a></footer>
+</div>
+<dialog id="zoom" aria-label="放大图示"><header><span>横向滑动可查看整幅图</span><button type="button" id="close">关闭　×</button></header><div id="large"></div></dialog>
+<script id="case-data" type="application/json">[{"name":"双胞胎","t":185,"n":3,"records":[[1,0,62],[3,0,95],[2,62,103],[1,103,185],[3,95,185]],"secs4":0},{"name":"空画框","t":286,"n":6,"records":[[1,0,65],[2,0,160],[3,0,62],[6,22,55],[5,55,85],[4,0,76],[1,71,208],[3,86,160],[2,160,247],[4,76,240],[5,216,286]],"secs4":153},{"name":"乌鸦","t":286,"n":9,"records":[[1,0,147],[9,6,73],[3,65,166],[4,168,269],[5,103,220],[6,157,268],[8,110,270],[7,121,148],[9,135,274],[1,113,286],[2,267,282]],"secs4":160},{"name":"剧院","t":726,"n":10,"records":[[1,0,84],[6,88,195],[1,200,318],[8,0,163],[3,167,252],[10,0,304],[5,92,224],[8,176,210],[2,216,364],[7,257,312],[6,324,488],[8,304,448],[10,342,460],[1,377,428],[9,442,471],[1,472,532],[3,330,486],[8,497,525],[4,536,545],[6,488,564],[5,322,454],[5,503,678],[4,608,660],[8,663,726],[10,678,726]],"secs4":369},{"name":"精神病院","t":680,"n":11,"records":[[1,0,93],[3,95,127],[11,128,192],[10,0,65],[8,0,65],[7,70,488],[10,335,378],[8,379,600],[11,545,560],[10,562,567],[9,605,660],[5,0,415],[5,491,680],[6,422,680],[2,504,671],[4,0,531],[11,668,680]],"secs4":496}]</script>
+<script>(() => {
+  const $ = id=>document.getElementById(id);
+  const pad = n=>String(n).padStart(2,'0');
+  const clock = s=>pad(Math.floor(s/60))+':'+pad(s%60);
+  const data=JSON.parse($('case-data').textContent);
+  const track=$('track'),seek=$('seek'),opts=$('options');
+  let lanes,head,active;
+  const span=(a,b,cls)=>{
+    let s=document.createElement('span');
+    s.className=cls;
+    s.style.left=(100*a/active.t)+'%';
+    s.style.width=(100*(b-a)/active.t)+'%';
+    return s;
+  };
+  function read(){
+    const t=Number(seek.value), numbers=[];
+    lanes.forEach((lane,i)=>{
+      let on=false;
+      for(const b of lane.querySelectorAll('.bar')){
+        const here=t>=b.dataset.start && t<b.dataset.stop;
+        b.classList.toggle('now',here);
+        on=on||here;
+      }
+      if(on)numbers.push(i+1);
+      lane.classList.toggle('active',on);
+    });
+    head.style.left=(100*t/active.t)+'%';
+    $('when').textContent=clock(t);
+    $('count').textContent='此刻有 '+numbers.length+' 处记录';
+    seek.setAttribute('aria-valuetext',clock(t)+'，'+numbers.length+' 处有记录'+(numbers.length?'，地点编号 '+numbers.join('、'):''));
+  }
+  function choose(i){
+    [...opts.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+    active=data[i];
+    const {records,t,n,secs4}=active;
+    track.replaceChildren();
+    const points=[...new Set([0,t,...records.flatMap(r=>r.slice(1))])].sort((a,b)=>a-b);
+    let total=0;
+    for(let j=1;j<points.length;j++){
+      const x=points[j-1],y=points[j];
+      if(new Set(records.filter(r=>r[1]<=x&&r[2]>x).map(r=>r[0])).size>=4){
+        total+=y-x;
+        track.append(span(x,y,'shade'));
+      }
+    }
+    lanes=Array.from({length:n},(_,j)=>{
+      const el=document.createElement('div');el.className='lane';
+      const label=document.createElement('b');label.textContent=pad(j+1);el.append(label);
+      for(const [a,b,c] of records)if(a===j+1){
+        const piece=span(b,c,'bar');piece.dataset.start=b;piece.dataset.stop=c;
+        piece.title=a+' 号地点　'+clock(b)+' – '+clock(c);
+        el.append(piece);
+      }
+      track.append(el);return el;
+    });
+    head=document.createElement('div');head.id='head';track.append(head);
+    $('total').textContent='至少四处共 '+clock(total)+' · '+Math.round(100*total/t)+'%';
+    $('mid').textContent=clock(Math.floor(t/2));
+    $('to').textContent=clock(t);
+    seek.max=t-1;
+    seek.value=[45,40,137,345,246][i];read();
+  }
+  data.forEach((d,i)=>{
+    const el=document.createElement('button');el.textContent=d.name;
+    el.addEventListener('click',()=>choose(i));opts.append(el);
+  });
+  seek.addEventListener('input',read);
+  track.addEventListener('click',e=>{
+    const {left,width}=track.getBoundingClientRect();
+    seek.value=Math.max(0,Math.min(active.t-1,Math.floor((e.clientX-left)/width*active.t)));read();
+  });
+  choose(3);$('explore').hidden=false;
+  const zoom=$('zoom');
+  document.querySelectorAll('.artwork').forEach(b=>{
+    b.addEventListener('click',()=>{
+      $('large').replaceChildren(b.querySelector('svg').cloneNode(true));zoom.showModal();$('large').scrollLeft=0;
+    });
+  });
+  $('close').onclick=()=>zoom.close();
+  zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
+  const heads=[...document.querySelectorAll('article h2')];
+  const links=[...document.querySelectorAll('nav a[data-index]')];
+  function sync(){
+    let ix=-1;
+    for(let j=0;j<heads.length;j++) if(heads[j].getBoundingClientRect().top<innerHeight*.33) ix=j;
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-10)ix=heads.length-1;
+    links.forEach((a,j)=>{if(j===ix)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  }
+  addEventListener('scroll',sync,{passive:true});sync();
+})();</script></body></html>

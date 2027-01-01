@@ -191,3 +191,42 @@ body:not(.js) .traversal-cues{display:none}
 
 html:lang(zh) .magic-hero h1 { white-space: pre-line; text-wrap: wrap; letter-spacing: -.015em; line-height: 1.14; font-size: clamp(44px, 7vw, 110px); }
 @media(max-width:700px){html:lang(zh) .magic-hero h1 { font-size: min(15vw, 76px); }}
+
+/* Writing index */
+.writing-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-top: 1px solid var(--ink);
+  padding: 20px 0;
+}
+.writing-heading h2 { font-size: 24px; letter-spacing: -.035em; }
+html:lang(en) .writing-heading .eyebrow { display: none; }
+.writing-row {
+  display: grid;
+  grid-template-columns: 5% minmax(0, 1fr) max(260px, 30%);
+  gap: 3%;
+  align-items: center;
+  padding: clamp(32px, 4vw, 64px) 0;
+  border-top: 1px solid var(--line);
+}
+.writing-row > .mono { align-self: start; font-size: 16px; padding-top: .25em; }
+.writing-row h3 { margin: 0 0 14px -.45em; font-size: clamp(25px, 2.64vw, 40px); line-height: 1.28; }
+.writing-row h3 a:hover { color: var(--accent-text); }
+.writing-row p { max-width: 33em; margin: 0; font-size: clamp(16px, 1.28vw, 18px); line-height: 1.75; }
+.writing-row p:lang(zh) { max-width: 21em; }
+.writing-links { display: flex; flex-wrap: wrap; column-gap: 26px; margin-top: 14px; font-size: 15px; font-weight: 600; }
+.writing-links a { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; }
+.writing-links a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 5px; }
+.writing-art svg { display: block; width: 100%; height: auto; }
+.writing-art text { fill: var(--ink); }
+.writing-art text[fill="#585854"] { fill: var(--muted); }
+.writing-art path:not([stroke-dasharray]) { stroke: var(--ink); }
+.writing-art:is(:hover, :focus-visible) circle { fill: var(--ink); }
+@media (max-width: 767px) {
+  .writing-row { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0 32px; }
+  .writing-row > .mono { padding: 0; font-size: 14px; }
+  .writing-row h3 { font-size: clamp(22px, 6.2vw, 31px); margin-bottom: 10px; }
+  .writing-links { column-gap: 18px; margin-top: 10px; font-size: 14px; }
+  .writing-art { width: min(100%, 392px); justify-self: center; }
+}

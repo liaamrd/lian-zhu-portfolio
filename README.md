@@ -1,6 +1,6 @@
 # Lian Zhu / Personal Creative Portfolio
 
-首页与七个项目详情页均采用 HTML、CSS 和原生 JavaScript。无需 npm、构建步骤、数据库或后端服务。
+首页、七个项目详情页和策划文章均采用 HTML、CSS 和原生 JavaScript。无需 npm、构建步骤、数据库或后端服务。
 
 ## 本地启动
 
@@ -26,6 +26,7 @@ site/                         唯一公开部署目录
   projects/everyday-objects/  日常物件，默认浅色
   projects/qinhuai-lanterns/  秦淮灯彩，默认浅色
   projects/edm-library/       EDM Library，默认浅色
+  writing/unheard/            《疑案追声》关卡设计拆解，含五关交互时间轴
   assets/                     WebP、MP3、真实波形、本地 Inter 及授权
   css/                        global / projects / animations
   js/                         main / gallery / animations / audio-player
@@ -49,6 +50,8 @@ TEST_REPORT.md                 已执行的验证及边界
 - 波形来自原始 WAV 的 PCM 数据，支持点击定位及左/右方向键、Home、End。为兼容不支持 HTTP Range 的基础静态服务，短 MP3 在浏览器中转换为 Blob 音源。
 - 关闭 JavaScript 后，正文、项目导航、原图链接、全部通道图和浏览器原生音频控件仍可使用。交互筛选和偏好切换需要 JavaScript。
 - 动画遵循 `prefers-reduced-motion`；不接管滚动。View Transition 与 CSS 视差仅作为渐进增强。
+
+Writing 栏目使用独立的 `site/writing/<slug>/index.html` 作为文章源文件，构建时保留原页。新增文章时在 `tools/build_site.py` 的 `writing_index()` 列表中添加一项，按列表顺序自动编号。首页缩略图读取文章 `a.cue` 中的内联 SVG，`figure` 指定图示锚点，`explore` 可选。文章不计入精选作品编号。
 
 修改页面时请编辑对应模板或 `tools/build_site.py` 后运行：
 
@@ -74,7 +77,7 @@ EDM Library 的双语正文在 `tools/edm-library.html`，样式和演示交互�
 - Cloudflare Pages：使用静态文件部署，将输出目录设为 `site`，不需要构建命令。也可以直接上传该目录内容。
 - 其他静态托管：将 `site/index.html` 放在发布目录根部，并保持子目录关系。
 
-当前交付为本地网站，未创建托管项目或执行线上发布。正式托管后，可添加真实站点 URL 的 canonical、分享图绝对地址、sitemap 及站点统计。
+当前生产站 <https://lian-zhu-portfolio.pages.dev/> 通过 GitHub 的 `main` 分支自动部署到 Cloudflare Pages。提交前请在本地完成构建，并将生成的网页与源文件一起提交。
 
 ## 内容与归属
 

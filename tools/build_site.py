@@ -73,7 +73,7 @@ def echo_room():
 
 def page(slug,title,body,default='light'):
     home=PREFIX+'index.html'
-    nav=f'<header class="site-header" id="top"><a class="brand" href="{home}">LIAN ZHU<span>.</span></a><nav class="navlinks" id="navigation" aria-label="Main navigation" data-label-en="Main navigation" data-label-zh="主导航"><a href="{home}#work" {"aria-current=page" if slug else ""}>{tr("Work","作品")}</a><a href="{home}#about">{tr("About","关于")}</a><a href="{home}#experience">{tr("Experience","经历")}</a><a href="#contact">{tr("Contact","联系")}</a></nav><div class="preferences"><button type="button" data-language-toggle aria-label="Switch language / 切换语言">中文</button><button type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon" aria-hidden="true"></span></button></div><button class="menu-toggle" data-menu aria-expanded="false" aria-controls="navigation">{tr("Menu","菜单")}</button></header>'
+    nav=f'<header class="site-header" id="top"><a class="brand" href="{home}">LIAN ZHU<span>.</span></a><nav class="navlinks" id="navigation" aria-label="Main navigation" data-label-en="Main navigation" data-label-zh="主导航"><a href="{home}#work" {"aria-current=page" if slug else ""}>{tr("Work","作品")}</a><a href="{PREFIX}#writing" lang="en">Writing</a><a href="{home}#about">{tr("About","关于")}</a><a href="{home}#experience">{tr("Experience","经历")}</a><a href="#contact">{tr("Contact","联系")}</a></nav><div class="preferences"><button type="button" data-language-toggle aria-label="Switch language / 切换语言">中文</button><button type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon" aria-hidden="true"></span></button></div><button class="menu-toggle" data-menu aria-expanded="false" aria-controls="navigation">{tr("Menu","菜单")}</button></header>'
     nexts=''
     if slug:
         nexts='<nav class="next-projects" aria-label="More projects" data-label-en="More projects" data-label-zh="其他项目">'
@@ -128,6 +128,47 @@ def edm_feature():
       </div>
     </a>'''
 
+def writing_index():
+    # Each independent article owns its illustration. Reuse the cue SVG verbatim.
+    entries = [
+        dict(slug='unheard', title='《疑案追声》关卡设计拆解',
+             summary='三次铃响，两个房间。对齐来电和拨号的时间，看看玩家如何从声音里推断人物关系。',
+             summary_en='Three rings, two rooms. Match the incoming calls to the dial times to see how players piece together relationships through sound.',
+             figure='phone', label='查看《空画框》三次来电与拨号的对照图',
+             explore=('explore', 'Explore the five timelines', '探索五关时间轴')),
+    ]
+    rows = ''.join(writing_row(i, **entry) for i, entry in enumerate(entries, 1))
+    return f'''<section id="writing" aria-labelledby="writing-heading">
+      <div class="writing-heading">
+        {tr('Writing','策划文章','h2',attrs='id="writing-heading"')}
+        <span class="eyebrow" lang="en">WRITING</span>
+      </div>
+      {rows}
+    </section>'''
+
+def writing_row(number, slug, title, summary, summary_en, figure, label, explore=None):
+    href = f'writing/{slug}/'
+    doc = (SITE / href / 'index.html').read_text(encoding='utf-8')
+    cue = re.search(r'<a class="cue"[^>]*>\s*(<svg\b.*?</svg>)', doc, re.S)
+    if not cue:
+        raise ValueError(f'Missing preview SVG in {href}')
+    secondary = ''
+    if explore:
+        anchor, en, zh = explore
+        secondary = f'<a href="{href}#{anchor}">{tr(en,zh)} <span aria-hidden="true">↓</span></a>'
+    return f'''<article class="writing-row">
+        <span class="mono red" aria-hidden="true">{number:02d}</span>
+        <div>
+          <h3 lang="zh-CN"><a href="{href}">{esc(title)}</a></h3>
+          {p(summary_en,summary,'muted')}
+          <div class="writing-links">
+            <a href="{href}" class="red">{tr('Read in Chinese','阅读全文')} <span aria-hidden="true">→</span></a>
+            {secondary}
+          </div>
+        </div>
+        <a class="writing-art" href="{href}#{figure}" lang="zh-CN" aria-label="{esc(label)}">{cue[1]}</a>
+      </article>'''
+
 def home():
     global PREFIX; PREFIX=''
     body=f'''<section class="home-hero"><div class="hero-topline"><p>{tr('Game Design / 3D Environments / Electronic Music','游戏设计 / 3D 场景 / 电子音乐')}</p><span class="mono muted">LIAN ZHU / LIAM RED</span></div><h1><span class="hero-line">{tr('Designing worlds.','构建虚拟世界。')}</span><span class="hero-line red">{tr('Shaping sound.','用声音引路。')}</span></h1><div class="hero-foot">{p('I explore the intersection of virtual worlds, interactive experiences and electronic sound.','游戏原型、三维场景与交互音频作品。')}<a href="#work">{tr('Explore work','浏览作品')} <span class="scroll-arrow" aria-hidden="true">↓</span></a></div></section><section id="work"><div class="work-heading">{tr('Selected works','精选作品','h2')}<span class="mono">01–{len(PROJECTS):02d}</span></div><div class="selected-work">'''
@@ -166,7 +207,7 @@ def home():
                  '<span class="arrow" aria-hidden="true">↗</span></div></a>')
         if slug == 'everyday-objects':
             body += '</div>'
-    body += '</div></section>'
+    body += '</div></section>' + writing_index()
     body+=section('about',f'<div class="about-layout"><div>{tr("Across disciplines.","关于我。","h2",attrs="data-reveal")}</div><div class="about-copy" data-reveal>{p("I’m Lian Zhu, a designer and electronic music producer working across space, interaction and sound.","我是朱里安，主攻游戏设计、三维场景美术与交互音频，也以 Liam Red 的艺名制作电子音乐。")}{p("I bring spatial design, visual storytelling and music production into a shared practice: creating digital experiences with a sense of place and energy.","我在 Unreal Engine 中测试工业场景的通行路线，用 Godot 和 Wwise 制作迷宫原型，探索玩家如何通过声音判断方向和危险。","muted")}<div class="disciplines">{tr("Game Design","游戏设计")}{tr("3D Environment Art","3D 场景美术")}{tr("Electronic Music","电子音乐")}{tr("Sound Design","声音设计")}{tr("Label Operations & A&R","厂牌运营与 A&R")}</div>{timeline()}</div></div>')
     page('', 'Designing worlds. Shaping sound.',body)
 def meta(discipline,zdiscipline,tools,form,zform):
